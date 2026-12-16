@@ -1,0 +1,2 @@
+@font-face{font-family:"Outfit";src:url("type.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#001A13;--accent:#26483A;--bright:#1CBA88;--wash:#F3F1EC;--closing:#1CBA88;--mast:#001A13;--on:white;--contrast:#101010;--action:#1CBA88;--label:#101010;--face:"Outfit",Arial,sans-serif;--mark:175px;--size:47.3px;}

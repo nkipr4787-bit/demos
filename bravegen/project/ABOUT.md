@@ -1,5 +1,5 @@
-# Who has the site figures?
+# From power bill to carbon report
 
-I’d start with GemLife’s reporting plans and ask how bills reach the reporting team.
+I’d ask how reporting teams check figures across sites.
 
-Open the linked reports and compare the questions for each team.
+Compare the account questions and follow the proposed call through to the meeting request.

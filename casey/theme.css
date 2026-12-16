@@ -1,0 +1,2 @@
+@font-face{font-family:"Figtree";src:url("type.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#11256B;--accent:#004CBA;--bright:#84E2BE;--wash:#F8F8FB;--closing:#84E2BE;--mast:#11256B;--on:white;--contrast:#101010;--action:#84E2BE;--label:#101010;--face:"Figtree",Arial,sans-serif;--mark:148px;--size:44.1px;}

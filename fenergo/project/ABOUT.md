@@ -1,5 +1,5 @@
-# A second account for the same trust
+# A second account for one trust
 
-I’d start with Bank of Queensland and ask when a banker can reuse a trust deed.
+Can the bank reuse a deed it already holds?
 
-Open the bank’s checklist, then follow the questions for Operations and Financial Crime.
+Compare the account questions and follow the proposed call through to the meeting request.

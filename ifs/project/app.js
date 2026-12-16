@@ -109,7 +109,6 @@
           '<td data-label="12% reference">' + money(result.expected) + '</td>' +
           '<td data-label="Recorded">' + money(record.contribution_received) + '</td>' +
         '</tr></tbody></table>' +
-        '<p class="table-note">Check any gap against the original records.</p>' +
       '</section>' +
       '<form class="actions" id="status-form">' +
         '<div><label for="status-select">Case status</label><select id="status-select" name="status"></select></div>' +
@@ -119,7 +118,7 @@
       '<section class="audit-section" aria-labelledby="audit-title">' +
         '<h3 id="audit-title">Audit history</h3>' +
         '<ul class="audit-list">' + auditMarkup(record.audit) + '</ul>' +
-        '<p class="local-note">Changes stay in this browser session. Refreshing restores the data.</p>' +
+        '<p class="local-note">Refresh to reset.</p>' +
       '</section>';
 
     const select = document.getElementById("status-select");

@@ -1,0 +1,10 @@
+:root{--brand:var(--accent);--navy:var(--ink);--blue:var(--accent);--green:var(--accent);--tint:var(--wash);--line:color-mix(in srgb,var(--ink) 17%,white);--rule:var(--line)}
+body,button,input,select,textarea,body h1,body h2,body h3,body .title{font-family:var(--face)}
+body{color:var(--ink);accent-color:var(--accent);border-top:5px solid var(--bright)}
+body>header,body .section-head{background:var(--wash);color:var(--ink)}
+header nav button[aria-current]{color:var(--accent);border-color:var(--accent)}
+body button.primary,body .button.primary,body #send:enabled,body #status-form button,body #run-all{background:var(--action);color:var(--label);border-color:transparent}
+body .row[aria-pressed=true],body .item[aria-pressed=true],body .case-row[aria-selected=true],body #list button[aria-current=true]{background:var(--wash);box-shadow:inset 4px 0 var(--accent)}
+body #detail{border-top-color:var(--accent)}
+body h2,body h3,body .summary,body #metrics strong{color:var(--ink)}
+body :focus-visible{outline-color:var(--accent)}

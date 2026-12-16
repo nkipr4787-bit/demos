@@ -1,5 +1,5 @@
-# Who follows up on the quote?
+# From enquiry to booking
 
-I’d start with CEC’s quote form and ask how a routine request reaches dispatch.
+I’d show how AI Employee could handle routine questions.
 
-Open the public quote form and follow the questions from intake to booking.
+Compare the account questions and follow the proposed call through to the meeting request.

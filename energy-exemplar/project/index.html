@@ -113,8 +113,8 @@ h2+p{font-size:16px;line-height:1.55;margin-top:11px;color:var(--soft)}
 .graph svg{display:block;width:100%;height:141px}
 .graph text{fill:var(--soft);font-size:12px}
 .key{font-size:14px;display:flex;gap:21px;margin:0 0 6px;color:var(--soft)}
-.key span:before{content:"";display:inline-block;background:#935800;width:9px;height:9px;margin-right:7px}
-.key span+span:before{background:#aaaab0}
+.key span:before{content:"";display:inline-block;background:#1D3DBA;width:9px;height:9px;margin-right:7px}
+.key span+span:before{background:#FFAF03}
 #coverage{font-size:14px;color:var(--soft);margin-top:5px}
 .lead{font-size:19px;font-weight:480;line-height:1.43;letter-spacing:-.01em}
 .lead+p{margin-top:7px}
@@ -152,7 +152,7 @@ dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:760px){.graph svg{height:122px}.graph{padding:12px 13px}.actions{gap:10px}.actions small{font-size:13px}.graph .line{flex-wrap:wrap}dl div{padding:10px 0}}
 @media(max-width:360px){.graph .line h3{font-size:14px}.graph select{padding:0 5px}.actions{gap:8px}.graph svg{height:112px}}
 
-:root{--accent:#935800;--brand:var(--accent);--blue:var(--accent);--navy:var(--accent);--green:var(--accent);--ink:#1d1d1f;--line:#dddde0;--rule:#dddde0;--bg:white;--paper:white;--ground:white;--tint:#f5f5f7;--radius:9px}
+:root{--accent:#1D3DBA;--brand:var(--accent);--blue:var(--accent);--navy:var(--accent);--green:var(--accent);--ink:#1d1d1f;--line:#dddde0;--rule:#dddde0;--bg:white;--paper:white;--ground:white;--tint:#f5f5f7;--radius:9px}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;background:white;color:#1d1d1f;display:flow-root;padding-bottom:25px;letter-spacing:-.012em}
 button,input,select,textarea,h1,h2,h3{font-family:inherit}
 body>header{background:#fff;color:var(--ink)}
@@ -180,9 +180,11 @@ body>main.shell h1,.intro h1{font-size:clamp(26px,3vw,36px);padding:22px 0}
 #standalone .credits{display:block;margin:0;border-top:1px solid #dddde1;font-size:15px;line-height:1.9;padding:24px 12px 0;color:#56565b;background:#fff}
 #standalone .credits a{color:inherit;white-space:nowrap}
 @media(max-width:600px){#standalone .credits span{display:block}#standalone .credits b{display:none}}
-</style></head>
+</style><link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="theme.css">
+</head>
 <body>
-<header><div class="wrap"><h1><svg viewBox="0 0 32 32" aria-hidden="true"><path stroke="currentColor" stroke-width="3.6" d="M3 12v10m6-16v22M15 2v23m6-17v11"/><path stroke="#935800" stroke-width="3.6" d="M27 12v14"/></svg>Dispatch Desk</h1><nav aria-label="Workspace"></nav><button class="reset" onclick="location.reload()">Reset</button></div></header>
+<header><div class="wrap"><h1><svg viewBox="0 0 32 32" aria-hidden="true"><path stroke="currentColor" stroke-width="3.6" d="M3 12v10m6-16v22M15 2v23m6-17v11"/><path stroke="#1D3DBA" stroke-width="3.6" d="M27 12v14"/></svg>Dispatch Desk</h1><nav aria-label="Workspace"></nav><button class="reset" onclick="location.reload()">Reset</button></div></header>
 <main class="wrap"><div id="intro"></div><div id="work"><aside><div id="tools"></div><div id="list"></div></aside><section aria-label="Selected record"><button id="back" onclick="showList()"></button><div id="detail" aria-live="polite"></div></section></div></main>
 
 <script>
@@ -285,7 +287,7 @@ function plot(r){
     ${[r.mw,Math.round(r.mw/2),0].map(mw=>`<path d="M${left} ${y(mw)}h${step*48}" stroke="#dbe1ec"/><text x="26" y="${y(mw)+4}" text-anchor="end">${mw}</text>`).join('')}
     ${bars.map(({requested,delivered,i})=>{
       const x=left+step*i
-      return `<rect x="${x}" y="${y(requested)}" width="${step*.78}" height="${Math.max(0,y(delivered)-y(requested))}" fill="#aaaab0"/><rect x="${x}" y="${y(delivered)}" width="${step*.78}" height="${107-y(delivered)}" fill="#935800"/>`
+      return `<rect x="${x}" y="${y(requested)}" width="${step*.78}" height="${Math.max(0,y(delivered)-y(requested))}" fill="#FFAF03"/><rect x="${x}" y="${y(delivered)}" width="${step*.78}" height="${107-y(delivered)}" fill="#1D3DBA"/>`
     }).join('')}
     ${[17,18,19,20,21].map((hour,i)=>`<text x="${left+step*12*i}" y="128" text-anchor="middle">${hour}:00</text>`).join('')}
     </svg><div id="coverage">${summary}</div>`
@@ -319,7 +321,7 @@ function detail(r){
     <p>This ${r.region} ${r.type.toLowerCase()} proposed a ${r.mw} MW battery and is hiring ${r.role}.</p>
     <div class="graph"><div class="line"><h3>Demand (MW)</h3><select aria-label="Battery duration" onchange="changeHours(this.value)">${[2,4].map(h=>`<option value="${h}" ${h===r.hours?'selected':''}>${h} hours</option>`).join('')}</select></div>
     <div class="key"><span>Battery output</span><span>Unmet demand</span></div><div id="plot" aria-live="polite">${plot(r)}</div></div>
-    <p class="lead">“How are you testing whether two hours covers the evening peak? Would it help to compare four hours in PLEXOS?”</p>
+    <p class="lead">Would you like to compare two and four hours in PLEXOS?</p>
     <p class="muted">${r.planner} · Planning lead</p>
     <div class="actions"><button class="primary" onclick="move(1)">Open discovery</button><small>Full charge, no losses.</small></div>`
   if(view===1)return `${header}<p>${r.planner} leads planning. Check investment timing with ${r.buyer}, the commercial lead.</p>

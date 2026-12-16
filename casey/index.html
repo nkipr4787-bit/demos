@@ -4,99 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nathaniel Gaitho · City of Casey · Applied AI and Automation Specialist</title>
-<meta name="description" content="I’d give clubs a clear first reply.">
-<style>
-:root{--accent:#497817}
-*{box-sizing:border-box}
-body{margin:0;color:#19191b;background:#fff;font:400 18px/1.52 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.016em;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,figure{margin:0}
-h1,h2,h3{font-weight:700;letter-spacing:-.045em;line-height:1.08;text-wrap:balance}
-h1{font-size:clamp(39px,5.2vw,76px);line-height:1.02;max-width:22ch;margin:26px auto 18px}
-h2{font-size:clamp(32px,3.1vw,46px)}
-h3{font-size:24px}
-p{color:#49494e;text-wrap:pretty}
-a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.wrap{width:min(92%,996px);margin-inline:auto}
-.hero,.close{text-align:center}
-.hero{padding:clamp(36px,4vw,68px) 0 clamp(42px,4.5vw,80px)}
-.identity,.actions{display:flex;align-items:center;justify-content:center}
-.identity{gap:16px;font-size:24px;font-weight:600;letter-spacing:-.035em}
-.identity img{width:76px;height:auto;border-radius:50%}
-.hero p,.project>p{font-size:clamp(19px,1.6vw,23px);max-width:56ch;margin:auto;line-height:1.4}
-.actions{gap:28px;margin-top:28px;font-weight:600;font-size:17px}
-.actions a{text-decoration:none;padding-block:13px}
-.actions a:hover{text-decoration:underline}
-.actions .book{background:var(--accent);color:white;padding-inline:23px;border-radius:11px}
-.book:hover{filter:brightness(.91)}
-video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#f6f6f8;border-radius:22px}
-.story{display:grid;grid-template-columns:39% 1fr;gap:3%;padding:clamp(46px,6vw,88px) 0;font-size:clamp(19px,1.55vw,22px)}
-.story+.story{border-top:1px solid #dddde1}
-p+p{margin-top:1em}
-.project{background:#f6f6f8;padding:clamp(45px,5.7vw,90px) 0;text-align:center}
-.project>p{margin:18px auto 20px}
-.project>h2,.project>p{padding-inline:22px}
-.project h2,.close h2{font-size:clamp(36px,4.3vw,64px)}
-.project-links{display:flex;gap:22px;justify-content:center;font-size:16px;font-weight:600;flex-wrap:wrap}
-iframe,.plan{display:block;width:min(94%,1240px);margin:36px auto 0;background:white;border:1px solid #e1e1e4;border-radius:18px}
-.plan{max-width:996px;text-align:left;padding:clamp(24px,4vw,62px);font-size:18px}
-.plan h3{font-size:32px;margin-bottom:24px}
-.plan h4{margin:0 0 8px;font-size:20px;letter-spacing:-.025em}
-.plan section+section{margin-top:40px;padding-top:40px;border-top:1px solid #dddde1}
-.days{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.account+.account{margin-top:24px}
-.close{padding:clamp(64px,8vw,120px) 20px}
-footer{text-align:center;font-size:15px;line-height:1.9;padding:26px 16px;border-top:1px solid #e1e1e4;color:#56565b}
-footer a{color:inherit;white-space:nowrap}
-.gallery{padding-block:22px 56px}
-.gallery h2{margin-bottom:38px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:52px 30px}
-.card{min-width:0}
-.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:15px}
-.card .body{padding:18px 2px 0}
-.card h3,.co{font-size:29px;font-weight:700;letter-spacing:-.035em}
-.card h3 a{color:inherit;text-decoration:none}
-.card h3 a:hover{text-decoration:underline}
-.card p{margin-top:6px}
-.card .row{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:16px}
-.portfolio{padding:50px 0;border-block:1px solid #dddde1}
-.portfolio p{margin-top:16px;max-width:68ch}
-@media(max-width:740px){
-  .wrap{width:calc(100% - 40px)}
-  .identity{font-size:21px;gap:12px}
-  .identity img{width:62px}
-  .actions{font-size:16px;gap:15px;flex-wrap:wrap;row-gap:2px}
-  .actions .book{padding-inline:16px}
-  .hero p{max-width:36ch}
-  video{border-radius:12px}
-  .story,.days,.grid{grid-template-columns:1fr;gap:22px}
-  .grid{gap:36px}
-  .gallery h2{margin-bottom:22px}
-  .story{line-height:1.45}
-  iframe{width:100%;border-radius:0;border-inline:none;margin-top:26px}
-  .plan{width:calc(100% - 32px);font-size:17px}
-  .plan h3{font-size:26px}
-  footer span{display:block}
-  footer span b{display:none}
-}
-@media(prefers-reduced-motion:no-preference){
-  .card img,.book{transition:filter .2s ease}
-  .card a:hover img{filter:brightness(.96)}
-  .hero{animation:enter .4s ease-out}
-  @keyframes enter{from{opacity:.75;transform:translateY(5px)}}
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body><main>
+<header class="hero" id="top"><div class="wrap">
+<div class="identity"><img class="mark" src="logo.svg" alt="Casey"><div class="author"><img src="nathaniel.jpg" width="54" height="54" alt="">Nathaniel Gaitho</div></div>
+<h1>I’d draft replies to sports ground enquiries</h1><div class="actions"><a class="book" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20%E2%80%93%20Applied%20AI%20and%20Automation%20Specialist">Book a 15-minute call</a><a href="tel:0406572461">0406 572 461</a></div>
+</div></header>
 <div class="wrap">
-<header class="hero"><div class="identity"><img src="nathaniel.jpg" width="76" height="76" alt="">Nathaniel Gaitho</div><h1>I’d give clubs a clear first reply.</h1><p>I’d help Casey staff acknowledge a request without promising a sports ground.</p><div class="actions"><a class="book" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20%E2%80%93%20Applied%20AI%20and%20Automation%20Specialist">Book a 15-minute call</a><a href="tel:0406572461">0406 572 461</a></div></header>
 <video controls muted playsinline preload="metadata" width="1920" height="1080" poster="poster.png" src="casey.mp4" aria-label="Nathaniel Gaitho for Casey, silent film"></video>
-<section class="story"><h2>Why Casey</h2><div><p>Casey’s <a href="https://www.casey.vic.gov.au/sites/default/files/2026-10/City%20of%20Casey%20Annual%20Report%202025-26.pdf#page=92">annual report</a> describes new online forms. I’m interested in what happens when a club still sends its form by email.</p>
-<p>Clubs get <a href="https://www.casey.vic.gov.au/seasonal-allocation-casey-sporting-grounds">an acknowledgement within three business days</a>. A volunteer organising training needs to know if the ground is actually theirs.</p></div></section>
-<section class="story"><h2>What I’d bring</h2><p>I tested my <a href="https://github.com/nkipr4787-bit/ops-inbox-agent">Ops Inbox Agent</a> on 28 held-out emails. It identified the intent correctly 85.71% of the time and chose the right action 78.57% of the time.</p></section>
+<section class="timeline"><h2>My first 90 days</h2><div class="days"><div><h3>Days 1–30</h3><ul><li>I’d map how officers handle sports ground requests.</li><li>I’d measure how long clubs wait for a first reply.</li></ul></div>
+<div><h3>Days 31–60</h3><ul><li>I’d build a draft reply that flags missing seasons.</li><li>I’d set approval rules with council officers.</li></ul></div>
+<div><h3>Days 61–90</h3><ul><li>I’d train staff to check and correct drafts.</li><li>I’d compare response times and review mistakes with officers.</li></ul></div>
+</div></section>
 </div>
-<section class="project" id="project"><h2>Has the club secured a ground?</h2><p>Review a club’s request and see when to ask for the missing season.</p><div class="project-links"><a href="project/" target="_blank" rel="noopener">Open full screen</a></div>
+<section class="project" id="project"><h2>Has the club secured a ground?</h2><p>Review a club’s request and see when to ask for the missing season.</p>
+<div class="project-links"><a href="project/" target="_blank" rel="noopener">Open full screen</a></div>
 <iframe title="Has the club secured a ground?" src="project/" height="780"></iframe><script>
 const frame = document.querySelector('iframe');
 function fitProject(){
@@ -109,5 +32,5 @@ function fitProject(){
 frame.addEventListener('load',fitProject);
 if(frame.contentDocument?.readyState === 'complete') fitProject();
 </script></section>
-</main><section class="close"><h2>Let’s talk for 15 minutes.</h2><div class="actions"><a class="book" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20%E2%80%93%20Applied%20AI%20and%20Automation%20Specialist">Book a 15-minute call</a><a href="tel:0406572461">0406 572 461</a></div></section><footer><span>Nathaniel Gaitho <b>·</b></span> <a href="https://github.com/nkipr4787-bit">github.com/nkipr4787-bit</a> · <a href="tel:0406572461">0406 572 461</a></footer>
+</main><section class="close" id="contact"><h2>Let’s talk for 15 minutes.</h2><div class="actions"><a class="book" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20%E2%80%93%20Applied%20AI%20and%20Automation%20Specialist">Book a 15-minute call</a><a href="tel:0406572461">0406 572 461</a></div></section><footer>Nathaniel Gaitho · <a href="https://github.com/nkipr4787-bit">github.com/nkipr4787-bit</a> · <a href="tel:0406572461">0406 572 461</a></footer>
 </body></html>

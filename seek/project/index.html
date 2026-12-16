@@ -184,7 +184,9 @@ body>main.shell h1,.intro h1{font-size:clamp(26px,3vw,36px);padding:22px 0}
 #standalone .credits{display:block;margin:0;border-top:1px solid #dddde1;font-size:15px;line-height:1.9;padding:24px 12px 0;color:#56565b;background:#fff}
 #standalone .credits a{color:inherit;white-space:nowrap}
 @media(max-width:600px){#standalone .credits span{display:block}#standalone .credits b{display:none}}
-</style></head>
+</style><link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="theme.css">
+</head>
 <body>
 
 <main>
@@ -193,7 +195,7 @@ body>main.shell h1,.intro h1{font-size:clamp(26px,3vw,36px);padding:22px 0}
   <section class="section" aria-labelledby="comparison-title">
     <div class="section-head">
       <h2 id="comparison-title">Listing review</h2>
-      <p>Ten listings</p>
+
     </div>
     <div class="metrics" id="metrics"></div>
   </section>
@@ -208,7 +210,7 @@ body>main.shell h1,.intro h1{font-size:clamp(26px,3vw,36px);padding:22px 0}
         <div class="step">
           <div>
             <h3>Queue assignment</h3>
-            <p>Each listing goes to the operations team. Can the first reviewer assign it instead?</p>
+            <p>Can the first reviewer assign the listing?</p>
           </div>
           <label>
 
@@ -221,7 +223,7 @@ body>main.shell h1,.intro h1{font-size:clamp(26px,3vw,36px);padding:22px 0}
         <div class="step">
           <div>
             <h3>Second field check</h3>
-            <p>Can the reviewer check all the fields in one pass?</p>
+            <p>Can one reviewer check every field?</p>
           </div>
           <label>
 
@@ -232,14 +234,14 @@ body>main.shell h1,.intro h1{font-size:clamp(26px,3vw,36px);padding:22px 0}
             </select>
           </label>
         </div>
-        <p class="footnote">A person still checks the policy and approves publication.</p>
+
       </div>
     </section>
 
     <section class="section" aria-labelledby="wait-title">
       <div class="section-head">
         <h2 id="wait-title">Waiting by step</h2>
-        <p>Average waiting minutes per listing in the log.</p>
+        <p>Average wait per listing</p>
       </div>
       <div class="body-pad">
         <div class="table-scroll">
@@ -256,7 +258,7 @@ body>main.shell h1,.intro h1{font-size:clamp(26px,3vw,36px);padding:22px 0}
       <p></p>
     </div>
     <div class="body-pad">
-      <p class="control-intro">Only complete listings above the threshold could skip the first check.</p>
+      <p class="control-intro">Only complete listings qualify.</p>
       <div class="control-block">
         <label class="control-label" for="confidence">
           <span>Minimum confidence to skip the first check</span>
@@ -281,7 +283,7 @@ body>main.shell h1,.intro h1{font-size:clamp(26px,3vw,36px);padding:22px 0}
     <div class="section-head case-head">
       <div>
         <h2 id="event-title">Listing history</h2>
-        <p>Each event carries its owner, wait and work time.</p>
+
       </div>
       <label>
 

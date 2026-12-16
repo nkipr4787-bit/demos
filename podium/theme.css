@@ -1,0 +1,2 @@
+@font-face{font-family:"Inter";src:url("type.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#1C1B18;--accent:#AF4E30;--bright:#F7F4ED;--wash:#F7F4ED;--closing:#F7F4ED;--mast:#1C1B18;--on:white;--contrast:#101010;--action:#F7F4ED;--label:#101010;--face:"Inter",Arial,sans-serif;--mark:175px;--size:52.4px;}

@@ -8,12 +8,14 @@
     <script>
       if (self !== top) document.documentElement.classList.add('embedded');
     </script>
-  </head>
+  <link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="theme.css">
+</head>
   <body>
     <main>
       <header class="hero">
         <h1>A paddock planner</h1>
-        <p>Draw a boundary and see which line the mob follows while the collars confirm the change.</p>
+        <p>Draw a boundary and watch for collar confirmations.</p>
       </header>
       <div class="layout">
         <section aria-label="Draw a paddock">
@@ -76,7 +78,7 @@
         g = cv.getContext('2d');
       const W = cv.width,
         H = cv.height;
-      const accent = getComputedStyle(cv).getPropertyValue('--accent');
+      const accent = getComputedStyle(cv).getPropertyValue('--bright').trim();
       const trough = { x: 760, y: 170, r: 26 };
       let pts = [],
         closed = false,
@@ -299,10 +301,10 @@
         });
       }
       function draw() {
-        g.fillStyle = '#f6f6f8';
+        g.fillStyle = '#F7F7F7';
         g.fillRect(0, 0, W, H);
         g.lineWidth = 2;
-        g.strokeStyle = '#e6e6e9';
+        g.strokeStyle = '#E6E7E8';
         for (let i = -300; i <= 1150; i += 46) {
           g.beginPath();
           g.moveTo(i, 0);
@@ -318,7 +320,7 @@
         g.lineWidth = 5;
         g.strokeStyle = accent;
         g.stroke();
-        g.fillStyle = accent;
+        g.fillStyle = '#231E1F';
         g.font = '600 32px ' + getComputedStyle(cv).fontFamily;
         g.textAlign = 'center';
         g.fillText('Water', trough.x, trough.y + 68);
@@ -326,7 +328,7 @@
           const outside = active && !inPoly(c.x, c.y, active);
           g.beginPath();
           g.arc(c.x, c.y, 10, 0, Math.PI * 2);
-          g.fillStyle = outside ? accent : '#242426';
+          g.fillStyle = outside ? accent : '#231E1F';
           g.fill();
           if (c.tone > 0) {
             g.beginPath();
