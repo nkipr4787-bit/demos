@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d3880">
-<title>Listing Review Workbench · SEEK concept</title>
-<meta name="description" content="A process redesign workbench using fictional listing review events.">
+<title>Listing Review Workbench · SEEK</title>
+<meta name="description" content="Compare wait times for job listings.">
 <link rel="icon" href="data:,">
 <style>
 :root {
   color-scheme: light;
   --blue: #0d3880;
-  --ink: #202631;
-  --muted: #5c6570;
-  --line: #d8dde3;
+  --ink: #1d1d1f;
+  --muted: #626267;
+  --line: #dcdce0;
   --paper: #ffffff;
   --ground: #f4f6f8;
-  --wash: #edf2f8;
-  --good: #17633b;
-  --bad: #8b344f;
+  --wash: #f6f6f8;
+  --good: #1d1d1f;
+  --bad: #1d1d1f;
   font-family: "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
   background: var(--ground);
@@ -42,9 +42,9 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 main { padding: 42px 0 64px; }
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 330px); gap: 44px; align-items: end; margin-bottom: 30px; }
 h1, h2, h3, p { margin: 0; }
-h1 { max-width: 760px; color: #172536; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.03; letter-spacing: -.055em; font-weight: 650; }
-.dek { max-width: 650px; margin-top: 14px; color: #424d5a; font-size: 17px; }
-.sample-note { border-left: 2px solid var(--blue); padding: 8px 0 8px 14px; color: var(--muted); font-size: 13px; }
+h1 { max-width: 760px; color: #1d1d1f; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.03; letter-spacing: -.055em; font-weight: 650; }
+.dek { max-width: 650px; margin-top: 14px; color: #1d1d1f; font-size: 17px; }
+
 .section { margin-top: 26px; background: var(--paper); border: 1px solid var(--line); }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 18px; padding: 22px 24px 18px; border-bottom: 1px solid var(--line); }
 h2 { font-size: 21px; line-height: 1.2; letter-spacing: -.025em; font-weight: 650; }
@@ -53,7 +53,7 @@ h3 { font-size: 16px; line-height: 1.28; font-weight: 650; }
 .metrics { padding: 0 24px 10px; }
 .metric-row { display: grid; grid-template-columns: minmax(0, 1.4fr) .8fr .8fr; gap: 16px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid #e7eaee; }
 .metric-row:last-child { border-bottom: 0; }
-.metric-row > :first-child { color: #344253; font-size: 14px; }
+.metric-row > :first-child { color: #1d1d1f; font-size: 14px; }
 .metric-row > :not(:first-child) { font-size: 14px; font-variant-numeric: tabular-nums; }
 .metric-head { color: var(--muted); font-size: 12px !important; font-weight: 600; }
 .metric-head > :first-child { color: var(--muted); }
@@ -64,7 +64,7 @@ h3 { font-size: 16px; line-height: 1.28; font-weight: 650; }
 .step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(158px, 190px); align-items: start; gap: 18px; padding: 15px 0; border-bottom: 1px solid #e7eaee; }
 .step:last-child { border-bottom: 0; }
 .step p { margin-top: 4px; color: var(--muted); font-size: 13px; }
-.step select { width: 100%; min-height: 42px; padding: 8px 34px 8px 10px; border: 1px solid #aeb8c4; border-radius: 3px; background: white; }
+.step select { width: 100%; min-height: 42px; padding: 8px 34px 8px 10px; border: 1px solid #a1a1a6; border-radius: 3px; background: white; }
 .step label { display: block; }
 .step-label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 12px; }
 .step-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -76,7 +76,7 @@ h3 { font-size: 16px; line-height: 1.28; font-weight: 650; }
 .step-table th:first-child { padding-left: 0; }
 .step-table td:last-child, .step-table th:last-child { padding-right: 0; }
 .footnote { margin-top: 12px; color: var(--muted); font-size: 12px; }
-.control-intro { max-width: 720px; color: #46515e; font-size: 14px; }
+.control-intro { max-width: 720px; color: #1d1d1f; font-size: 14px; }
 .control-block { margin-top: 19px; padding-top: 16px; border-top: 1px solid #e7eaee; }
 .control-label { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 14px; font-weight: 600; }
 .control-label output { color: var(--blue); font-size: 14px; font-variant-numeric: tabular-nums; }
@@ -90,16 +90,16 @@ input[type="range"] { width: 100%; margin: 13px 0 7px; }
 .gate-status.good { color: var(--good); }
 .gate-status.bad { color: var(--bad); }
 .rule-copy { margin-top: 9px; color: var(--muted); font-size: 12px; }
-.human-rule { margin-top: 14px; padding-left: 12px; border-left: 2px solid var(--blue); color: #354252; font-size: 13px; }
+.human-rule { margin-top: 14px; padding-left: 12px; border-left: 2px solid var(--blue); color: #1d1d1f; font-size: 13px; }
 .case-head { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
-.case-head select { width: min(280px, 100%); min-height: 42px; padding: 8px 34px 8px 10px; border: 1px solid #aeb8c4; border-radius: 3px; background: white; }
+.case-head select { width: min(280px, 100%); min-height: 42px; padding: 8px 34px 8px 10px; border: 1px solid #a1a1a6; border-radius: 3px; background: white; }
 .case-summary { margin: 5px 0 17px; color: var(--muted); font-size: 13px; }
 .case-status { padding: 13px 0; border-top: 1px solid #e7eaee; border-bottom: 1px solid #e7eaee; font-size: 13px; }
 .case-status strong { font-weight: 650; }
 .table-scroll { overflow-x: auto; }
 .event-table { min-width: 470px; }
 .event-table td:first-child { font-weight: 600; }
-.event-table td:nth-child(2) { color: #53606d; }
+.event-table td:nth-child(2) { color: #1d1d1f; }
 .log-wrap { padding: 0 24px 22px; }
 .footer { padding: 0 0 24px; color: var(--muted); }
 .footer-line { font-size: 11px; line-height: 1.7; }
@@ -108,7 +108,7 @@ input[type="range"] { width: 100%; margin: 13px 0 7px; }
   .topbar-inner, main, footer { width: min(100% - 32px, 620px); }
   main { padding-top: 30px; }
   .intro { grid-template-columns: 1fr; gap: 16px; margin-bottom: 23px; }
-  .sample-note { max-width: 520px; }
+
   .analysis-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
   .analysis-grid .section { margin-top: 0; }
   .section { margin-top: 16px; }
@@ -155,28 +155,45 @@ input[type="range"] { width: 100%; margin: 13px 0 7px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+
+:root{--accent:#0d3880;--brand:var(--accent);--blue:var(--accent);--navy:var(--accent);--green:var(--accent);--ink:#1d1d1f;--line:#dddde0;--rule:#dddde0;--bg:white;--paper:white;--ground:white;--tint:#f5f5f7;--radius:9px}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;background:white;color:#1d1d1f;display:flow-root;padding-bottom:25px;letter-spacing:-.012em}
+button,input,select,textarea,h1,h2,h3{font-family:inherit}
+body>header{background:#fff;color:var(--ink)}
+h1,h2,h3{letter-spacing:-.032em;font-weight:650}
+h1 svg,.title svg{display:none}
+header h1{font-size:22px;color:var(--ink)}
+header nav button[aria-current]{color:var(--accent)}
+.primary,.button.primary{background:var(--accent);color:white;border-radius:9px}
+main{margin-top:20px}
+.row[aria-pressed=true]{background:#f6f6f8;box-shadow:inset 3px 0 var(--accent)}
+input,select,textarea{border-radius:7px}
+a{color:var(--accent)}
+body>main.shell h1,.intro h1{font-size:clamp(26px,3vw,36px);padding:22px 0}
+#detail{border-top-color:var(--accent)}
+@media(max-width:680px){body{min-width:0}main{margin-top:0}input,select,textarea{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
-</head>
+<style>
+#standalone{margin:52px auto 0;border-top:1px solid #dddde1;text-align:center}
+#standalone h2{font-weight:700;line-height:1.1;color:#1d1d1f;font-size:clamp(32px,4vw,52px);margin:0}
+#standalone .actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;border:0;margin:24px auto 0;padding:0;font-size:16px}
+#standalone .actions a{font-weight:600;padding:13px 0;text-decoration:none;color:var(--accent)}
+#standalone .actions .book{border-radius:10px;color:white;background:var(--accent);padding-inline:16px}
+#standalone .close{padding:64px 16px}
+#standalone .credits{display:block;margin:0;border-top:1px solid #dddde1;font-size:15px;line-height:1.9;padding:24px 12px 0;color:#56565b;background:#fff}
+#standalone .credits a{color:inherit;white-space:nowrap}
+@media(max-width:600px){#standalone .credits span{display:block}#standalone .credits b{display:none}}
+</style></head>
 <body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="wordmark">Listing review workbench</div>
-    <div class="top-note">Ten fictional records · Local demo</div>
-  </div>
-</header>
+
 <main>
-  <section class="intro" aria-labelledby="page-title">
-    <div>
-      <h1 id="page-title">Fix the flow before adding AI</h1>
-      <p class="dek">A process redesign workbench for a fictional job-listing review. Change the workflow, then compare the same event log before and after.</p>
-    </div>
-    <p class="sample-note">All records, timings, defects and confidence scores are sample data. They do not describe SEEK’s process or results.</p>
-  </section>
+
 
   <section class="section" aria-labelledby="comparison-title">
     <div class="section-head">
-      <h2 id="comparison-title">Process measures</h2>
-      <p>Recalculated from the ten sample records as you edit the flow.</p>
+      <h2 id="comparison-title">Listing review</h2>
+      <p>Ten listings</p>
     </div>
     <div class="metrics" id="metrics"></div>
   </section>
@@ -184,17 +201,17 @@ input[type="range"] { width: 100%; margin: 13px 0 7px; }
   <div class="analysis-grid">
     <section class="section" aria-labelledby="redesign-title">
       <div class="section-head">
-        <h2 id="redesign-title">Redesign before automation</h2>
-        <p>Test the handoff and repeated check with the process owner.</p>
+        <h2 id="redesign-title">Review steps</h2>
+        <p></p>
       </div>
       <div class="body-pad">
         <div class="step">
           <div>
             <h3>Queue assignment</h3>
-            <p>Intake triage routes each listing to Listing Ops. Remove only if the owner can be set at intake.</p>
+            <p>Each listing goes to the operations team. Can the first reviewer assign it instead?</p>
           </div>
           <label>
-            <span class="step-label">Proposed change</span>
+
             <select id="routingAction" aria-label="Queue assignment redesign">
               <option value="keep">Keep</option>
               <option value="remove" selected>Remove</option>
@@ -204,10 +221,10 @@ input[type="range"] { width: 100%; margin: 13px 0 7px; }
         <div class="step">
           <div>
             <h3>Second field check</h3>
-            <p>Listing Ops repeats a metadata check. Merge it only if one review can own both checks.</p>
+            <p>Can the reviewer check all the fields in one pass?</p>
           </div>
           <label>
-            <span class="step-label">Proposed change</span>
+
             <select id="duplicateAction" aria-label="Second field check redesign">
               <option value="keep">Keep</option>
               <option value="merge" selected>Merge</option>
@@ -215,60 +232,60 @@ input[type="range"] { width: 100%; margin: 13px 0 7px; }
             </select>
           </label>
         </div>
-        <p class="footnote">Policy review, hirer corrections and human release approval stay in the flow.</p>
+        <p class="footnote">A person still checks the policy and approves publication.</p>
       </div>
     </section>
 
     <section class="section" aria-labelledby="wait-title">
       <div class="section-head">
         <h2 id="wait-title">Waiting by step</h2>
-        <p>Average waiting minutes per listing in the sample log.</p>
+        <p>Average waiting minutes per listing in the log.</p>
       </div>
       <div class="body-pad">
         <div class="table-scroll">
           <table class="step-table" id="waitTable"></table>
         </div>
-        <p class="footnote">Handoffs count each change of named owner, including a hirer response or system publish.</p>
+        <p class="footnote">A handover counts each change of owner.</p>
       </div>
     </section>
   </div>
 
   <section class="section" aria-labelledby="ai-title">
     <div class="section-head">
-      <h2 id="ai-title">A bounded AI assist</h2>
-      <p>Place it after field rules are agreed and before specialist policy review.</p>
+      <h2 id="ai-title">Which listings need a reviewer?</h2>
+      <p></p>
     </div>
     <div class="body-pad">
-      <p class="control-intro">The example predicts whether required listing fields are complete. A high-confidence suggestion could bypass the first manual completeness check only after the control below is met. Incomplete or low-confidence cases stay with a reviewer.</p>
+      <p class="control-intro">Only complete listings above the threshold could skip the first check.</p>
       <div class="control-block">
         <label class="control-label" for="confidence">
-          <span>Confidence threshold for a first-check bypass</span>
+          <span>Minimum confidence to skip the first check</span>
           <output id="thresholdValue" for="confidence">95%</output>
         </label>
         <input id="confidence" type="range" min="85" max="99" value="95">
         <div class="range-caption"><span>More cases reviewed</span><span>Fewer cases considered</span></div>
         <dl class="gate-stats">
           <div><dt>High-confidence suggestions</dt><dd id="candidateCount">0</dd></div>
-          <div><dt>Agreement with sample labels</dt><dd id="agreementValue">No eligible cases</dd></div>
-          <div><dt>Evidence needed by example rule</dt><dd>100 reviewed records</dd></div>
-          <div><dt>Sample label conformance rule</dt><dd>98% or higher</dd></div>
+          <div><dt>Agreement with reviewers</dt><dd id="agreementValue">No eligible cases</dd></div>
+          <div><dt>Minimum evidence</dt><dd>100 reviewed records</dd></div>
+          <div><dt>Required agreement</dt><dd>98% or higher</dd></div>
         </dl>
         <p class="gate-status bad" id="gateStatus" role="status" aria-live="polite"></p>
-        <p class="rule-copy">These are example pilot settings, not SEEK standards. Agreement is checked against fictional labels. The sample is too small to open the bypass.</p>
+        <p class="rule-copy">Ten records are too few to skip a review.</p>
       </div>
-      <p class="human-rule">Human control: policy decisions and final release approval remain with people. Compare audited AI suggestions with reviewer-confirmed outcomes; pause the bypass if conformance falls below the agreed rule.</p>
+      <p class="human-rule">A person still checks policy and approves publication.</p>
     </div>
   </section>
 
   <section class="section" aria-labelledby="event-title">
     <div class="section-head case-head">
       <div>
-        <h2 id="event-title">Inspect a sample record</h2>
+        <h2 id="event-title">Listing history</h2>
         <p>Each event carries its owner, wait and work time.</p>
       </div>
       <label>
-        <span class="step-label">Fictional listing</span>
-        <select id="caseSelect" aria-label="Choose a fictional listing"></select>
+
+        <select id="caseSelect" aria-label="Choose a listing"></select>
       </label>
     </div>
     <div class="log-wrap">
@@ -280,10 +297,7 @@ input[type="range"] { width: 100%; margin: 13px 0 7px; }
     </div>
   </section>
 </main>
-<footer class="footer">
-  <p class="footer-line">Concept by Nathaniel Gaitho · <a href="https://github.com/nkipr4787-bit">github.com/nkipr4787-bit</a> · <a href="tel:0406572461">0406 572 461</a> · Not affiliated with SEEK. All records and scores are fictional sample data.</p>
-  <a class="call" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20about%20the%20SEEK%20workflow%20concept">Book a 15-minute call</a>
-</footer>
+
 <script>
 "use strict";
 const records = [
@@ -411,7 +425,7 @@ function renderMetrics() {
     ["Hirer correction loops",before.loops + " loops",after.loops + " loops"],
     ["First-pass error rate",before.defects + "/10 · " + formatPercent(before.defects,records.length),after.defects + "/10 · " + formatPercent(after.defects,records.length)],
     ["Hirer effort · touchpoints",before.touchpoints + " touches",after.touchpoints + " touches"],
-    ["Work capacity returned (sample)","n/a",returned + " min"]
+    ["Work time saved","n/a",returned + " min"]
   ];
   metricsNode.innerHTML = '<div class="metric-row metric-head"><span>Measure</span><span>Current</span><span>Redesigned</span></div>' +
     rows.map(function(row) {
@@ -464,10 +478,10 @@ function renderGate() {
   const conforms = agreement >= .98;
   if (enough && conforms) {
     status.className = "gate-status good";
-    status.textContent = "Gate clear for the bounded completeness step. Human policy review and release stay required.";
+    status.textContent = "The first check can be skipped. A person still approves publication.";
   } else {
     status.className = "gate-status bad";
-    status.textContent = "Hold the bypass. Keep first-check review with a person while evidence is gathered.";
+    status.textContent = "Keep the first review. We need more records.";
   }
 }
 function renderCaseOptions() {
@@ -486,14 +500,14 @@ function renderCase() {
   const gateOpen = candidates.length >= 100 && agreement >= .98;
   let proposal;
   if (!candidate) {
-    proposal = "Keep a human completeness check. This suggestion is below the selected confidence threshold or predicts missing fields.";
+    proposal = "A reviewer needs to check for missing fields.";
   } else if (!gateOpen) {
-    proposal = "High-confidence suggestion, " + record.confidence + "%. Held for a human check because the sample has not met the evidence rule.";
+    proposal = "Confidence is " + record.confidence + "%. A reviewer still checks this listing.";
   } else {
-    proposal = "High-confidence suggestion, " + record.confidence + "%. The configured sample gate permits a first-check bypass.";
+    proposal = "Confidence is " + record.confidence + "%. This listing can skip the first check.";
   }
   document.getElementById("caseSummary").textContent = record.note + " · " + record.loops.length + (record.loops.length === 1 ? " correction round" : " correction rounds");
-  document.getElementById("caseStatus").innerHTML = "<strong>AI placement:</strong> " + proposal + " Human policy review and final release approval remain in the flow.";
+  document.getElementById("caseStatus").innerHTML = proposal;
   const rows = events.map(function(event) {
     const label = event.label + (event.step === "hirer" ? " · response" : "");
     return "<tr><td>" + label + "</td><td>" + event.owner + "</td><td>" + minutesLabel(event.wait) + "</td><td>" + event.work + " min</td></tr>";
@@ -512,5 +526,7 @@ confidence.addEventListener("input",function() { renderGate(); renderCase(); });
 caseSelect.addEventListener("change",renderCase);
 update();
 </script>
+<div id="standalone"><section class="close"><h2>Let’s talk for 15 minutes.</h2><div class="actions"><a class="book" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20%E2%80%93%20Forward%20Deployed%20AI%20Process%20Engineer">Book a 15-minute call</a><a href="tel:0406572461">0406 572 461</a></div></section><footer class="credits"><span>Nathaniel Gaitho <b>·</b></span> <a href="https://github.com/nkipr4787-bit">github.com/nkipr4787-bit</a> · <a href="tel:0406572461">0406 572 461</a></footer></div>
+<script>if(self!==top)document.getElementById("standalone").remove()</script>
 </body>
 </html>

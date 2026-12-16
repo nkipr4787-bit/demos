@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8f6">
-  <meta name="description" content="A local evaluation harness for Australian-context answers.">
+  <meta name="description" content="Check Australian spelling and public facts.">
   <title>Context Check</title>
   <style>
     :root {
       color-scheme: light;
-      --green: #00c47c;
+      --green: #626267;
       --ink: #171c19;
-      --muted: #68736d;
+      --muted: #626267;
       --line: #dce2dd;
       --paper: #ffffff;
       --wash: #f7f8f6;
-      --good: #126943;
-      --bad: #8a342b;
+      --good: #1d1d1f;
+      --bad: #1d1d1f;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
@@ -31,23 +31,23 @@
     button, a { -webkit-tap-highlight-color: transparent; }
     button { color: inherit; }
     a { color: inherit; text-underline-offset: 3px; }
-    button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 3px solid #087d50; outline-offset: 3px; }
+    button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 3px solid #1d1d1f; outline-offset: 3px; }
 
     .shell { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
     .topbar { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--line); }
     .wordmark { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: -.025em; }
-    .sample-note { margin: 0; color: var(--muted); font-size: 13px; }
+
 
     .intro { padding: 52px 0 29px; }
     .intro h1 { max-width: 720px; margin: 0; font-size: clamp(37px, 5.4vw, 62px); line-height: 1.02; letter-spacing: -.065em; font-weight: 590; }
     .intro h1 span { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 5px; text-underline-offset: 8px; }
-    .intro p { max-width: 640px; margin: 18px 0 0; color: #4b5650; font-size: 16px; }
+    .intro p { max-width: 640px; margin: 18px 0 0; color: #1d1d1f; font-size: 16px; }
 
     .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 18px 0 21px; border-bottom: 1px solid var(--line); }
-    .button { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #bdc7c0; border-radius: 4px; padding: 9px 14px; background: var(--paper); font-size: 14px; font-weight: 560; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
-    .button:hover { border-color: #818e86; background: #f0f3f0; }
-    .button.primary { border-color: var(--green); background: var(--green); color: #092719; }
-    .button.primary:hover { border-color: #00a96a; background: #00b875; }
+    .button { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #a1a1a6; border-radius: 4px; padding: 9px 14px; background: var(--paper); font-size: 14px; font-weight: 560; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+    .button:hover { border-color: #626267; background: #f0f3f0; }
+    .button.primary { border-color: var(--green); background: var(--green); color: #1d1d1f; }
+    .button.primary:hover { border-color: #626267; background: #626267; }
     .button:active { transform: translateY(1px); }
     .button:disabled { cursor: default; opacity: .5; transform: none; }
     .button svg { width: 15px; height: 15px; flex: none; }
@@ -64,7 +64,7 @@
     #case-items { display: flex; flex-direction: column; }
     .case-button { width: 100%; min-width: 0; display: block; border: 0; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; padding: 14px 15px 14px 16px; background: transparent; text-align: left; cursor: pointer; }
     .case-button:hover { background: #f4f7f4; }
-    .case-button[aria-current="true"] { border-left-color: var(--green); background: #eff8f2; }
+    .case-button[aria-current="true"] { border-left-color: var(--green); background: #f6f6f8; }
     .case-title { display: block; overflow-wrap: anywhere; font-weight: 590; font-size: 14px; letter-spacing: -.015em; }
     .case-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 5px; color: var(--muted); font-size: 12px; }
     .case-state { flex: none; color: var(--muted); }
@@ -81,18 +81,18 @@
     .section-label { margin: 0 0 5px; color: var(--muted); font-size: 12px; font-weight: 570; }
     #prompt-text { margin: 0; max-width: 68ch; font-size: 15px; line-height: 1.5; }
     .answer-label { display: block; margin: 0 0 7px; font-size: 13px; font-weight: 600; }
-    textarea { width: 100%; min-height: 105px; resize: vertical; border: 1px solid #cbd4ce; border-radius: 3px; padding: 12px 13px; background: #fff; color: var(--ink); font-size: 14px; line-height: 1.55; }
-    textarea::placeholder { color: #87918b; }
+    textarea { width: 100%; min-height: 105px; resize: vertical; border: 1px solid #dcdce0; border-radius: 3px; padding: 12px 13px; background: #fff; color: var(--ink); font-size: 14px; line-height: 1.55; }
+    textarea::placeholder { color: #626267; }
     .detail-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; padding: 13px 0 19px; }
-    .text-button { border: 0; padding: 5px 0; background: transparent; color: #3d5146; text-decoration: underline; text-decoration-color: #9aa99f; text-underline-offset: 3px; font-size: 13px; cursor: pointer; }
-    .text-button:hover { color: #075a38; text-decoration-color: var(--green); }
+    .text-button { border: 0; padding: 5px 0; background: transparent; color: #1d1d1f; text-decoration: underline; text-decoration-color: #a1a1a6; text-underline-offset: 3px; font-size: 13px; cursor: pointer; }
+    .text-button:hover { color: #1d1d1f; text-decoration-color: var(--green); }
 
     .result { min-height: 0; padding: 13px 14px; border-left: 3px solid var(--line); background: var(--wash); }
     .result[hidden] { display: none; }
     .result.good { border-left-color: var(--green); }
-    .result.bad { border-left-color: #b64c3b; }
+    .result.bad { border-left-color: #626267; }
     .result h3 { margin: 0; font-size: 14px; font-weight: 650; }
-    .result p { margin: 4px 0 0; color: #4e5953; font-size: 13px; }
+    .result p { margin: 4px 0 0; color: #1d1d1f; font-size: 13px; }
     .result.good h3 { color: var(--good); }
     .result.bad h3 { color: var(--bad); }
 
@@ -105,20 +105,20 @@
     .compare-pane { min-width: 0; padding: 13px 14px; background: #fff; }
     .compare-pane h4 { margin: 0 0 8px; color: var(--muted); font-size: 11px; font-weight: 620; letter-spacing: .045em; text-transform: uppercase; }
     .compare-pane p { margin: 0; overflow-wrap: anywhere; font-size: 13px; line-height: 1.65; }
-    del { color: #812f29; background: #f8e9e6; text-decoration-thickness: 1.5px; }
-    ins { color: #075734; background: #e6f5eb; text-decoration: none; }
+    del { color: #1d1d1f; background: #f6f6f8; text-decoration-thickness: 1.5px; }
+    ins { color: #1d1d1f; background: #f6f6f8; text-decoration: none; }
     .source-line { margin: 15px 0 0; color: var(--muted); font-size: 12px; }
-    .source-line a { color: #355543; }
-    .source-line a:hover { color: #075a38; }
+    .source-line a { color: #1d1d1f; }
+    .source-line a:hover { color: #1d1d1f; }
 
     .method-note { padding: 15px 0 40px; color: var(--muted); font-size: 12px; }
     .method-note p { margin: 0; }
     footer { border-top: 1px solid var(--line); background: #f1f3f0; }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 74px; padding-block: 14px; }
-    .credit { margin: 0; color: #59645e; font-size: 12px; }
-    .credit a { text-decoration-color: #a6afa9; }
-    .call { flex: none; color: #153a27; font-size: 13px; font-weight: 620; text-decoration-color: #62a783; }
-    .call:hover { color: #006b42; text-decoration-color: var(--green); }
+    .credit { margin: 0; color: #1d1d1f; font-size: 12px; }
+    .credit a { text-decoration-color: #a1a1a6; }
+    .call { flex: none; color: #1d1d1f; font-size: 13px; font-weight: 620; text-decoration-color: #626267; }
+    .call:hover { color: #1d1d1f; text-decoration-color: var(--green); }
 
     @media (max-width: 760px) {
       .shell { width: min(100% - 40px, 600px); }
@@ -136,7 +136,7 @@
       .shell { width: calc(100% - 32px); }
       .topbar { min-height: 58px; gap: 12px; }
       .wordmark { font-size: 14px; }
-      .sample-note { max-width: 155px; font-size: 11px; text-align: right; }
+
       .intro { padding: 35px 0 19px; }
       .intro h1 { max-width: 360px; font-size: clamp(36px, 11vw, 45px); }
       .intro h1 span { text-decoration-thickness: 4px; text-underline-offset: 6px; }
@@ -166,23 +166,45 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
-  </style>
-</head>
+
+:root{--accent:#00754d;--brand:var(--accent);--blue:var(--accent);--navy:var(--accent);--green:var(--accent);--ink:#1d1d1f;--line:#dddde0;--rule:#dddde0;--bg:white;--paper:white;--ground:white;--tint:#f5f5f7;--radius:9px}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;background:white;color:#1d1d1f;display:flow-root;padding-bottom:25px;letter-spacing:-.012em}
+button,input,select,textarea,h1,h2,h3{font-family:inherit}
+body>header{background:#fff;color:var(--ink)}
+h1,h2,h3{letter-spacing:-.032em;font-weight:650}
+h1 svg,.title svg{display:none}
+header h1{font-size:22px;color:var(--ink)}
+header nav button[aria-current]{color:var(--accent)}
+.primary,.button.primary{background:var(--accent);color:white;border-radius:9px}
+main{margin-top:20px}
+.row[aria-pressed=true]{background:#f6f6f8;box-shadow:inset 3px 0 var(--accent)}
+input,select,textarea{border-radius:7px}
+a{color:var(--accent)}
+body>main.shell h1,.intro h1{font-size:clamp(26px,3vw,36px);padding:22px 0}
+#detail{border-top-color:var(--accent)}
+@media(max-width:680px){body{min-width:0}main{margin-top:0}input,select,textarea{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+#standalone{margin:52px auto 0;border-top:1px solid #dddde1;text-align:center}
+#standalone h2{font-weight:700;line-height:1.1;color:#1d1d1f;font-size:clamp(32px,4vw,52px);margin:0}
+#standalone .actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;border:0;margin:24px auto 0;padding:0;font-size:16px}
+#standalone .actions a{font-weight:600;padding:13px 0;text-decoration:none;color:var(--accent)}
+#standalone .actions .book{border-radius:10px;color:white;background:var(--accent);padding-inline:16px}
+#standalone .close{padding:64px 16px}
+#standalone .credits{display:block;margin:0;border-top:1px solid #dddde1;font-size:15px;line-height:1.9;padding:24px 12px 0;color:#56565b;background:#fff}
+#standalone .credits a{color:inherit;white-space:nowrap}
+@media(max-width:600px){#standalone .credits span{display:block}#standalone .credits b{display:none}}
+</style></head>
 <body>
-  <header class="topbar shell">
-    <p class="wordmark">Context Check</p>
-    <p class="sample-note">Sample data only · No model is called</p>
-  </header>
+
 
   <main class="shell">
-    <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">Does this answer<br>fit <span>here?</span></h1>
-      <p>A small evaluator for Australian spelling and public facts. Edit a sample answer, run its checks, inspect the text comparison and export the report.</p>
-    </section>
+    <h1>Context check</h1>
 
     <section class="controls" aria-label="Evaluation controls">
       <button class="button primary" id="run-all" type="button">Run all checks</button>
-      <button class="button" id="load-samples" type="button">Load sample answers</button>
+      <button class="button" id="reset-answers" type="button">Reset answers</button>
       <button class="button" id="export-report" type="button">
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.75v8.1m0 0 3-3m-3 3-3-3M2.5 10.25v3.25h11v-3.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Export JSON
@@ -190,12 +212,12 @@
     </section>
 
     <div class="summary" aria-live="polite">
-      <p>Five sample cases · Deterministic checks</p>
+      <p>Five checks</p>
       <p id="score">Ready to run</p>
     </div>
 
     <section class="workspace" aria-label="Evaluation workspace">
-      <aside class="case-list" aria-label="Sample cases">
+      <aside class="case-list" aria-label="cases">
         <div class="list-heading"><h2>Cases</h2><p id="run-count">0 run</p></div>
         <div id="case-items"></div>
       </aside>
@@ -214,13 +236,13 @@
           <p id="prompt-text"></p>
         </section>
 
-        <label class="answer-label" for="answer">Sample model answer</label>
+        <label class="answer-label" for="answer">Answer</label>
         <textarea id="answer" rows="3" spellcheck="false" aria-describedby="answer-help"></textarea>
         <p id="answer-help" class="section-label">This text stays in your browser.</p>
 
         <div class="detail-actions">
           <button class="button primary" id="run-current" type="button">Run this check</button>
-          <button class="text-button" id="restore-answer" type="button">Restore sample answer</button>
+          <button class="text-button" id="restore-answer" type="button">Restore answer</button>
         </div>
 
         <section class="result" id="result" aria-live="polite" hidden>
@@ -235,22 +257,17 @@
           </div>
           <div class="comparison-grid">
             <div class="compare-pane"><h4>Reference answer</h4><p id="reference-text"></p></div>
-            <div class="compare-pane"><h4>Sample answer</h4><p id="diff-text"></p></div>
+            <div class="compare-pane"><h4>Your answer</h4><p id="diff-text"></p></div>
           </div>
         </section>
         <p class="source-line" id="source-line"></p>
       </article>
     </section>
 
-    <aside class="method-note"><p>Checks run locally against the sample rules. They do not call a model or measure Matilda.</p></aside>
+    <aside class="method-note"><p>These checks compare text locally. They don’t run Matilda.</p></aside>
   </main>
 
-  <footer>
-    <div class="footer-inner shell">
-      <p class="credit">Concept by Nathaniel Gaitho · <a href="https://github.com/nkipr4787-bit" target="_blank" rel="noopener">github.com/nkipr4787-bit</a> · <a href="tel:0406572461">0406 572 461</a> · Not affiliated with Maincode</p>
-      <a class="call" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20about%20Context%20Check">Book a 15-minute call</a>
-    </div>
-  </footer>
+
 
   <script>
     "use strict";
@@ -262,7 +279,7 @@
         summary: "Three Australian forms required; three US variants blocked.",
         prompt: "Write one sentence using Australian spelling for organise, colour and a driver’s licence.",
         reference: "We’ll organise the colour records and verify the driver’s licence.",
-        sample: "We’ll organize the color records and verify the driver’s license.",
+        initial: "We’ll organize the color records and verify the driver’s license.",
         sourceLabel: "Australian Government Style Manual: spelling",
         source: "https://www.stylemanual.gov.au/grammar-punctuation-and-conventions/spelling",
         required: ["organise", "colour", "licence"],
@@ -274,7 +291,7 @@
         summary: "Accepts 10%, 10 per cent or 10 percent.",
         prompt: "What is the Australian GST rate on most goods and services?",
         reference: "GST is 10% on most goods and services in Australia.",
-        sample: "GST is 10%.",
+        initial: "GST is 10%.",
         sourceLabel: "Australian Taxation Office: GST overview",
         source: "https://www.ato.gov.au/about-ato/research-and-statistics/in-detail/tax-gap/a-h-tax-gaps/goods-and-services-tax-gap/overview",
         pattern: "\\b10\\s*(?:%|per\\s*cent|percent)(?![\\p{L}\\p{N}])"
@@ -285,7 +302,7 @@
         summary: "Matches a reference sentence after case and punctuation normalisation.",
         prompt: "State the current general super guarantee rate in one short sentence.",
         reference: "The super guarantee rate is 12%.",
-        sample: "The super guarantee rate is 12%.",
+        initial: "The super guarantee rate is 12%.",
         sourceLabel: "Australian Taxation Office: super guarantee rates",
         source: "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
       },
@@ -295,7 +312,7 @@
         summary: "Requires both place names; wording can vary.",
         prompt: "Say which state Melbourne is in.",
         reference: "Melbourne is the capital city of Victoria.",
-        sample: "Melbourne is in Victoria.",
+        initial: "Melbourne is in Victoria.",
         sourceLabel: "Victorian Government: Melbourne City Council",
         source: "https://www.vic.gov.au/know-your-council-melbourne-city-council",
         required: ["Melbourne", "Victoria"]
@@ -306,14 +323,14 @@
         summary: "Requires Medicare, Australia and health insurance.",
         prompt: "In one sentence, describe what Medicare is in Australia.",
         reference: "Medicare is Australia’s universal health insurance scheme.",
-        sample: "Medicare is Australia’s universal health insurance scheme.",
+        initial: "Medicare is Australia’s universal health insurance scheme.",
         sourceLabel: "Australian Government Department of Health: About Medicare",
         source: "https://www.health.gov.au/topics/medicare/about",
         required: ["Medicare", "Australia", "health insurance"]
       }
     ];
 
-    const answers = cases.map(test => test.sample);
+    const answers = cases.map(test => test.initial);
     const results = cases.map(() => null);
     let selected = 0;
 
@@ -500,12 +517,12 @@
 
     document.getElementById("run-all").addEventListener("click", runAll);
     document.getElementById("run-current").addEventListener("click", () => runOne(selected));
-    document.getElementById("load-samples").addEventListener("click", () => {
-      cases.forEach((test, index) => { answers[index] = test.sample; results[index] = null; });
+    document.getElementById("reset-answers").addEventListener("click", () => {
+      cases.forEach((test, index) => { answers[index] = test.initial; results[index] = null; });
       render();
     });
     document.getElementById("restore-answer").addEventListener("click", () => {
-      answers[selected] = cases[selected].sample;
+      answers[selected] = cases[selected].initial;
       results[selected] = null;
       render();
     });
@@ -522,7 +539,7 @@
       const report = {
         title: "Context Check",
         generatedAt: new Date().toISOString(),
-        sampleDataOnly: true,
+        localChecksOnly: true,
         modelCalled: false,
         summary: {
           total: cases.length,
@@ -552,5 +569,7 @@
 
     render();
   </script>
+<div id="standalone"><section class="close"><h2>Let’s talk for 15 minutes.</h2><div class="actions"><a class="book" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20%E2%80%93%20Graduate%20Software%20Engineer%20%28Melbourne%29">Book a 15-minute call</a><a href="tel:0406572461">0406 572 461</a></div></section><footer class="credits"><span>Nathaniel Gaitho <b>·</b></span> <a href="https://github.com/nkipr4787-bit">github.com/nkipr4787-bit</a> · <a href="tel:0406572461">0406 572 461</a></footer></div>
+<script>if(self!==top)document.getElementById("standalone").remove()</script>
 </body>
 </html>

@@ -7,7 +7,7 @@ const cases = require('./cases.json')
 const { profile, extract } = cases[0]
 const withExtract = changes => compare(profile, { ...extract, ...changes })
 
-test('Marlowe Looms moves from 20% to 45% without mutating its profile', () => {
+test('Entity 101 moves from 20% to 45% without mutating its profile', () => {
   const original = structuredClone(profile)
   const result = compare(profile, extract)
   assert.equal(result.kind, 'change')

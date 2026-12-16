@@ -1,5 +1,5 @@
-# Ownership Watch
+# Who owns the shares?
 
-A registry extract can disagree with the ownership recorded in a bank’s customer file. Ownership Watch checks the source dates and share counts, measures the change and drafts a request for evidence while keeping the case open.
+Change the share count and compare the bank’s file with the registry.
 
-How to try it: Compare Marlowe Looms, change 450 to 200 and back, approve the request and open its audit entry.
+In KYC 042, change 450 to 200 and compare the records. Restore 450, approve the request for evidence and open the audit entry.

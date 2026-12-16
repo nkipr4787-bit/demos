@@ -60,7 +60,7 @@
         '<span class="case-meta"><span>' + escapeText(record.employer_ref) + '</span>' +
         '<span>' + escapeText(record.quarter) + '</span></span>' +
         '<span class="case-gap">' +
-        (result.flagged ? "Apparent gap " + money(result.shortfall) : "No gap in sample records") +
+        (result.flagged ? "Apparent gap " + money(result.shortfall) : "No gap") +
         '</span>';
       button.addEventListener("click", function () {
         selectedId = record.id;
@@ -68,7 +68,7 @@
       });
       caseList.appendChild(button);
     });
-    caseCount.textContent = records.length + " sample cases";
+    caseCount.textContent = records.length + " cases";
   }
 
   function auditMarkup(items) {
@@ -81,7 +81,7 @@
   function renderDetails() {
     const record = selectedRecord();
     if (!record) {
-      caseView.innerHTML = '<p class="error">No sample case is available.</p>';
+      caseView.innerHTML = '<p class="error">No case is available.</p>';
       return;
     }
 
@@ -95,24 +95,21 @@
         '<p class="detail-status">' + escapeText(record.status) + '</p>' +
       '</header>' +
       '<div class="summary">' +
-        '<div class="summary-item"><p>12% reference amount</p><strong>' + money(result.expected) + '</strong>' +
-        '<p class="summary-explainer">OTE multiplied by the sample rate</p></div>' +
-        '<div class="summary-item"><p>Contribution recorded</p><strong>' + money(record.contribution_received) + '</strong>' +
-        '<p class="summary-explainer">In the sample contribution record</p></div>' +
-        '<div class="summary-item"><p>' + escapeText(finding) + '</p><strong>' + money(result.shortfall) + '</strong>' +
-        '<p class="summary-explainer">Check original records before taking action</p></div>' +
+        '<div class="summary-item"><p>12% reference amount</p><strong>' + money(result.expected) + '</strong></div>' +
+        '<div class="summary-item"><p>Contribution recorded</p><strong>' + money(record.contribution_received) + '</strong></div>' +
+        '<div class="summary-item"><p>' + escapeText(finding) + '</p><strong>' + money(result.shortfall) + '</strong></div>' +
       '</div>' +
       '<section class="data-section" aria-labelledby="check-title">' +
         '<h3 id="check-title">Contribution check</h3>' +
-        '<table class="record-table"><thead><tr><th>Sample record</th><th>Quarter</th><th>OTE</th><th>12% reference</th><th>Recorded</th></tr></thead>' +
+        '<table class="record-table"><thead><tr><th>Record</th><th>Quarter</th><th>OTE</th><th>12% reference</th><th>Recorded</th></tr></thead>' +
         '<tbody><tr>' +
-          '<td data-label="Sample record">' + escapeText(record.member_ref) + '</td>' +
+          '<td data-label="Record">' + escapeText(record.member_ref) + '</td>' +
           '<td data-label="Quarter">' + escapeText(record.quarter) + '</td>' +
           '<td data-label="OTE">' + money(record.ordinary_time_earnings) + '</td>' +
           '<td data-label="12% reference">' + money(result.expected) + '</td>' +
           '<td data-label="Recorded">' + money(record.contribution_received) + '</td>' +
         '</tr></tbody></table>' +
-        '<p class="table-note">Sample payslip and contribution records only. A difference may have another explanation.</p>' +
+        '<p class="table-note">Check any gap against the original records.</p>' +
       '</section>' +
       '<form class="actions" id="status-form">' +
         '<div><label for="status-select">Case status</label><select id="status-select" name="status"></select></div>' +
@@ -120,9 +117,9 @@
         '<p class="notice" id="status-notice" role="status" aria-live="polite"></p>' +
       '</form>' +
       '<section class="audit-section" aria-labelledby="audit-title">' +
-        '<h3 id="audit-title">Audit history · sample events</h3>' +
+        '<h3 id="audit-title">Audit history</h3>' +
         '<ul class="audit-list">' + auditMarkup(record.audit) + '</ul>' +
-        '<p class="local-note">Changes stay in this browser session. Refreshing restores the sample data.</p>' +
+        '<p class="local-note">Changes stay in this browser session. Refreshing restores the data.</p>' +
       '</section>';
 
     const select = document.getElementById("status-select");
@@ -145,10 +142,10 @@
       record.status = nextStatus;
       record.audit.push({
         at: new Intl.DateTimeFormat("en-AU", { dateStyle: "medium", timeStyle: "short" }).format(new Date()),
-        event: "Status changed to " + nextStatus + " in this sample session"
+        event: "Status changed to " + nextStatus + " in this session"
       });
       render();
-      document.getElementById("status-notice").textContent = "Status saved and added to the sample audit history.";
+      document.getElementById("status-notice").textContent = "Status saved and added to the audit history.";
     });
   }
 
@@ -159,7 +156,7 @@
 
   fetch("./repo/sample_cases.json")
     .then(function (response) {
-      if (!response.ok) throw new Error("Could not load the sample records.");
+      if (!response.ok) throw new Error("Could not load the records.");
       return response.json();
     })
     .then(function (data) {
@@ -170,7 +167,7 @@
       render();
     })
     .catch(function () {
-      caseList.textContent = "Sample records could not be loaded.";
-      caseView.innerHTML = '<p class="error">The prototype could not load its local sample data.</p>';
+      caseList.textContent = "Records could not be loaded.";
+      caseView.innerHTML = '<p class="error">The tool could not load its local data.</p>';
     });
 }());

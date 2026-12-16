@@ -1,5 +1,5 @@
-# Kerbside Copilot
+# One repair or two?
 
-Repeated reports of a broken bin can create duplicate jobs, while neighbours at the same address may have separate problems. Kerbside Copilot compares reports with the job register and lets an officer approve the job and resident reply.
+Change the unit number to see whether the report matches an open job.
 
-How to try it: Check the first report, change unit 2 to 3 to see a separate job, then switch back and approve the link.
+Check the first report, change unit 2 to 3 and check again. Switch back and approve the link.

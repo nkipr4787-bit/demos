@@ -1,5 +1,5 @@
-# Supplier reply desk
+# When a carton isn’t needed
 
-Suppliers can get stuck when a form asks for packaging they don’t use. This desk checks each message against the packing specification and prepares a reply and a local Notion ticket for one approval.
+Change the supplier’s message and check the draft against the packing record.
 
-How to try it: Check Mira’s message, change “no outer carton” to “a carton of 12”, then compare the draft and send it for review.
+Check GT-330, change “no outer carton” to “a carton of 12” and check again. Review the draft and the proposed Notion entry.

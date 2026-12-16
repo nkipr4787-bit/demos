@@ -1,4 +1,4 @@
-"""Small illustrative comparison for historical quarterly sample records."""
+"""Small illustrative comparison for historical quarterly records."""
 
 from decimal import Decimal, ROUND_HALF_UP
 

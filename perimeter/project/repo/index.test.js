@@ -55,7 +55,7 @@ test('separator characters cannot merge keys', () => {
   assert.equal(post({ ...first, org: 'A', supplier: 'B|C' }).size, 2)
 })
 
-test('all sample releases match the review checklist', () => {
+test('all releases match the review checklist', () => {
   const failed = cases.filter(row => !replay(row).revised.passed)
   assert.deepEqual(failed.map(row => row.id), ['PK-409', 'S-0018', '00438'])
   for (const row of cases) {

@@ -1,4 +1,4 @@
-"""FastAPI wrapper around the sample quarterly comparison."""
+"""FastAPI wrapper around the quarterly comparison."""
 
 from decimal import Decimal
 
@@ -9,7 +9,7 @@ from logic import compare
 
 app = FastAPI(
     title="Member Contribution Review API",
-    description="Illustrative 12% quarterly comparison for fictional sample records.",
+    description="Illustrative 12% quarterly comparison for fictional records.",
     version="1.0.0",
 )
 

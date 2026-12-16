@@ -1,44 +1,44 @@
 {
-  "model_period": "FY2025-26 sample quarters, ending by 30 June 2026",
+  "model_period": "FY2025-26 quarters, ending by 30 June 2026",
   "sg_rate": "0.12",
   "cases": [
     {
       "id": "US-104",
-      "member_ref": "Member M-104 (sample)",
-      "employer_ref": "Employer A (sample)",
+      "member_ref": "Member M-104",
+      "employer_ref": "Employer A",
       "quarter": "2025-26 Q2",
       "ordinary_time_earnings": "9600.00",
       "contribution_received": "0.00",
       "status": "New",
       "audit": [
-        { "at": "16 Dec 2026, 09:12", "event": "Sample case loaded from payslip and contribution records" },
+        { "at": "16 Dec 2026, 09:12", "event": "Case loaded from payslip and contribution records" },
         { "at": "16 Dec 2026, 09:13", "event": "12% reference calculation generated" }
       ]
     },
     {
       "id": "US-208",
-      "member_ref": "Member M-208 (sample)",
-      "employer_ref": "Employer B (sample)",
+      "member_ref": "Member M-208",
+      "employer_ref": "Employer B",
       "quarter": "2025-26 Q1",
       "ordinary_time_earnings": "7800.00",
       "contribution_received": "750.00",
       "status": "Checking records",
       "audit": [
-        { "at": "16 Dec 2026, 08:44", "event": "Sample case loaded from payslip and contribution records" },
-        { "at": "16 Dec 2026, 08:47", "event": "Sample status set to Checking records" }
+        { "at": "16 Dec 2026, 08:44", "event": "Case loaded from payslip and contribution records" },
+        { "at": "16 Dec 2026, 08:47", "event": "Status set to Checking records" }
       ]
     },
     {
       "id": "US-311",
-      "member_ref": "Member M-311 (sample)",
-      "employer_ref": "Employer C (sample)",
+      "member_ref": "Member M-311",
+      "employer_ref": "Employer C",
       "quarter": "2025-26 Q1",
       "ordinary_time_earnings": "12000.00",
       "contribution_received": "1440.00",
       "status": "Resolved",
       "audit": [
-        { "at": "16 Dec 2026, 07:30", "event": "Sample case loaded from payslip and contribution records" },
-        { "at": "16 Dec 2026, 07:31", "event": "Sample contribution matched the reference amount" }
+        { "at": "16 Dec 2026, 07:30", "event": "Case loaded from payslip and contribution records" },
+        { "at": "16 Dec 2026, 07:31", "event": "Contribution matched the reference amount" }
       ]
     }
   ]

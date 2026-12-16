@@ -1,5 +1,5 @@
-# Season Planner
+# Has the club secured a ground?
 
-Sports clubs need a prompt acknowledgement even when a ground may be unavailable. Season Planner calculates reply dates, pauses incomplete requests and lets an officer register interest without allocating a ground.
+Review a club’s request and see when to ask for the missing season.
 
-How to try it: Approve Myrtle Bend FC’s acknowledgement. Open Rivergum United in the inbox, ask for the season, then record the reply under Waiting and approve the updated draft.
+Approve the first acknowledgement. Choose Club 102 in the inbox, ask for the season and add the reply under Waiting.

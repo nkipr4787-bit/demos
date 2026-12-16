@@ -11,7 +11,7 @@ from logic import compare
 
 
 ROOT = Path(__file__).parent
-SAMPLES = json.loads((ROOT / "sample_cases.json").read_text())
+FIXTURES = json.loads((ROOT / "sample_cases.json").read_text())
 
 
 def post_json(path, payload):
@@ -41,7 +41,7 @@ def test_compare_calculates_reference_and_floors_shortfall(
     assert result["flagged"] is flagged
 
 
-def test_every_sample_case_matches_the_frontend_fixture():
+def test_every_case_matches_the_frontend_fixture():
     expected_results = [
         (Decimal("1152.00"), Decimal("1152.00"), True),
         (Decimal("936.00"), Decimal("186.00"), True),
@@ -53,7 +53,7 @@ def test_every_sample_case_matches_the_frontend_fixture():
             compare(case["ordinary_time_earnings"], case["contribution_received"])["apparent_shortfall"],
             compare(case["ordinary_time_earnings"], case["contribution_received"])["flagged"],
         )
-        for case in SAMPLES["cases"]
+        for case in FIXTURES["cases"]
     ]
     assert actual_results == expected_results
 
@@ -68,8 +68,8 @@ def test_api_returns_the_same_flagging_result():
     response = post_json(
         "/compare",
         {
-            "member_ref": "Member M-208 (sample)",
-            "employer_ref": "Employer B (sample)",
+            "member_ref": "Member M-208",
+            "employer_ref": "Employer B",
             "quarter": "2025-26 Q1",
             "ordinary_time_earnings": "7800.00",
             "contribution_received": "750.00",
@@ -86,8 +86,8 @@ def test_api_rejects_negative_values():
     response = post_json(
         "/compare",
         {
-            "member_ref": "Member M-208 (sample)",
-            "employer_ref": "Employer B (sample)",
+            "member_ref": "Member M-208",
+            "employer_ref": "Employer B",
             "quarter": "2025-26 Q1",
             "ordinary_time_earnings": "-1.00",
             "contribution_received": "0.00",

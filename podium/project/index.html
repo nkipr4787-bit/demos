@@ -1,267 +1,96 @@
 <!doctype html>
 <html lang="en-AU">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A proposed 30/60/90-day sales plan and sample Melbourne account plan for Podium's Associate Account Executive role.">
-  <title>Melbourne sales plan for Podium</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #fafaf7;
-      --ink: #1c1d18;
-      --muted: #62635d;
-      --line: #d8d5ce;
-      --accent: #af4e30;
-      --soft: #f0ece5;
-      --display: Georgia, "Times New Roman", serif;
-      --body: Arial, Helvetica, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.58 var(--body); }
-    a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
-    a:hover { color: var(--accent); }
-    a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    .page { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
-    .mast { border-bottom: 1px solid var(--line); }
-    .mast-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .wordmark { color: var(--ink); font: 700 24px/1 var(--display); text-decoration: none; letter-spacing: -.045em; }
-    .mast p { margin: 0; color: var(--muted); font-size: 13px; letter-spacing: .025em; }
-    .hero { padding: 86px 0 58px; display: grid; grid-template-columns: 1.1fr .8fr; align-items: end; gap: 9%; }
-    h1, h2, h3, p { margin-top: 0; }
-    h1 { max-width: 730px; margin-bottom: 0; font: 400 clamp(58px, 7.7vw, 100px)/.98 var(--display); letter-spacing: -.058em; }
-    .hero-copy { max-width: 390px; padding-bottom: 5px; }
-    .hero-copy p { margin-bottom: 25px; color: #41423d; font-size: 19px; line-height: 1.5; }
-    .jump { display: flex; flex-wrap: wrap; gap: 10px 23px; padding-top: 19px; border-top: 1px solid var(--line); font-size: 14px; }
-    .jump a { text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 3px; }
-    .snapshot { margin: 0 0 65px; max-width: 680px; color: var(--muted); font-size: 13px; }
-    .section { padding: 68px 0 72px; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
-    .section-head { display: grid; grid-template-columns: 1fr .8fr; align-items: end; gap: 8%; margin-bottom: 41px; }
-    h2 { margin: 0; font: 400 clamp(42px, 5.2vw, 66px)/1.02 var(--display); letter-spacing: -.045em; }
-    .section-head > p { max-width: 420px; margin: 0 0 4px; color: var(--muted); }
-    .phases { border-top: 1px solid var(--line); }
-    .phase { display: grid; grid-template-columns: 31% 1fr; gap: 8%; padding: 27px 0 31px; border-bottom: 1px solid var(--line); }
-    .phase time { color: var(--accent); font-size: 14px; }
-    .phase h3 { margin: 5px 0 9px; font: 400 31px/1.15 var(--display); letter-spacing: -.025em; }
-    .phase p { max-width: 700px; margin: 0; color: #494a44; }
-    .account-feature { padding: 30px; background: var(--soft); }
-    .account-feature h3 { margin: 0 0 6px; font: 400 40px/1.1 var(--display); letter-spacing: -.035em; }
-    .location { margin: 0 0 25px; color: var(--muted); font-size: 14px; }
-    .account-grid { display: grid; grid-template-columns: 1.05fr .8fr; gap: 8%; align-items: start; }
-    .account-grid p { max-width: 610px; margin-bottom: 15px; }
-    .account-grid p:last-child { margin-bottom: 0; }
-    .question { padding: 0 0 0 22px; border-left: 2px solid var(--accent); }
-    .question h4 { margin: 0 0 9px; font: 400 21px/1.2 var(--display); }
-    .question p { margin-bottom: 12px; color: #3f403a; }
-    .question p:last-child { margin-bottom: 0; color: var(--muted); font-size: 14px; }
-    .examples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 34px; border-top: 1px solid var(--line); }
-    .example { padding: 24px 0 10px; border-bottom: 1px solid var(--line); }
-    .example h3 { margin: 0 0 12px; font: 400 25px/1.15 var(--display); letter-spacing: -.02em; }
-    .example p { margin-bottom: 12px; color: #484943; font-size: 15px; }
-    .example p:last-child { margin: 0; }
-    .sequence { max-width: 850px; border-top: 1px solid var(--line); }
-    .sequence-intro { max-width: 690px; margin: -15px 0 27px; color: var(--muted); }
-    details { border-bottom: 1px solid var(--line); }
-    summary { display: flex; justify-content: space-between; align-items: center; gap: 22px; padding: 18px 0; cursor: pointer; list-style: none; font: 400 23px/1.2 var(--display); }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; color: var(--accent); font: 400 22px/1 var(--body); }
-    details[open] summary::after { content: "−"; }
-    .message { max-width: 680px; padding: 0 0 21px; color: #41423d; }
-    .message p { margin-bottom: 10px; }
-    .message p:last-child { margin-bottom: 0; }
-    .subject { font-weight: 700; color: var(--ink); }
-    .questions { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-    .questions li { padding: 19px 0; border-bottom: 1px solid var(--line); }
-    .questions li::before { content: ""; display: block; width: 25px; height: 2px; margin-bottom: 12px; background: var(--accent); }
-    .questions p { margin: 0; }
-    .close { padding: 60px 0 48px; border-top: 1px solid var(--line); text-align: center; }
-    .close h2 { font-size: clamp(40px, 5vw, 59px); }
-    .close .book { display: inline-block; margin: 22px 0 7px; font-size: 19px; }
-    .phone { margin: 0; color: var(--muted); font-size: 15px; }
-    .credits { margin: 42px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
-    .credits span { white-space: nowrap; }
-    @media (max-width: 760px) {
-      .page { width: min(100% - 40px, 620px); }
-      .mast-inner { min-height: 62px; }
-      .mast p { max-width: 220px; text-align: right; line-height: 1.35; }
-      .hero { padding: 64px 0 38px; grid-template-columns: 1fr; gap: 27px; }
-      h1 { max-width: 620px; font-size: clamp(54px, 12vw, 82px); }
-      .hero-copy { max-width: 530px; }
-      .hero-copy p { font-size: 18px; margin-bottom: 20px; }
-      .snapshot { margin-bottom: 48px; }
-      .section { padding: 51px 0 54px; }
-      .section-head { grid-template-columns: 1fr; gap: 17px; margin-bottom: 27px; }
-      .phase { grid-template-columns: 1fr; gap: 6px; padding: 21px 0 24px; }
-      .phase h3 { font-size: 28px; }
-      .account-feature { padding: 23px; }
-      .account-feature h3 { font-size: 34px; }
-      .account-grid { grid-template-columns: 1fr; gap: 24px; }
-      .examples { grid-template-columns: 1fr; }
-      .example { padding: 21px 0; }
-      .questions { grid-template-columns: 1fr; }
-      .sequence-intro { margin-top: 0; }
-    }
-    @media (max-width: 400px) {
-      body { font-size: 16px; }
-      .page { width: calc(100% - 36px); }
-      .wordmark { font-size: 22px; }
-      .mast p { font-size: 12px; max-width: 185px; }
-      .hero { padding-top: 51px; }
-      h1 { font-size: clamp(48px, 13.1vw, 58px); }
-      .jump { gap: 10px 17px; font-size: 13px; }
-      h2 { font-size: 42px; }
-      .account-feature { padding: 19px; }
-      .account-feature h3 { font-size: 31px; }
-      summary { font-size: 21px; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podium · Associate Account Executive - AI Software Sales</title>
+<meta name="description" content="I’d start with CEC’s quote form and ask how a routine request reaches dispatch.">
+<style>
+:root{--accent:#a04427}
+*{box-sizing:border-box}
+body{margin:0;color:#19191b;background:#fff;font:400 18px/1.52 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.016em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-weight:700;letter-spacing:-.045em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(39px,5.2vw,76px);line-height:1.02;max-width:22ch;margin:26px auto 18px}
+h2{font-size:clamp(32px,3.1vw,46px)}
+h3{font-size:24px}
+p{color:#49494e;text-wrap:pretty}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap{width:min(92%,996px);margin-inline:auto}
+.hero,.close{text-align:center}
+.hero{padding:clamp(36px,4vw,68px) 0 clamp(42px,4.5vw,80px)}
+.identity,.actions{display:flex;align-items:center;justify-content:center}
+.identity{gap:16px;font-size:24px;font-weight:600;letter-spacing:-.035em}
+.identity img{width:76px;height:auto;border-radius:50%}
+.hero p,.project>p{font-size:clamp(19px,1.6vw,23px);max-width:56ch;margin:auto;line-height:1.4}
+.actions{gap:28px;margin-top:28px;font-weight:600;font-size:17px}
+.actions a{text-decoration:none;padding-block:13px}
+.actions a:hover{text-decoration:underline}
+.actions .book{background:var(--accent);color:white;padding-inline:23px;border-radius:11px}
+.book:hover{filter:brightness(.91)}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#f6f6f8;border-radius:22px}
+.story{display:grid;grid-template-columns:39% 1fr;gap:3%;padding:clamp(46px,6vw,88px) 0;font-size:clamp(19px,1.55vw,22px)}
+.story+.story{border-top:1px solid #dddde1}
+p+p{margin-top:1em}
+.project{background:#f6f6f8;padding:clamp(45px,5.7vw,90px) 0;text-align:center}
+.project>p{margin:18px auto 20px}
+.project>h2,.project>p{padding-inline:22px}
+.project h2,.close h2{font-size:clamp(36px,4.3vw,64px)}
+.project-links{display:flex;gap:22px;justify-content:center;font-size:16px;font-weight:600;flex-wrap:wrap}
+iframe,.plan{display:block;width:min(94%,1240px);margin:36px auto 0;background:white;border:1px solid #e1e1e4;border-radius:18px}
+.plan{max-width:996px;text-align:left;padding:clamp(24px,4vw,62px);font-size:18px}
+.plan h3{font-size:32px;margin-bottom:24px}
+.plan h4{margin:0 0 8px;font-size:20px;letter-spacing:-.025em}
+.plan section+section{margin-top:40px;padding-top:40px;border-top:1px solid #dddde1}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.account+.account{margin-top:24px}
+.close{padding:clamp(64px,8vw,120px) 20px}
+footer{text-align:center;font-size:15px;line-height:1.9;padding:26px 16px;border-top:1px solid #e1e1e4;color:#56565b}
+footer a{color:inherit;white-space:nowrap}
+.gallery{padding-block:22px 56px}
+.gallery h2{margin-bottom:38px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:52px 30px}
+.card{min-width:0}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:15px}
+.card .body{padding:18px 2px 0}
+.card h3,.co{font-size:29px;font-weight:700;letter-spacing:-.035em}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.card p{margin-top:6px}
+.card .row{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:16px}
+.portfolio{padding:50px 0;border-block:1px solid #dddde1}
+.portfolio p{margin-top:16px;max-width:68ch}
+@media(max-width:740px){
+  .wrap{width:calc(100% - 40px)}
+  .identity{font-size:21px;gap:12px}
+  .identity img{width:62px}
+  .actions{font-size:16px;gap:15px;flex-wrap:wrap;row-gap:2px}
+  .actions .book{padding-inline:16px}
+  .hero p{max-width:36ch}
+  video{border-radius:12px}
+  .story,.days,.grid{grid-template-columns:1fr;gap:22px}
+  .grid{gap:36px}
+  .gallery h2{margin-bottom:22px}
+  .story{line-height:1.45}
+  iframe{width:100%;border-radius:0;border-inline:none;margin-top:26px}
+  .plan{width:calc(100% - 32px);font-size:17px}
+  .plan h3{font-size:26px}
+  footer span{display:block}
+  footer span b{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .card img,.book{transition:filter .2s ease}
+  .card a:hover img{filter:brightness(.96)}
+  .hero{animation:enter .4s ease-out}
+  @keyframes enter{from{opacity:.75;transform:translateY(5px)}}
+}
+</style>
 </head>
-<body>
-  <header class="mast">
-    <div class="page mast-inner">
-      <a class="wordmark" href="#top">Podium</a>
-      <p>Associate Account Executive · Melbourne</p>
-    </div>
-  </header>
-  <main class="page" id="top">
-    <section class="hero" aria-labelledby="title">
-      <h1 id="title">A local business sales plan.</h1>
-      <div class="hero-copy">
-        <p>Build the pipeline, understand the customer’s process, then show where an AI Employee could fit.</p>
-        <nav class="jump" aria-label="Page sections">
-          <a href="#days">First 90 days</a>
-          <a href="#accounts">Account plan</a>
-          <a href="#sequence">Sample outreach</a>
-          <a href="#discovery">Discovery</a>
-        </nav>
-      </div>
-    </section>
-    <p class="snapshot">Sample plan based on public pages checked 16 December 2026. The businesses below are examples for territory discussion, not account assignments or records of contact.</p>
-
-    <section class="section" id="days" aria-labelledby="days-title">
-      <div class="section-head">
-        <h2 id="days-title">First 90 days</h2>
-        <p>The Melbourne role owns the sale from outbound prospecting to close, with coaching and regular manager check-ins during the ramp.</p>
-      </div>
-      <div class="phases">
-        <article class="phase">
-          <time>Days 1–30</time>
-          <div>
-            <h3>Learn the sales motion</h3>
-            <p>Understand the product, qualification rules, demo standards and CRM. Shadow calls, review the three focus sectors with my manager and get direct feedback on discovery and demos.</p>
-          </div>
-        </article>
-        <article class="phase">
-          <time>Days 31–60</time>
-          <div>
-            <h3>Build a useful pipeline</h3>
-            <p>Work a focused Melbourne account list after checking territory ownership. Ask how each business handles enquiries today, qualify the buyer and the workflow, then tailor a demo to what they described.</p>
-          </div>
-        </article>
-        <article class="phase">
-          <time>Days 61–90</time>
-          <div>
-            <h3>Move qualified deals forward</h3>
-            <p>Keep the CRM and forecast current, agree on clear next steps, and work qualified opportunities through objections, negotiation and close with manager coaching.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="accounts" aria-labelledby="accounts-title">
-      <div class="section-head">
-        <h2 id="accounts-title">A Melbourne account plan</h2>
-        <p>Podium says its AI Employee can respond, qualify and book. I’d start by learning the customer’s current workflow and checking system fit before proposing a demo.</p>
-      </div>
-      <article class="account-feature">
-        <h3>CEC Management Group</h3>
-        <p class="location">Electrical, plumbing and HVAC · Epping</p>
-        <div class="account-grid">
-          <div>
-            <p>CEC’s <a href="https://cecmanagement.com.au/quote-request/" target="_blank" rel="noopener">public quote form</a> asks whether a job is at a home or business, what trade is needed, how soon, where the job is and who to contact. The page also says urgent work can be handled by phone day or night.</p>
-            <p>I’d ask how routine requests move through that intake when urgent work needs attention. I’d confirm who owns the process and which systems are involved before showing a product flow.</p>
-            <p>I’d start with whoever owns intake and dispatch, then confirm who owns the systems and can approve a change.</p>
-          </div>
-          <aside class="question">
-            <h4>Where I’d open</h4>
-            <p>“When an urgent job comes in, how do you keep a routine quote request moving without interrupting the emergency response?”</p>
-            <p>A demo would use CEC’s approved urgency rules and show a clear route to a person. I’d first check that the required workflow is supported.</p>
-          </aside>
-        </div>
-      </article>
-      <div class="examples" aria-label="Other public Melbourne account examples">
-        <article class="example">
-          <h3><a href="https://melbournecitymg.com.au/page-service-visit-guide/" target="_blank" rel="noopener">Melbourne City MG</a></h3>
-          <p>Its service guide says proposed dates are indicative until the team confirms the booking. I’d ask how a request becomes a confirmed appointment and which system owns that step.</p>
-        </article>
-        <article class="example">
-          <h3><a href="https://www.teschelectrics.com.au/" target="_blank" rel="noopener">Tesch Electrics</a></h3>
-          <p>Its site lets homeowners choose a booking window online, including an after-hours window. I’d ask what customers need answered before a job is accepted and what should go to a person.</p>
-        </article>
-        <article class="example">
-          <h3><a href="https://hemac.com.au/booking/" target="_blank" rel="noopener">HEMAC</a></h3>
-          <p>Its Aesthetic &amp; Skin appointments can be booked online through HotDoc. I’d ask how routine clinic questions are routed, with clinical questions left to practitioners.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="sequence" aria-labelledby="sequence-title">
-      <div class="section-head">
-        <h2 id="sequence-title">A short first sequence</h2>
-        <p>Sample outreach for CEC Management Group, based only on its public quote form. This sequence is a writing example; it has not been sent.</p>
-      </div>
-      <div class="sequence">
-        <details>
-          <summary>Day 1 · Email</summary>
-          <div class="message">
-            <p class="subject">Subject: How do quote requests move after submission?</p>
-            <p>Hi CEC team,</p>
-            <p>I saw your quote form asks about the trade, timing and suburb, and that you direct urgent jobs to a call. How do routine requests move through the team when an urgent job needs attention? If useful, I can show a short Podium walkthrough around an approved FAQ and a clear handoff.</p>
-            <p>Regards,<br>Nathaniel</p>
-          </div>
-        </details>
-        <details>
-          <summary>Day 3 · Call</summary>
-          <div class="message">
-            <p>“Hi, Nathaniel calling with Podium. I’m calling after looking at your public quote form. Who’s the right person to ask about how non-emergency enquiries move from intake to booking?”</p>
-          </div>
-        </details>
-        <details>
-          <summary>Day 6 · Email and meeting ask</summary>
-          <div class="message">
-            <p class="subject">Subject: A 15-minute look at quote enquiry handoff</p>
-            <p>Would you be open to 15 minutes next week to map one routine quote from form to booking? I’d bring a short demo only after checking the systems and handoffs you use. If there’s no gap to solve, we can leave it there.</p>
-            <p>Regards,<br>Nathaniel</p>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <section class="section" id="discovery" aria-labelledby="discovery-title">
-      <div class="section-head">
-        <h2 id="discovery-title">Questions before a demo</h2>
-        <p>Start with the business’s process. Use the answers to decide whether a tailored demo is useful.</p>
-      </div>
-      <ul class="questions">
-        <li><p>Where do new enquiries arrive today: phone, web form, text or social?</p></li>
-        <li><p>How do you separate urgent jobs from routine quote requests?</p></li>
-        <li><p>What information does the team need before it can quote or book?</p></li>
-        <li><p>Which questions can be answered from approved service information, and what needs a person?</p></li>
-        <li><p>Which tools hold the customer conversation and the booking? Are those systems supported?</p></li>
-        <li><p>What would need to improve for this to be worth changing, and how do you measure that today?</p></li>
-        <li><p>Who owns this workflow, and who else would need to approve a change?</p></li>
-        <li><p>What would make you decide not to proceed?</p></li>
-      </ul>
-    </section>
-
-    <footer class="close">
-      <h2>Let’s talk through the role.</h2>
-      <a class="book" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20about%20the%20Podium%20Associate%20Account%20Executive%20role">Book a 15-minute call</a>
-      <p class="phone"><a href="tel:0406572461">0406 572 461</a></p>
-      <p class="credits"><span>Concept by Nathaniel Gaitho</span> · <a href="https://github.com/nkipr4787-bit">github.com/nkipr4787-bit</a> · 0406 572 461<br>Not affiliated with Podium.</p>
-    </footer>
-  </main>
-</body>
-</html>
+<body><main><header class="hero wrap"><h1>Who follows up on the quote?</h1><p>I’d start with CEC’s quote form and ask how a routine request reaches dispatch.</p></header><div class="plan">
+<section><h3>My first 90 days</h3><div class="days"><div><h4>Days 1–30</h4><p>Sit in on calls. Ask my manager what makes a business a good fit and practise showing one booking.</p></div><div><h4>Days 31–60</h4><p>Check territory ownership and call local businesses. Ask who handles enquiries and which booking system they use.</p></div><div><h4>Days 61–90</h4><p>Walk buyers through their own enquiry process. Agree on next steps and review open deals with my manager.</p></div></div></section>
+<section><h3>Account plan</h3><div class="account"><h4><a href="https://cecmanagement.com.au/quote-request/" target="_blank" rel="noopener">CEC Management Group</a></h4><p>The form asks which trade is needed and how soon. I’d ask dispatch who follows up on routine quotes when urgent jobs arrive.</p></div><div class="account"><h4><a href="https://melbournecitymg.com.au/page-service-visit-guide/" target="_blank" rel="noopener">Melbourne City MG</a></h4><p>The team confirms proposed dates. Which system records that confirmation?</p></div><div class="account"><h4><a href="https://www.teschelectrics.com.au/" target="_blank" rel="noopener">Tesch Electrics</a></h4><p>Customers can choose an after-hours window. What needs a person before a job is accepted?</p></div><div class="account"><h4><a href="https://hemac.com.au/booking/" target="_blank" rel="noopener">HEMAC</a></h4><p>The clinic uses HotDoc. Who separates booking queries from clinical questions?</p></div></section>
+<section><h3>How I’d get in touch</h3><p>I’d email CEC to ask how they keep routine quotes moving during an emergency.</p><p>I’d call dispatch to check who can confirm a booking and which questions need a person.</p><p>If their systems fit, I’d ask for 15 minutes to walk through one routine quote together.</p></section>
+</div></main><section class="close"><h2>Let’s talk for 15 minutes.</h2><div class="actions"><a class="book" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20%E2%80%93%20Associate%20Account%20Executive%20-%20AI%20Software%20Sales">Book a 15-minute call</a><a href="tel:0406572461">0406 572 461</a></div></section><footer><span>Nathaniel Gaitho <b>·</b></span> <a href="https://github.com/nkipr4787-bit">github.com/nkipr4787-bit</a> · <a href="tel:0406572461">0406 572 461</a></footer>
+</body></html>
