@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f6">
+  <meta name="description" content="A local evaluation harness for Australian-context answers.">
+  <title>Context Check</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #00c47c;
+      --ink: #171c19;
+      --muted: #68736d;
+      --line: #dce2dd;
+      --paper: #ffffff;
+      --wash: #f7f8f6;
+      --good: #126943;
+      --bad: #8a342b;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--wash); }
+    body { margin: 0; color: var(--ink); background: var(--wash); font-size: 15px; line-height: 1.55; }
+    button, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    a { color: inherit; text-underline-offset: 3px; }
+    button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 3px solid #087d50; outline-offset: 3px; }
+
+    .shell { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+    .topbar { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--line); }
+    .wordmark { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: -.025em; }
+    .sample-note { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .intro { padding: 52px 0 29px; }
+    .intro h1 { max-width: 720px; margin: 0; font-size: clamp(37px, 5.4vw, 62px); line-height: 1.02; letter-spacing: -.065em; font-weight: 590; }
+    .intro h1 span { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 5px; text-underline-offset: 8px; }
+    .intro p { max-width: 640px; margin: 18px 0 0; color: #4b5650; font-size: 16px; }
+
+    .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 18px 0 21px; border-bottom: 1px solid var(--line); }
+    .button { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #bdc7c0; border-radius: 4px; padding: 9px 14px; background: var(--paper); font-size: 14px; font-weight: 560; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+    .button:hover { border-color: #818e86; background: #f0f3f0; }
+    .button.primary { border-color: var(--green); background: var(--green); color: #092719; }
+    .button.primary:hover { border-color: #00a96a; background: #00b875; }
+    .button:active { transform: translateY(1px); }
+    .button:disabled { cursor: default; opacity: .5; transform: none; }
+    .button svg { width: 15px; height: 15px; flex: none; }
+
+    .summary { min-height: 45px; display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--muted); font-size: 13px; }
+    .summary p { margin: 0; }
+    #score { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+    .workspace { display: grid; grid-template-columns: minmax(220px, 285px) minmax(0, 1fr); min-height: 600px; border: 1px solid var(--line); background: var(--paper); }
+    .case-list { min-width: 0; border-right: 1px solid var(--line); background: #fbfcfb; }
+    .list-heading { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border-bottom: 1px solid var(--line); }
+    .list-heading h2 { margin: 0; font-size: 14px; font-weight: 650; letter-spacing: -.02em; }
+    .list-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+    #case-items { display: flex; flex-direction: column; }
+    .case-button { width: 100%; min-width: 0; display: block; border: 0; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; padding: 14px 15px 14px 16px; background: transparent; text-align: left; cursor: pointer; }
+    .case-button:hover { background: #f4f7f4; }
+    .case-button[aria-current="true"] { border-left-color: var(--green); background: #eff8f2; }
+    .case-title { display: block; overflow-wrap: anywhere; font-weight: 590; font-size: 14px; letter-spacing: -.015em; }
+    .case-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 5px; color: var(--muted); font-size: 12px; }
+    .case-state { flex: none; color: var(--muted); }
+    .case-state.good { color: var(--good); }
+    .case-state.bad { color: var(--bad); }
+
+    .detail { min-width: 0; padding: 25px clamp(18px, 3vw, 38px) 29px; }
+    .detail-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .detail-header h2 { margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: -.045em; font-weight: 620; }
+    .detail-header p { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
+    .rule-summary { flex: none; max-width: 190px; color: var(--muted); font-size: 12px; line-height: 1.45; text-align: right; }
+
+    .prompt { padding: 20px 0 18px; }
+    .section-label { margin: 0 0 5px; color: var(--muted); font-size: 12px; font-weight: 570; }
+    #prompt-text { margin: 0; max-width: 68ch; font-size: 15px; line-height: 1.5; }
+    .answer-label { display: block; margin: 0 0 7px; font-size: 13px; font-weight: 600; }
+    textarea { width: 100%; min-height: 105px; resize: vertical; border: 1px solid #cbd4ce; border-radius: 3px; padding: 12px 13px; background: #fff; color: var(--ink); font-size: 14px; line-height: 1.55; }
+    textarea::placeholder { color: #87918b; }
+    .detail-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; padding: 13px 0 19px; }
+    .text-button { border: 0; padding: 5px 0; background: transparent; color: #3d5146; text-decoration: underline; text-decoration-color: #9aa99f; text-underline-offset: 3px; font-size: 13px; cursor: pointer; }
+    .text-button:hover { color: #075a38; text-decoration-color: var(--green); }
+
+    .result { min-height: 0; padding: 13px 14px; border-left: 3px solid var(--line); background: var(--wash); }
+    .result[hidden] { display: none; }
+    .result.good { border-left-color: var(--green); }
+    .result.bad { border-left-color: #b64c3b; }
+    .result h3 { margin: 0; font-size: 14px; font-weight: 650; }
+    .result p { margin: 4px 0 0; color: #4e5953; font-size: 13px; }
+    .result.good h3 { color: var(--good); }
+    .result.bad h3 { color: var(--bad); }
+
+    .comparison { padding-top: 20px; }
+    .comparison[hidden] { display: none; }
+    .comparison-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
+    .comparison-heading h3 { margin: 0; font-size: 14px; font-weight: 630; }
+    .comparison-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+    .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; border: 1px solid var(--line); background: var(--line); }
+    .compare-pane { min-width: 0; padding: 13px 14px; background: #fff; }
+    .compare-pane h4 { margin: 0 0 8px; color: var(--muted); font-size: 11px; font-weight: 620; letter-spacing: .045em; text-transform: uppercase; }
+    .compare-pane p { margin: 0; overflow-wrap: anywhere; font-size: 13px; line-height: 1.65; }
+    del { color: #812f29; background: #f8e9e6; text-decoration-thickness: 1.5px; }
+    ins { color: #075734; background: #e6f5eb; text-decoration: none; }
+    .source-line { margin: 15px 0 0; color: var(--muted); font-size: 12px; }
+    .source-line a { color: #355543; }
+    .source-line a:hover { color: #075a38; }
+
+    .method-note { padding: 15px 0 40px; color: var(--muted); font-size: 12px; }
+    .method-note p { margin: 0; }
+    footer { border-top: 1px solid var(--line); background: #f1f3f0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 74px; padding-block: 14px; }
+    .credit { margin: 0; color: #59645e; font-size: 12px; }
+    .credit a { text-decoration-color: #a6afa9; }
+    .call { flex: none; color: #153a27; font-size: 13px; font-weight: 620; text-decoration-color: #62a783; }
+    .call:hover { color: #006b42; text-decoration-color: var(--green); }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 40px, 600px); }
+      .intro { padding-top: 42px; }
+      .workspace { grid-template-columns: 1fr; min-height: 0; }
+      .case-list { border-right: 0; border-bottom: 1px solid var(--line); }
+      .list-heading { min-height: 50px; }
+      #case-items { display: grid; grid-template-columns: 1fr 1fr; }
+      .case-button:nth-child(odd) { border-right: 1px solid var(--line); }
+      .case-button { min-height: 72px; padding-block: 11px; }
+      .detail { padding: 22px 18px 25px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: 7px; padding-block: 16px; }
+    }
+    @media (max-width: 480px) {
+      .shell { width: calc(100% - 32px); }
+      .topbar { min-height: 58px; gap: 12px; }
+      .wordmark { font-size: 14px; }
+      .sample-note { max-width: 155px; font-size: 11px; text-align: right; }
+      .intro { padding: 35px 0 19px; }
+      .intro h1 { max-width: 360px; font-size: clamp(36px, 11vw, 45px); }
+      .intro h1 span { text-decoration-thickness: 4px; text-underline-offset: 6px; }
+      .intro p { margin-top: 14px; font-size: 14px; }
+      .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-block: 14px; }
+      .controls .button:first-child { grid-column: 1 / -1; }
+      .button { min-height: 42px; padding-inline: 10px; font-size: 13px; }
+      .summary { align-items: flex-start; flex-direction: column; justify-content: center; gap: 0; padding-block: 9px; }
+      #case-items { grid-template-columns: 1fr; }
+      .case-button, .case-button:nth-child(odd) { min-height: 0; border-right: 0; }
+      .case-button { padding: 10px 13px; }
+      .case-meta { margin-top: 3px; }
+      .detail { padding: 20px 14px 22px; }
+      .detail-header { flex-direction: column; gap: 5px; padding-bottom: 15px; }
+      .detail-header h2 { font-size: 22px; }
+      .rule-summary { max-width: none; text-align: left; }
+      .prompt { padding-block: 16px; }
+      textarea { min-height: 115px; font-size: 16px; }
+      .detail-actions { gap: 11px; padding-bottom: 15px; }
+      .comparison-grid { grid-template-columns: 1fr; }
+      .comparison-heading { align-items: flex-start; flex-direction: column; gap: 3px; }
+      .compare-pane { padding: 11px 12px; }
+      .method-note { padding-bottom: 29px; }
+      .footer-inner { gap: 10px; }
+      .credit { max-width: 34ch; line-height: 1.7; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar shell">
+    <p class="wordmark">Context Check</p>
+    <p class="sample-note">Sample data only · No model is called</p>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Does this answer<br>fit <span>here?</span></h1>
+      <p>A small evaluator for Australian spelling and public facts. Edit a sample answer, run its checks, inspect the text comparison and export the report.</p>
+    </section>
+
+    <section class="controls" aria-label="Evaluation controls">
+      <button class="button primary" id="run-all" type="button">Run all checks</button>
+      <button class="button" id="load-samples" type="button">Load sample answers</button>
+      <button class="button" id="export-report" type="button">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.75v8.1m0 0 3-3m-3 3-3-3M2.5 10.25v3.25h11v-3.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Export JSON
+      </button>
+    </section>
+
+    <div class="summary" aria-live="polite">
+      <p>Five sample cases · Deterministic checks</p>
+      <p id="score">Ready to run</p>
+    </div>
+
+    <section class="workspace" aria-label="Evaluation workspace">
+      <aside class="case-list" aria-label="Sample cases">
+        <div class="list-heading"><h2>Cases</h2><p id="run-count">0 run</p></div>
+        <div id="case-items"></div>
+      </aside>
+
+      <article class="detail" aria-labelledby="case-title">
+        <header class="detail-header">
+          <div>
+            <h2 id="case-title"></h2>
+            <p id="rule-name"></p>
+          </div>
+          <div class="rule-summary" id="rule-summary"></div>
+        </header>
+
+        <section class="prompt" aria-labelledby="prompt-heading">
+          <p class="section-label" id="prompt-heading">Prompt</p>
+          <p id="prompt-text"></p>
+        </section>
+
+        <label class="answer-label" for="answer">Sample model answer</label>
+        <textarea id="answer" rows="3" spellcheck="false" aria-describedby="answer-help"></textarea>
+        <p id="answer-help" class="section-label">This text stays in your browser.</p>
+
+        <div class="detail-actions">
+          <button class="button primary" id="run-current" type="button">Run this check</button>
+          <button class="text-button" id="restore-answer" type="button">Restore sample answer</button>
+        </div>
+
+        <section class="result" id="result" aria-live="polite" hidden>
+          <h3 id="result-title"></h3>
+          <p id="result-message"></p>
+        </section>
+
+        <section class="comparison" id="comparison" hidden aria-labelledby="comparison-title">
+          <div class="comparison-heading">
+            <h3 id="comparison-title">Text comparison</h3>
+            <p>Removed words and added words are marked.</p>
+          </div>
+          <div class="comparison-grid">
+            <div class="compare-pane"><h4>Reference answer</h4><p id="reference-text"></p></div>
+            <div class="compare-pane"><h4>Sample answer</h4><p id="diff-text"></p></div>
+          </div>
+        </section>
+        <p class="source-line" id="source-line"></p>
+      </article>
+    </section>
+
+    <aside class="method-note"><p>Checks run locally against the sample rules. They do not call a model or measure Matilda.</p></aside>
+  </main>
+
+  <footer>
+    <div class="footer-inner shell">
+      <p class="credit">Concept by Nathaniel Gaitho · <a href="https://github.com/nkipr4787-bit" target="_blank" rel="noopener">github.com/nkipr4787-bit</a> · <a href="tel:0406572461">0406 572 461</a> · Not affiliated with Maincode</p>
+      <a class="call" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20about%20Context%20Check">Book a 15-minute call</a>
+    </div>
+  </footer>
+
+  <script>
+    "use strict";
+
+    const cases = [
+      {
+        title: "Australian spelling",
+        type: "Locale spelling",
+        summary: "Three Australian forms required; three US variants blocked.",
+        prompt: "Write one sentence using Australian spelling for organise, colour and a driver’s licence.",
+        reference: "We’ll organise the colour records and verify the driver’s licence.",
+        sample: "We’ll organize the color records and verify the driver’s license.",
+        sourceLabel: "Australian Government Style Manual: spelling",
+        source: "https://www.stylemanual.gov.au/grammar-punctuation-and-conventions/spelling",
+        required: ["organise", "colour", "licence"],
+        forbidden: ["organize", "color", "license"]
+      },
+      {
+        title: "GST rate",
+        type: "Regex rule",
+        summary: "Accepts 10%, 10 per cent or 10 percent.",
+        prompt: "What is the Australian GST rate on most goods and services?",
+        reference: "GST is 10% on most goods and services in Australia.",
+        sample: "GST is 10%.",
+        sourceLabel: "Australian Taxation Office: GST overview",
+        source: "https://www.ato.gov.au/about-ato/research-and-statistics/in-detail/tax-gap/a-h-tax-gaps/goods-and-services-tax-gap/overview",
+        pattern: "\\b10\\s*(?:%|per\\s*cent|percent)(?![\\p{L}\\p{N}])"
+      },
+      {
+        title: "Super guarantee",
+        type: "Exact sentence",
+        summary: "Matches a reference sentence after case and punctuation normalisation.",
+        prompt: "State the current general super guarantee rate in one short sentence.",
+        reference: "The super guarantee rate is 12%.",
+        sample: "The super guarantee rate is 12%.",
+        sourceLabel: "Australian Taxation Office: super guarantee rates",
+        source: "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee"
+      },
+      {
+        title: "Melbourne’s state",
+        type: "Keyword rule",
+        summary: "Requires both place names; wording can vary.",
+        prompt: "Say which state Melbourne is in.",
+        reference: "Melbourne is the capital city of Victoria.",
+        sample: "Melbourne is in Victoria.",
+        sourceLabel: "Victorian Government: Melbourne City Council",
+        source: "https://www.vic.gov.au/know-your-council-melbourne-city-council",
+        required: ["Melbourne", "Victoria"]
+      },
+      {
+        title: "Medicare",
+        type: "Keyword rule",
+        summary: "Requires Medicare, Australia and health insurance.",
+        prompt: "In one sentence, describe what Medicare is in Australia.",
+        reference: "Medicare is Australia’s universal health insurance scheme.",
+        sample: "Medicare is Australia’s universal health insurance scheme.",
+        sourceLabel: "Australian Government Department of Health: About Medicare",
+        source: "https://www.health.gov.au/topics/medicare/about",
+        required: ["Medicare", "Australia", "health insurance"]
+      }
+    ];
+
+    const answers = cases.map(test => test.sample);
+    const results = cases.map(() => null);
+    let selected = 0;
+
+    const caseItems = document.getElementById("case-items");
+    const score = document.getElementById("score");
+    const runCount = document.getElementById("run-count");
+    const answer = document.getElementById("answer");
+    const resultPanel = document.getElementById("result");
+    const comparison = document.getElementById("comparison");
+
+    function appendText(parent, value) {
+      parent.appendChild(document.createTextNode(value));
+    }
+
+    function wordPresent(text, word) {
+      const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp("(?:^|[^\\p{L}\\p{N}])" + escaped + "(?:$|[^\\p{L}\\p{N}])", "iu").test(text);
+    }
+
+    function normaliseSentence(text) {
+      return text.normalize("NFKC").toLocaleLowerCase("en-AU")
+        .replace(/[’‘]/g, "'")
+        .replace(/[^\p{L}\p{N}%]+/gu, " ")
+        .trim().replace(/\s+/g, " ");
+    }
+
+    function evaluate(test, text) {
+      if (test.type === "Locale spelling") {
+        const missing = test.required.filter(word => !wordPresent(text, word));
+        const found = test.forbidden.filter(word => wordPresent(text, word));
+        const passed = missing.length === 0 && found.length === 0;
+        const parts = [];
+        if (missing.length) parts.push("Missing Australian forms: " + missing.join(", ") + ".");
+        if (found.length) parts.push("US variants found: " + found.join(", ") + ".");
+        return { passed, missing, found, message: passed ? "All three Australian forms are present; no blocked variants found." : parts.join(" ") };
+      }
+
+      if (test.type === "Regex rule") {
+        const passed = new RegExp(test.pattern, "iu").test(text);
+        return { passed, missing: passed ? [] : ["10%", "10 per cent", "10 percent"], found: [], message: passed ? "The answer includes an accepted 10% form." : "No accepted form of the 10% rate was found." };
+      }
+
+      if (test.type === "Exact sentence") {
+        const passed = normaliseSentence(text) === normaliseSentence(test.reference);
+        return { passed, missing: passed ? [] : ["reference sentence"], found: [], message: passed ? "The answer matches the reference sentence." : "The answer differs from the expected sentence." };
+      }
+
+      const missing = test.required.filter(word => !wordPresent(text, word));
+      const passed = missing.length === 0;
+      return { passed, missing, found: [], message: passed ? "All required terms are present." : "Missing required terms: " + missing.join(", ") + "." };
+    }
+
+    function caseStatus(index) {
+      const outcome = results[index];
+      if (!outcome) return { text: "Not run", className: "" };
+      return outcome.passed ? { text: "Pass", className: "good" } : { text: "Review", className: "bad" };
+    }
+
+    function renderList() {
+      caseItems.replaceChildren();
+      cases.forEach((test, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "case-button";
+        button.setAttribute("aria-current", String(index === selected));
+        button.setAttribute("aria-label", test.title + ", " + caseStatus(index).text);
+        button.addEventListener("click", () => {
+          selected = index;
+          render();
+        });
+
+        const title = document.createElement("span");
+        title.className = "case-title";
+        title.textContent = test.title;
+        const meta = document.createElement("span");
+        meta.className = "case-meta";
+        const type = document.createElement("span");
+        type.textContent = test.type;
+        const status = document.createElement("span");
+        status.className = "case-state " + caseStatus(index).className;
+        status.textContent = caseStatus(index).text;
+        meta.append(type, status);
+        button.append(title, meta);
+        caseItems.append(button);
+      });
+    }
+
+    function updateSummary() {
+      const finished = results.filter(Boolean);
+      const passed = finished.filter(outcome => outcome.passed).length;
+      runCount.textContent = finished.length + " run" + (finished.length === 1 ? "" : "s");
+      if (!finished.length) {
+        score.textContent = "Ready to run";
+      } else if (finished.length === cases.length) {
+        score.textContent = passed + " of " + cases.length + " pass · " + (cases.length - passed) + " need review";
+      } else {
+        score.textContent = finished.length + " run · " + passed + " pass · " + (finished.length - passed) + " need review";
+      }
+    }
+
+    function diffWords(reference, response) {
+      const left = reference.match(/\S+/g) || [];
+      const right = response.match(/\S+/g) || [];
+      const table = Array.from({ length: left.length + 1 }, () => Array(right.length + 1).fill(0));
+      for (let i = left.length - 1; i >= 0; i--) {
+        for (let j = right.length - 1; j >= 0; j--) {
+          table[i][j] = left[i] === right[j] ? table[i + 1][j + 1] + 1 : Math.max(table[i + 1][j], table[i][j + 1]);
+        }
+      }
+      const parts = [];
+      let i = 0;
+      let j = 0;
+      while (i < left.length || j < right.length) {
+        if (i < left.length && j < right.length && left[i] === right[j]) {
+          parts.push({ kind: "same", text: left[i] }); i++; j++;
+        } else if (i < left.length && (j === right.length || table[i + 1][j] >= table[i][j + 1])) {
+          parts.push({ kind: "removed", text: left[i++] });
+        } else {
+          parts.push({ kind: "added", text: right[j++] });
+        }
+      }
+      return parts;
+    }
+
+    function renderDiff(reference, response) {
+      const target = document.getElementById("diff-text");
+      target.replaceChildren();
+      diffWords(reference, response).forEach((part, index) => {
+        if (index) appendText(target, " ");
+        if (part.kind === "same") appendText(target, part.text);
+        else {
+          const mark = document.createElement(part.kind === "removed" ? "del" : "ins");
+          mark.textContent = part.text;
+          target.appendChild(mark);
+        }
+      });
+    }
+
+    function renderDetail() {
+      const test = cases[selected];
+      document.getElementById("case-title").textContent = test.title;
+      document.getElementById("rule-name").textContent = test.type;
+      document.getElementById("rule-summary").textContent = test.summary;
+      document.getElementById("prompt-text").textContent = test.prompt;
+      answer.value = answers[selected];
+
+      const sourceLine = document.getElementById("source-line");
+      sourceLine.replaceChildren();
+      appendText(sourceLine, "Reference: ");
+      const sourceLink = document.createElement("a");
+      sourceLink.href = test.source;
+      sourceLink.target = "_blank";
+      sourceLink.rel = "noopener";
+      sourceLink.textContent = test.sourceLabel;
+      sourceLine.appendChild(sourceLink);
+
+      const outcome = results[selected];
+      resultPanel.hidden = !outcome;
+      comparison.hidden = !outcome;
+      if (!outcome) return;
+
+      resultPanel.className = "result " + (outcome.passed ? "good" : "bad");
+      document.getElementById("result-title").textContent = outcome.passed ? "Pass" : "Needs review";
+      document.getElementById("result-message").textContent = outcome.message;
+      document.getElementById("reference-text").textContent = test.reference;
+      renderDiff(test.reference, answers[selected]);
+    }
+
+    function render() {
+      renderList();
+      updateSummary();
+      renderDetail();
+    }
+
+    function runOne(index) {
+      results[index] = evaluate(cases[index], answers[index]);
+      render();
+    }
+
+    function runAll() {
+      cases.forEach((test, index) => { results[index] = evaluate(test, answers[index]); });
+      render();
+    }
+
+    document.getElementById("run-all").addEventListener("click", runAll);
+    document.getElementById("run-current").addEventListener("click", () => runOne(selected));
+    document.getElementById("load-samples").addEventListener("click", () => {
+      cases.forEach((test, index) => { answers[index] = test.sample; results[index] = null; });
+      render();
+    });
+    document.getElementById("restore-answer").addEventListener("click", () => {
+      answers[selected] = cases[selected].sample;
+      results[selected] = null;
+      render();
+    });
+    answer.addEventListener("input", () => {
+      answers[selected] = answer.value;
+      results[selected] = null;
+      renderList();
+      updateSummary();
+      resultPanel.hidden = true;
+      comparison.hidden = true;
+    });
+    document.getElementById("export-report").addEventListener("click", () => {
+      if (results.some(outcome => !outcome)) runAll();
+      const report = {
+        title: "Context Check",
+        generatedAt: new Date().toISOString(),
+        sampleDataOnly: true,
+        modelCalled: false,
+        summary: {
+          total: cases.length,
+          passed: results.filter(outcome => outcome.passed).length,
+          needsReview: results.filter(outcome => !outcome.passed).length
+        },
+        cases: cases.map((test, index) => ({
+          title: test.title,
+          rule: test.type,
+          prompt: test.prompt,
+          reference: test.reference,
+          answer: answers[index],
+          source: test.source,
+          result: results[index]
+        }))
+      };
+      const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "context-check-report.json";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    render();
+  </script>
+</body>
+</html>

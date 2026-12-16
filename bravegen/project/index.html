@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A sample account plan for BraveGen with public ANZ reporting signals, researched target organisations, an outreach sequence and a first 90-day plan.">
+  <title>From Public Signal to First Meeting · BraveGen</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1f292a;
+      --muted: #596566;
+      --line: #d7dfdd;
+      --paper: #fbfaf7;
+      --white: #fff;
+      --accent: #006c77;
+      --accent-soft: #edf5f3;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 16px/1.55 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 56px)); margin-inline: auto; }
+    .hero { padding: 74px 0 62px; border-bottom: 1px solid var(--line); }
+    .hero h1 {
+      max-width: 14ch;
+      margin: 0;
+      font: 400 clamp(44px, 7.2vw, 82px)/.98 var(--serif);
+      letter-spacing: -.055em;
+    }
+    .hero .intro { max-width: 670px; margin: 27px 0 0; font-size: clamp(18px, 2vw, 21px); line-height: 1.5; }
+    .sample-note { margin: 25px 0 0; color: var(--muted); font-size: 13px; }
+    main section { padding: 60px 0; border-bottom: 1px solid var(--line); }
+    h2 {
+      margin: 0;
+      font: 400 clamp(32px, 4.3vw, 48px)/1.05 var(--serif);
+      letter-spacing: -.04em;
+    }
+    h3 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 620; letter-spacing: -.02em; }
+    p { margin: 0; }
+    .section-intro { max-width: 720px; margin: 15px 0 0; color: var(--muted); }
+    .timing-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 36px; margin-top: 36px; }
+    .timing { padding-top: 16px; border-top: 2px solid var(--accent); }
+    .timing h3 { margin-bottom: 11px; }
+    .timing p + p { margin-top: 10px; }
+    .timing .source { margin-top: 16px; font-size: 14px; }
+    .accounts { margin-top: 34px; border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); }
+    summary {
+      display: grid;
+      grid-template-columns: minmax(165px, .55fr) minmax(0, 1.45fr) 18px;
+      gap: 22px;
+      align-items: center;
+      min-height: 76px;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; color: var(--accent); font-size: 23px; font-weight: 300; text-align: right; }
+    details[open] summary::after { content: '−'; }
+    .account-name { font: 400 25px/1.1 var(--serif); letter-spacing: -.03em; }
+    .signal { color: var(--muted); }
+    .account-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 52px; padding: 0 40px 25px 0; }
+    .account-body p { max-width: 65ch; }
+    .account-body .source { grid-column: 1 / -1; font-size: 14px; }
+    .account-list-note { margin-top: 22px; color: var(--muted); font-size: 13px; }
+    .sequence { margin-top: 36px; border-top: 1px solid var(--line); }
+    .touch {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 30px;
+      padding: 25px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .touch-meta { color: var(--muted); font-size: 14px; }
+    .touch-meta strong { display: block; color: var(--ink); font-size: 16px; font-weight: 620; }
+    .touch-copy { max-width: 700px; }
+    .touch-copy p + p { margin-top: 10px; }
+    .subject { color: var(--muted); font-size: 14px; }
+    .plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; margin-top: 38px; }
+    .plan { border-top: 2px solid var(--accent); padding-top: 15px; }
+    .plan h3 { margin-bottom: 13px; }
+    .plan p { color: #384344; }
+    footer { padding: 50px 0 44px; background: var(--white); }
+    .contact-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 25px; border-bottom: 1px solid var(--line); }
+    .book { color: var(--ink); font: 400 clamp(28px, 4vw, 40px)/1.1 var(--serif); letter-spacing: -.035em; }
+    .phone { color: var(--ink); white-space: nowrap; }
+    .credit { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 19px; color: var(--muted); font-size: 13px; }
+    .credit a { color: inherit; }
+    .credit .affiliation { flex-basis: 100%; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 40px, 600px); }
+      .hero { padding: 52px 0 43px; }
+      main section { padding: 44px 0; }
+      .timing-grid { grid-template-columns: 1fr; gap: 27px; margin-top: 28px; }
+      .timing { padding-top: 13px; }
+      summary { grid-template-columns: 1fr 22px; gap: 7px 16px; padding: 17px 0; }
+      .account-name { grid-column: 1; }
+      summary::after { grid-column: 2; grid-row: 1 / span 2; }
+      .signal { grid-column: 1; font-size: 14px; }
+      .account-body { grid-template-columns: 1fr; gap: 15px; padding: 2px 0 22px; }
+      .account-body .source { grid-column: auto; }
+      .touch { grid-template-columns: 1fr; gap: 10px; padding: 21px 0; }
+      .touch-meta strong { display: inline; margin-left: 9px; }
+      .plan-grid { grid-template-columns: 1fr; gap: 25px; margin-top: 28px; }
+      .contact-row { align-items: flex-start; flex-direction: column; gap: 16px; }
+    }
+    @media (max-width: 390px) {
+      .wrap { width: calc(100% - 36px); }
+      .hero h1 { font-size: 44px; }
+      .hero .intro { font-size: 18px; }
+      .sample-note { max-width: 31ch; }
+      .account-name { font-size: 23px; }
+      .credit { gap: 7px 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>From public signal to first meeting</h1>
+      <p class="intro">BraveGen combines <a href="https://www.bravegen.com/carbon-accounting-software/" target="_blank" rel="noopener">Carbon Accounting</a> for Australian and New Zealand climate reporting with <a href="https://www.bravegen.com/building-optimisation-software/" target="_blank" rel="noopener">Building Optimisation</a> for property data and operating insight. This plan uses public signals to start a first conversation for the Melbourne SDR role.</p>
+      <p class="sample-note">Sample account research and message copy. Public sources checked 16 December 2026. No outreach has been sent.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="timing-title">
+      <h2 id="timing-title">Three signals worth checking</h2>
+      <p class="section-intro">The date on a rule is a starting point for research. Confirm each organisation’s reporting entity, size tests and financial year before using it in an opener.</p>
+      <div class="timing-grid">
+        <article class="timing">
+          <h3>Australian climate reporting</h3>
+          <p>In-scope Group 2 entities begin reporting for financial years starting on or after 1 July 2026. Group 3 begins on or after 1 July 2027. Under the size test, an entity must meet at least two of three measures: consolidated revenue, gross assets and employees.</p>
+          <p class="source"><a href="https://www.asic.gov.au/regulatory-resources/sustainability-reporting/sustainability-reporting-for-small-business/" target="_blank" rel="noopener">ASIC: reporting groups and thresholds</a></p>
+        </article>
+        <article class="timing">
+          <h3>Building performance</h3>
+          <p>Australian office space of 1,000 m² or more offered for sale, lease or sublease needs a NABERS Energy rating under the Commercial Building Disclosure Program.</p>
+          <p class="source"><a href="https://www.nabers.gov.au/ratings/spaces-we-rate/office-buildings" target="_blank" rel="noopener">NABERS: office building ratings</a></p>
+        </article>
+        <article class="timing">
+          <h3>New Zealand CRD</h3>
+          <p>The regime remains relevant to ANZ account research, but the FMA says proposed changes had not passed before the November 2026 election. It extended no-action relief for some 2026/27 reporting periods, so check current entity status before using a deadline as an opener.</p>
+          <p class="source"><a href="https://www.fma.govt.nz/business/services/climate-reporting-entities/no-action-relief-for-cres/" target="_blank" rel="noopener">FMA: current no-action relief</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="accounts-title">
+      <h2 id="accounts-title">A small account list</h2>
+      <p class="section-intro">Three public examples across property, manufacturing and financial services. Each has a different reason to start a careful conversation.</p>
+      <div class="accounts">
+        <details open>
+          <summary><span class="account-name">GemLife</span><span class="signal">Group 2; preparing for reporting from 1 January 2027</span></summary>
+          <div class="account-body">
+            <p>GemLife’s August 2026 investor presentation identifies it as a Group 2 entity and says preparation was under way for reporting from 1 January 2027. The presentation also says its financial year ends on 31 December.</p>
+            <p>Ask who owns sustainability reporting and community utility data, then learn whether the same people work across building performance and emissions reporting.</p>
+            <p class="source"><a href="https://www.gemlife.com.au/wp-content/uploads/2026/08/1H26-Results-Presentation.pdf#page=32" target="_blank" rel="noopener">GemLife 1H26 Results Presentation, page 32</a></p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="account-name">Bisalloy Steel Group</span><span class="signal">Group 2; assessing AASB S2 ahead of FY27</span></summary>
+          <div class="account-body">
+            <p>Its FY2026 annual report identifies Bisalloy as a Group 2 entity and says it was assessing the potential impact of AASB S2 before the standard became applicable. The report describes the company as an Australian producer of quenched and tempered performance steels.</p>
+            <p>Ask how operating emissions data is gathered and checked across the business, and who is responsible for turning source data into report-ready information.</p>
+            <p class="source"><a href="https://www.bisalloy.com/app/uploads/2026/09/03127838.pdf#page=86" target="_blank" rel="noopener">Bisalloy FY2026 Annual Report, page 73</a></p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="account-name">Queensland Country Bank</span><span class="signal">Group 2; first report required for year ending 30 June 2027</span></summary>
+          <div class="account-body">
+            <p>The Bank’s 2025/26 annual report identifies it as Group 2 and describes preparation work across governance, strategy, risk management, data and process readiness. It also says the Bank is moving into new premises at 247 Adelaide Street, Brisbane.</p>
+            <p>Ask how facilities information and climate reporting work are coordinated, and whether the new premises create a useful point to review building data.</p>
+            <p class="source"><a href="https://www.queenslandcountry.bank/siteassets/documents/agm-documents/2026/annual-report-2025-26.pdf#page=43" target="_blank" rel="noopener">Queensland Country Bank 2025/26 Annual Report, page 43</a> · <a href="https://www.queenslandcountry.bank/siteassets/documents/agm-documents/2026/annual-report-2025-26.pdf#page=5" target="_blank" rel="noopener">new Brisbane premises, page 5</a></p>
+          </div>
+        </details>
+      </div>
+      <p class="account-list-note">Illustrative research candidates only. These are not asserted BraveGen prospects or customers, and public information does not establish buying intent.</p>
+    </section>
+
+    <section aria-labelledby="sequence-title">
+      <h2 id="sequence-title">A sample sequence for GemLife</h2>
+      <p class="section-intro">Use the public reporting signal as a reason to ask a question, not as proof of a problem. The messages below are examples, not sent outreach.</p>
+      <div class="sequence">
+        <article class="touch">
+          <p class="touch-meta">Day 1<strong>Phone</strong></p>
+          <div class="touch-copy"><p>Hi, I saw GemLife’s investor presentation says it is a Group 2 entity preparing for reporting from January 2027. Who is coordinating the reporting work and community utility data?</p></div>
+        </article>
+        <article class="touch">
+          <p class="touch-meta">Same day<strong>Email</strong></p>
+          <div class="touch-copy"><p class="subject">Subject: Community data and climate reporting</p><p>Your public presentation points to a 2027 reporting start. I’m looking at how multi-site operators bring property data and climate reporting together. Is that something your team is reviewing? Would a short discussion be useful?</p></div>
+        </article>
+        <article class="touch">
+          <p class="touch-meta">Day 3<strong>LinkedIn</strong></p>
+          <div class="touch-copy"><p>I read GemLife’s 1H26 presentation and sent one question by email about community utility data. If reporting and property information sit with different teams, I’d be interested to hear how you’re approaching the hand-off.</p></div>
+        </article>
+        <article class="touch">
+          <p class="touch-meta">Before an event<strong>Pre-booking</strong></p>
+          <div class="touch-copy"><p>After confirming the person is attending a relevant industry event, send a short note through the appropriate channel:</p><p>“I’ll be at [event name] as well. Would you have 15 minutes to compare notes on reporting and community utility data?”</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="plan-title">
+      <h2 id="plan-title">First 90 days</h2>
+      <p class="section-intro">Learn the product, build a repeatable prospecting habit, then improve it with the team’s feedback.</p>
+      <div class="plan-grid">
+        <article class="plan">
+          <h3>First 30 days</h3>
+          <p>Learn the suite and qualification process with the Melbourne sales team. Agree on priority verticals with Sales and Marketing, then build a sourced account list using AI-assisted research and record each next step in HubSpot.</p>
+        </article>
+        <article class="plan">
+          <h3>Days 31–60</h3>
+          <p>Run coordinated phone, email and LinkedIn sequences. Review call notes and replies with the team, adjust account-level messages, and pre-book meetings with confirmed event attendees.</p>
+        </article>
+        <article class="plan">
+          <h3>Days 61–90</h3>
+          <p>Manage multi-touch outreach across assigned Australian and New Zealand accounts. Follow up with event contacts within 48 hours, track qualified meetings through to demos, and share which public signals led to credible conversations.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="contact-row">
+        <a class="book" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20about%20BraveGen%20SDR">Book a 15-minute call</a>
+        <a class="phone" href="tel:0406572461">0406 572 461</a>
+      </div>
+      <div class="credit">
+        <span>Concept by Nathaniel Gaitho</span>
+        <a href="https://github.com/nkipr4787-bit" target="_blank" rel="noopener">github.com/nkipr4787-bit</a>
+        <span class="affiliation">Not affiliated with BraveGen.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
