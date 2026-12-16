@@ -2,7 +2,7 @@
 
 ## Brand
 
-- [logo.png](https://hund-client-logos.s3.amazonaws.com/uploads/square-57d0e5b4af26c95b1de22f7f-9fa01c8e-3321-4ee1-b5bd-723139a64ac4.png) · [Simpro status](https://status.simprogroup.com/) apple-touch icon. The Help Guide uses [Onest](https://helpguide.simprogroup.com/style-bundles/common-ui-intro.css?v=1.0.9799.23060) and [#005FB8](https://helpguide.simprogroup.com/dynamic-styles/portal-ui/?t=639329995027903880).
+- [logo.svg](https://www.simprogroup.com/user/themes/simpro/images/simpro-wordmark-white.svg) · Full Simpro wordmark in white, from Simpro’s own site header, used on the dark navy page and film. It replaced the square icon from the status page on 16 Dec 2026. The Help Guide uses [Onest](https://helpguide.simprogroup.com/style-bundles/common-ui-intro.css?v=1.0.9799.23060) and [#005FB8](https://helpguide.simprogroup.com/dynamic-styles/portal-ui/?t=639329995027903880).
 - [Site CSS](https://helpguide.simprogroup.com/resources/Styles/Branding.css) · #05193E #FFC600 #F4F5F4.
 - [Local font source, Onest](https://cdn.jsdelivr.net/npm/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2) · [licence](OFL.txt).
 

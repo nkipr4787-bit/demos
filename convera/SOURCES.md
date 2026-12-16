@@ -2,7 +2,7 @@
 
 ## Brand
 
-- [logo.png](https://s101-recruiting.cdn.greenhouse.io/external_greenhouse_job_boards/logos/400/182/310/original/Convera_2Color-Dark_NoTagline_250x80.png?1742847656) · Mark and colours from [Convera’s hiring page](https://job-boards.eu.greenhouse.io/convera/jobs/5057734101), inline custom colour rules. Montserrat and teal also appear on the student payments site.
+- [logo.svg](https://convera.com/wp-content/themes/convera/assets/logos/Convera_2Color-Dark_NoTagline_TM.svg) · Two-colour dark Convera wordmark (SVG) from Convera’s own website theme, replacing the PNG from their Greenhouse hiring page on 16 Dec 2026. Earlier source: Mark and colours from [Convera’s hiring page](https://job-boards.eu.greenhouse.io/convera/jobs/5057734101), inline custom colour rules. Montserrat and teal also appear on the student payments site.
 - [Site CSS](https://students.convera.com/assets/index-D-Ux4cEg.css) · #001E37 #005766 #00C7B3 #D9EEE9.
 - [Local font source, Montserrat](https://cdn.jsdelivr.net/npm/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2) · [licence](OFL.txt).
 
