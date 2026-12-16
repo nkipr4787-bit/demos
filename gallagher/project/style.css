@@ -1,11 +1,27 @@
-:root{--accent:#0071e3;--ink:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--soft:#f5f5f7}
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.47;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1040px;margin:0 auto;padding:40px 24px 48px}
-h1{font-size:36px;letter-spacing:-.018em;margin:0 0 10px;line-height:1.12}
-.lead{color:var(--muted);font-size:19px;margin:0 0 28px;max-width:720px}
-button{font:inherit;cursor:pointer}
-.btn{background:var(--accent);color:#fff;border:0;border-radius:980px;padding:10px 20px;font-size:16px}
-.btn.ghost{background:var(--soft);color:var(--ink)}
-footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
-footer a{color:var(--muted)}
+@import url("../style.css");
+main{max-width:1240px;margin:auto;padding:clamp(20px,4vw,50px)}
+.embedded header,.embedded footer{display:none}
+header.hero{padding-top:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:4%}
+canvas{display:block;width:100%;height:auto;border-radius:12px;cursor:crosshair;touch-action:manipulation}
+h2{font-size:25px;margin-bottom:14px}
+.controls{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px}
+button{border:none;background:none;font:inherit;color:var(--accent);font-weight:600;font-size:16px;cursor:pointer;padding:11px 0}
+button:hover:enabled{text-decoration:underline}
+#send{background:var(--accent);color:white;padding-inline:18px;border-radius:10px}
+#send:disabled{background:#ececef;color:#616166;cursor:default}
+#status{margin:16px 0 0;min-height:1.6em;font-size:17px}
+dl{margin:0 0 32px}
+dl div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #e1e1e4;font-size:17px}
+dt{color:#49494e}
+dd{margin:0;font-variant-numeric:tabular-nums;font-weight:600}
+.warn{color:var(--accent)}
+#log{font-size:16px;color:#49494e;max-height:146px;overflow:auto}
+#log div{margin-bottom:7px}
+@media(max-width:850px){
+  .layout{display:block}
+  section+section{margin-top:30px}
+  .controls{gap:4px 14px}
+  #send{padding-inline:14px}
+  #status{min-height:3em}
+}

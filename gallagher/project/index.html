@@ -1,144 +1,374 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paddock planner for eShepherd</title>
-<link rel="stylesheet" href="style.css">
-<style>
-:root{--accent:#e8770a}
-.layout{display:grid;grid-template-columns:1fr 300px;gap:24px}
-.stage{position:relative;border-radius:20px;overflow:hidden;background:#dfe8cf;touch-action:none}
-canvas{display:block;width:100%;height:auto}
-.side{display:flex;flex-direction:column;gap:18px}
-.card{background:var(--soft);border-radius:18px;padding:20px}
-.card h2{font-size:19px;margin:0 0 12px}
-.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e3e3e8;font-size:16px}
-.row:last-child{border-bottom:0}
-.row span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-.hint{color:var(--muted);font-size:15px;margin:10px 0 0}
-.log{font-size:15px;color:var(--muted);max-height:150px;overflow:auto}
-.log div{padding:3px 0}
-.warn{color:#b25000}
-@media(max-width:800px){.layout{grid-template-columns:1fr}}
-</style></head><body><div class="wrap">
-<h1>Paddock planner</h1>
-<p class="lead">Draw a paddock on the map, send it to the mob, and watch how the cattle respond to the line. Move the paddock and see how quickly they settle into the new one.</p>
-<div class="layout">
-  <div>
-    <div class="stage"><canvas id="map" width="1000" height="680" aria-label="Paddock map"></canvas></div>
-    <p class="hint">Click on the map to add corners. Close the shape, then send it.</p>
-  </div>
-  <div class="side">
-    <div class="card">
-      <h2>Paddock</h2>
-      <div class="btns">
-        <button class="btn" id="send" disabled>Send to mob</button>
-        <button class="btn ghost" id="clear">Start again</button>
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Paddock planner · Nathaniel Gaitho</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      if (self !== top) document.documentElement.classList.add('embedded');
+    </script>
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <h1>A paddock planner</h1>
+        <p>Draw a boundary and see which line the mob follows while the collars confirm the change.</p>
+      </header>
+      <div class="layout">
+        <section aria-label="Draw a paddock">
+          <canvas
+            id="map"
+            width="1000"
+            height="680"
+            tabindex="0"
+            aria-label="Paddock map. Use arrow keys to move and Enter to place a corner."
+            aria-describedby="status"
+          ></canvas>
+          <p id="status" role="status">Tap at least three corners, then tap the first one again.</p>
+          <div class="controls">
+            <button id="send" disabled>Send to mob</button>
+            <button id="clear">Start again</button>
+            <button id="pause">Pause</button>
+          </div>
+        </section>
+        <section>
+          <h2>The mob</h2>
+          <dl>
+            <div>
+              <dt>Cattle</dt>
+              <dd id="n">24</dd>
+            </div>
+            <div>
+              <dt>Inside the paddock</dt>
+              <dd id="inside">–</dd>
+            </div>
+            <div>
+              <dt>Tones played</dt>
+              <dd id="tones">0</dd>
+            </div>
+            <div>
+              <dt>Boundary crossings</dt>
+              <dd id="cross">0</dd>
+            </div>
+            <div>
+              <dt>Paddock size</dt>
+              <dd id="area">–</dd>
+            </div>
+            <div>
+              <dt>Water trough inside</dt>
+              <dd id="water">–</dd>
+            </div>
+          </dl>
+          <h2>Collar activity</h2>
+          <div id="log">Send a boundary to see updates here.</div>
+        </section>
       </div>
-      <p class="hint" id="status">No paddock drawn yet.</p>
-    </div>
-    <div class="card">
-      <h2>The mob</h2>
-      <div class="row"><span>Cattle</span><span id="n">24</span></div>
-      <div class="row"><span>Inside the paddock</span><span id="inside">24</span></div>
-      <div class="row"><span>Turning at the tone</span><span id="tones">0</span></div>
-      <div class="row"><span>Crossed the line</span><span id="cross">0</span></div>
-      <div class="row"><span>Paddock size</span><span id="area">–</span></div>
-      <div class="row"><span>Water trough inside</span><span id="water">–</span></div>
-    </div>
-    <div class="card">
-      <h2>Neckband events</h2>
-      <div class="log" id="log"><div>Nothing yet.</div></div>
-    </div>
-  </div>
-</div>
-<footer>Nathaniel Gaitho · <a href="https://github.com/nkipr4787-bit">github.com/nkipr4787-bit</a> · 0406 572 461</footer>
-</div>
-<script>
-const cv=document.getElementById('map'),g=cv.getContext('2d');
-const W=cv.width,H=cv.height;
-const trough={x:760,y:170,r:26};
-let pts=[],closed=false,active=null,pending=null;
-let tones=0,crosses=0;
-const logEl=document.getElementById('log');
-function log(s){if(logEl.firstChild&&logEl.firstChild.textContent==='Nothing yet.')logEl.innerHTML='';const d=document.createElement('div');d.textContent=s;logEl.prepend(d);}
-// deterministic pseudo random
-let seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
-const cows=[];for(let i=0;i<24;i++){cows.push({id:i+1,x:220+rnd()*420,y:260+rnd()*300,a:rnd()*Math.PI*2,tone:0,was:true,trained:0.75+rnd()*0.25});}
-function inPoly(x,y,p){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const xi=p[i].x,yi=p[i].y,xj=p[j].x,yj=p[j].y;if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}
-function area(p){let a=0;for(let i=0,j=p.length-1;i<p.length;j=i++){a+=(p[j].x+p[i].x)*(p[j].y-p[i].y);}return Math.abs(a/2);}
-function centroid(p){let x=0,y=0;p.forEach(q=>{x+=q.x;y+=q.y});return{x:x/p.length,y:y/p.length};}
-function distToEdge(x,y,p){let d=1e9;for(let i=0,j=p.length-1;i<p.length;j=i++){const ax=p[j].x,ay=p[j].y,bx=p[i].x,by=p[i].y;const dx=bx-ax,dy=by-ay;const t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1)));d=Math.min(d,Math.hypot(x-(ax+t*dx),y-(ay+t*dy)));}return d;}
-function pos(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
-cv.addEventListener('click',e=>{
-  if(closed)return;
-  const p=pos(e);
-  if(pts.length>=3&&Math.hypot(p.x-pts[0].x,p.y-pts[0].y)<28){closed=true;document.getElementById('send').disabled=false;setStatus('Paddock drawn. Send it to the mob.');draw();return;}
-  pts.push(p);setStatus(pts.length<3?'Keep adding corners.':'Click the first corner to close the paddock.');draw();
-});
-function setStatus(s){document.getElementById('status').textContent=s;}
-document.getElementById('clear').onclick=()=>{pts=[];closed=false;document.getElementById('send').disabled=true;setStatus(active?'Draw a new paddock. The mob stays where it is.':'No paddock drawn yet.');draw();};
-document.getElementById('send').onclick=()=>{
-  if(!closed)return;
-  active=pts.map(p=>({...p}));
-  pts=[];closed=false;document.getElementById('send').disabled=true;
-  const ha=(area(active)*0.0004).toFixed(1);
-  log('Paddock sent to 24 neckbands, '+ha+' ha.');
-  if(!inPoly(trough.x,trough.y,active))log('Water trough is outside this paddock.');
-  setStatus('Sent. Draw another paddock to move the mob.');
-};
-function step(){
-  for(const c of cows){
-    c.a+=(rnd()-0.5)*0.5;
-    // drift toward trough sometimes, and toward centre of active paddock if outside
-    if(active&&!inPoly(c.x,c.y,active)){const m=centroid(active);c.a=Math.atan2(m.y-c.y,m.x-c.x)+(rnd()-0.5)*0.6;}
-    else if(rnd()<0.02){c.a=Math.atan2(trough.y-c.y,trough.x-c.x);}
-    const sp=0.9;
-    let nx=c.x+Math.cos(c.a)*sp, ny=c.y+Math.sin(c.a)*sp;
-    if(nx<14||nx>W-14){c.a=Math.PI-c.a;nx=c.x;}
-    if(ny<14||ny>H-14){c.a=-c.a;ny=c.y;}
-    if(active&&inPoly(c.x,c.y,active)){
-      const d=distToEdge(nx,ny,active);
-      if(inPoly(nx,ny,active)&&d<34){
-        // near line: tone
-        if(c.tone<=0){tones++;c.tone=40;log('Neckband '+String(c.id).padStart(2,'0')+' played the tone.');}
-        if(rnd()<c.trained){ // turns back
-          const m=centroid(active);c.a=Math.atan2(m.y-c.y,m.x-c.x)+(rnd()-0.5)*0.5;nx=c.x;ny=c.y;
+    </main>
+    <footer>
+      <span>Nathaniel Gaitho <b>·</b></span>
+      <a href="https://github.com/nkipr4787-bit">github.com/nkipr4787-bit</a> ·
+      <a href="tel:0406572461">0406 572 461</a>
+    </footer>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      const cv = byId('map'),
+        g = cv.getContext('2d');
+      const W = cv.width,
+        H = cv.height;
+      const accent = getComputedStyle(cv).getPropertyValue('--accent');
+      const trough = { x: 760, y: 170, r: 26 };
+      let pts = [],
+        closed = false,
+        active = null,
+        pending = false;
+      let tones = 0,
+        crosses = 0;
+      const logEl = byId('log');
+      function log(text) {
+        if (!logEl.children.length) logEl.replaceChildren();
+        const entry = document.createElement('div');
+        entry.textContent = text;
+        logEl.prepend(entry);
+        if (logEl.children.length > 100) logEl.lastChild.remove();
+      }
+      // deterministic pseudo random
+      let seed = 7;
+      function rnd() {
+        seed = (seed * 16807) % 2147483647;
+        return seed / 2147483647;
+      }
+      const cows = [];
+      for (let i = 0; i < 24; i++) {
+        cows.push({
+          id: i + 1,
+          x: 220 + rnd() * 420,
+          y: 260 + rnd() * 300,
+          a: rnd() * Math.PI * 2,
+          tone: 0,
+          trained: 0.75 + rnd() * 0.25,
+        });
+      }
+      function inPoly(x, y, p) {
+        let c = false;
+        for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+          const xi = p[i].x,
+            yi = p[i].y,
+            xj = p[j].x,
+            yj = p[j].y;
+          if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+        }
+        return c;
+      }
+      function area(p) {
+        let a = 0;
+        for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+          a += (p[j].x + p[i].x) * (p[j].y - p[i].y);
+        }
+        return Math.abs(a / 2);
+      }
+      function centroid(p) {
+        let x = 0,
+          y = 0;
+        p.forEach((q) => {
+          x += q.x;
+          y += q.y;
+        });
+        return { x: x / p.length, y: y / p.length };
+      }
+      function distToEdge(x, y, p) {
+        let d = 1e9;
+        for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+          const ax = p[j].x,
+            ay = p[j].y,
+            bx = p[i].x,
+            by = p[i].y;
+          const dx = bx - ax,
+            dy = by - ay;
+          const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+          d = Math.min(d, Math.hypot(x - (ax + t * dx), y - (ay + t * dy)));
+        }
+        return d;
+      }
+      function pos(e) {
+        const r = cv.getBoundingClientRect();
+        return { x: ((e.clientX - r.left) * W) / r.width, y: ((e.clientY - r.top) * H) / r.height };
+      }
+      const instructions = byId('status').textContent;
+      function setStatus(text) {
+        byId('status').textContent = text;
+        byId('send').disabled = !closed || pending;
+        byId('clear').disabled = pending;
+        draw();
+      }
+      function corner(point) {
+        if (closed) return;
+        const nearStart =
+          pts.length &&
+          Math.hypot(point.x - pts[0].x, point.y - pts[0].y) < Math.max(25, (17 * W) / cv.clientWidth);
+        if (nearStart && pts.length >= 3) {
+          if (!area(pts)) return setStatus('Add another corner to give the paddock some width.');
+          closed = true;
+          setStatus(
+            inPoly(trough.x, trough.y, pts)
+              ? 'The trough is inside. Send the boundary to the mob.'
+              : 'The water trough is outside this boundary.',
+          );
+          return;
+        }
+        pts.push(point);
+        setStatus(
+          pts.length < 3 ? 'Add another corner.' : 'Return to the first corner to close the paddock.',
+        );
+      }
+      let cursor = null;
+      cv.onclick = (e) => {
+        cursor = null;
+        corner(pos(e));
+      };
+      cv.onkeydown = (e) => {
+        if (closed || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter', ' '].includes(e.key))
+          return;
+        e.preventDefault();
+        cursor ??= { x: 200, y: 160 };
+        if (e.key === 'Enter' || e.key === ' ') return corner({ ...cursor });
+        cursor.x = Math.max(
+          20,
+          Math.min(W - 20, cursor.x + 40 * ((e.key === 'ArrowRight') - (e.key === 'ArrowLeft'))),
+        );
+        cursor.y = Math.max(
+          20,
+          Math.min(H - 20, cursor.y + 40 * ((e.key === 'ArrowDown') - (e.key === 'ArrowUp'))),
+        );
+        draw();
+      };
+      cv.onblur = () => {
+        cursor = null;
+        draw();
+      };
+      byId('clear').onclick = () => {
+        pts = [];
+        closed = false;
+        setStatus(instructions);
+      };
+      byId('send').onclick = () => {
+        if (!closed || pending) return;
+        pending = true;
+        log('Sent a new boundary to the mob.');
+        setStatus('Waiting for the collars to confirm the dashed line.');
+        setTimeout(() => {
+          active = pts;
+          pts = [];
+          pending = closed = false;
+          log('All 24 collars confirmed the boundary.');
+          if (!inPoly(trough.x, trough.y, active)) log('The trough is outside this paddock.');
+          setStatus('The solid line is confirmed. Draw another paddock to move the mob.');
+        }, 1800);
+      };
+      function step() {
+        for (const c of cows) {
+          c.a += (rnd() - 0.5) * 0.5;
+          // drift toward trough sometimes, and toward centre of active paddock if outside
+          if (active && !inPoly(c.x, c.y, active)) {
+            const m = centroid(active);
+            c.a = Math.atan2(m.y - c.y, m.x - c.x) + (rnd() - 0.5) * 0.6;
+          } else if (rnd() < 0.02) {
+            c.a = Math.atan2(trough.y - c.y, trough.x - c.x);
+          }
+          const sp = 0.9;
+          let nx = c.x + Math.cos(c.a) * sp,
+            ny = c.y + Math.sin(c.a) * sp;
+          if (nx < 14 || nx > W - 14) {
+            c.a = Math.PI - c.a;
+            nx = c.x;
+          }
+          if (ny < 14 || ny > H - 14) {
+            c.a = -c.a;
+            ny = c.y;
+          }
+          if (active && inPoly(c.x, c.y, active)) {
+            const d = distToEdge(nx, ny, active);
+            if (inPoly(nx, ny, active) && d < 34) {
+              // near line: tone
+              if (c.tone <= 0) {
+                tones++;
+                c.tone = 40;
+                log('Collar ' + String(c.id).padStart(2, '0') + ' played a tone.');
+              }
+              if (rnd() < c.trained) {
+                // turns back
+                const m = centroid(active);
+                c.a = Math.atan2(m.y - c.y, m.x - c.x) + (rnd() - 0.5) * 0.5;
+                nx = c.x;
+                ny = c.y;
+              }
+            }
+            if (!inPoly(nx, ny, active)) {
+              crosses++;
+              log('Collar ' + String(c.id).padStart(2, '0') + ' crossed the line.');
+            }
+          }
+          if (c.tone > 0) c.tone--;
+          c.x = nx;
+          c.y = ny;
         }
       }
-      if(!inPoly(nx,ny,active)){crosses++;log('Neckband '+String(c.id).padStart(2,'0')+' crossed the line.');}
-    }
-    if(c.tone>0)c.tone--;
-    c.x=nx;c.y=ny;
-  }
-}
-function drawPoly(p,stroke,fill,dash){if(!p.length)return;g.save();g.beginPath();p.forEach((q,i)=>i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y));if(p===active||closed)g.closePath();if(fill){g.fillStyle=fill;g.fill();}g.strokeStyle=stroke;g.lineWidth=4;g.setLineDash(dash||[]);g.stroke();g.restore();
-  p.forEach(q=>{g.beginPath();g.arc(q.x,q.y,7,0,Math.PI*2);g.fillStyle='#fff';g.fill();g.lineWidth=3;g.strokeStyle=stroke;g.stroke();});}
-function draw(){
-  // paddock background
-  g.fillStyle='#dfe8cf';g.fillRect(0,0,W,H);
-  g.fillStyle='#d3dfbf';for(let i=0;i<60;i++){const x=(i*173)%W,y=(i*97)%H;g.beginPath();g.ellipse(x,y,26,10,i,0,Math.PI*2);g.fill();}
-  // dam / trough
-  g.beginPath();g.arc(trough.x,trough.y,trough.r,0,Math.PI*2);g.fillStyle='#7fb3d5';g.fill();g.lineWidth=3;g.strokeStyle='#5a90b3';g.stroke();
-  g.fillStyle='#2d5770';g.font='500 18px -apple-system,BlinkMacSystemFont,Segoe UI,Arial';g.textAlign='center';g.fillText('Water',trough.x,trough.y+52);
-  if(active)drawPoly(active,'#e8770a','rgba(232,119,10,.10)',[14,10]);
-  if(pts.length)drawPoly(pts,'#1d1d1f',closed?'rgba(29,29,31,.06)':null);
-  for(const c of cows){
-    g.beginPath();g.arc(c.x,c.y,9,0,Math.PI*2);
-    const out=active&&!inPoly(c.x,c.y,active);
-    g.fillStyle=out?'#b25000':'#3b3b3f';g.fill();
-    if(c.tone>0){g.beginPath();g.arc(c.x,c.y,12+((40-c.tone)%20),0,Math.PI*2);g.strokeStyle='rgba(232,119,10,'+(c.tone/40)+')';g.lineWidth=3;g.stroke();}
-  }
-  // stats
-  const inside=active?cows.filter(c=>inPoly(c.x,c.y,active)).length:cows.length;
-  document.getElementById('inside').textContent=inside;
-  document.getElementById('tones').textContent=tones;
-  document.getElementById('cross').textContent=crosses;
-  document.getElementById('area').textContent=active?(area(active)*0.0004).toFixed(1)+' ha':'–';
-  const wEl=document.getElementById('water');
-  if(active){const ok=inPoly(trough.x,trough.y,active);wEl.textContent=ok?'Yes':'No';wEl.className=ok?'':'warn';}else{wEl.textContent='–';wEl.className='';}
-}
-function loop(){step();draw();requestAnimationFrame(loop);}
-loop();
-</script><script>
-if(window.self!==window.top){document.querySelectorAll('h1, .lead').forEach(e=>{if(e.tagName==='H1'||e.classList.contains('lead'))e.style.display='none';});const w=document.querySelector('.wrap');if(w)w.style.paddingTop='20px';}
-</script>
-</body></html>
+      function drawPoly(p, stroke, fill, dash) {
+        if (!p.length) return;
+        g.save();
+        g.beginPath();
+        p.forEach((q, i) => (i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)));
+        if (p === active || closed) g.closePath();
+        if (fill) {
+          g.fillStyle = fill;
+          g.fill();
+        }
+        g.strokeStyle = stroke;
+        g.lineWidth = 4;
+        g.setLineDash(dash || []);
+        g.stroke();
+        g.restore();
+        p.forEach((point, i) => {
+          g.beginPath();
+          g.arc(point.x, point.y, i === 0 && p !== active ? 14 : 9, 0, Math.PI * 2);
+          g.fillStyle = '#fff';
+          g.fill();
+          g.lineWidth = 4;
+          g.strokeStyle = stroke;
+          g.stroke();
+        });
+      }
+      function draw() {
+        g.fillStyle = '#f6f6f8';
+        g.fillRect(0, 0, W, H);
+        g.lineWidth = 2;
+        g.strokeStyle = '#e6e6e9';
+        for (let i = -300; i <= 1150; i += 46) {
+          g.beginPath();
+          g.moveTo(i, 0);
+          g.bezierCurveTo(i - 300, 330, i + 380, 390, i + 120, H);
+          g.stroke();
+        }
+        if (active) drawPoly(active, accent, accent + '12');
+        if (pts.length) drawPoly(pts, '#19191b', null, [16, 11]);
+        g.beginPath();
+        g.arc(trough.x, trough.y, trough.r, 0, Math.PI * 2);
+        g.fillStyle = '#fff';
+        g.fill();
+        g.lineWidth = 5;
+        g.strokeStyle = accent;
+        g.stroke();
+        g.fillStyle = accent;
+        g.font = '600 32px ' + getComputedStyle(cv).fontFamily;
+        g.textAlign = 'center';
+        g.fillText('Water', trough.x, trough.y + 68);
+        for (const c of cows) {
+          const outside = active && !inPoly(c.x, c.y, active);
+          g.beginPath();
+          g.arc(c.x, c.y, 10, 0, Math.PI * 2);
+          g.fillStyle = outside ? accent : '#242426';
+          g.fill();
+          if (c.tone > 0) {
+            g.beginPath();
+            g.arc(c.x, c.y, 12 + ((40 - c.tone) % 20), 0, Math.PI * 2);
+            g.strokeStyle = accent;
+            g.lineWidth = 3;
+            g.stroke();
+          }
+        }
+        if (cursor) {
+          g.beginPath();
+          g.arc(cursor.x, cursor.y, 16, 0, Math.PI * 2);
+          g.lineWidth = 4;
+          g.strokeStyle = '#19191b';
+          g.stroke();
+        }
+        byId('inside').textContent = active ? cows.filter((c) => inPoly(c.x, c.y, active)).length : '–';
+        byId('tones').textContent = tones;
+        byId('cross').textContent = crosses;
+        byId('area').textContent = active ? (area(active) * 0.0004).toFixed(1) + ' ha' : '–';
+        const water = byId('water');
+        const inside = active && inPoly(trough.x, trough.y, active);
+        water.textContent = active ? (inside ? 'Yes' : 'No') : '–';
+        water.classList.toggle('warn', !!active && !inside);
+      }
+      let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const pause = byId('pause');
+      function showMotion() {
+        pause.textContent = paused ? 'Play' : 'Pause';
+      }
+      pause.onclick = () => {
+        paused = !paused;
+        showMotion();
+      };
+      showMotion();
+      draw();
+      setInterval(() => {
+        if (!paused && !document.hidden) {
+          step();
+          draw();
+        }
+      }, 1000 / 30);
+    </script>
+  </body>
+</html>

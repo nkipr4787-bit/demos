@@ -1,11 +1,26 @@
-:root{--accent:#0071e3;--ink:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--soft:#f5f5f7}
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.47;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1040px;margin:0 auto;padding:40px 24px 48px}
-h1{font-size:36px;letter-spacing:-.018em;margin:0 0 10px;line-height:1.12}
-.lead{color:var(--muted);font-size:19px;margin:0 0 28px;max-width:720px}
-button{font:inherit;cursor:pointer}
-.btn{background:var(--accent);color:#fff;border:0;border-radius:980px;padding:10px 20px;font-size:16px}
-.btn.ghost{background:var(--soft);color:var(--ink)}
-footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
-footer a{color:var(--muted)}
+@import url("../style.css");
+main{max-width:1240px;margin:auto;padding:clamp(20px,4vw,56px)}
+.embedded header,.embedded footer{display:none}
+header.hero{padding-top:0}
+.summary{display:flex;gap:.25em;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid #dddde1;font-size:clamp(19px,2.2vw,26px);font-weight:600;letter-spacing:-.03em}
+#sOpen{color:var(--accent)}
+.layout{display:grid;grid-template-columns:32% 1fr;gap:5%;margin:30px 0 0}
+.item{display:block;width:100%;padding:16px 16px 16px 20px;text-align:left;font:inherit;font-size:17px;line-height:1.3;letter-spacing:inherit;color:inherit;background:white;border:0;border-left:3px solid transparent;cursor:pointer}
+.item:hover,.item[aria-pressed=true]{background:#f6f6f8}
+.item[aria-pressed=true]{border-color:var(--accent)}
+.item small{display:block;margin-top:5px;color:#59595e;font-size:15px}
+.panel{min-width:0;padding-top:12px}
+h2{font-size:clamp(26px,2.4vw,34px);margin-bottom:10px}
+#detail{font-size:16px}
+#detail strong{color:var(--accent)}
+h3{margin:30px 0 8px;font-size:21px}
+.test{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #dddde1;font-size:17px;line-height:1.35}
+.test small{display:block;font-size:15px;color:#59595e;margin-top:4px}
+select{flex:none;font:inherit;font-size:16px;padding:10px;border:1px solid #99999e;border-radius:9px;background:#fff;color:inherit;min-height:44px;cursor:pointer}
+@media(max-width:800px){
+  .layout{display:block;margin-top:12px}
+  .summary{padding-bottom:18px}
+  .item{padding:11px 14px}
+  .panel{margin-top:22px;border-top:1px solid #dddde1;padding-top:24px}
+  .test{font-size:16px}
+}
