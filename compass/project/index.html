@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The morning roll · Nathaniel Gaitho</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+<script>if (self !== top) document.documentElement.classList.add('embedded')</script>
+</head>
+<body>
+<main>
+<header><h1>The morning roll</h1></header>
+<div class="columns">
+  <form id="roll" novalidate>
+    <h2>Class 7B · 9 am to noon</h2>
+    <div id="students"></div>
+    <div class="buttons">
+      <button class="primary" id="save" disabled>Save roll</button>
+      <button type="button" id="reset">Start again</button>
+    </div>
+    <p id="status" role="status"></p>
+  </form>
+  <section>
+    <h2>Family message queue</h2>
+    <div id="messages" aria-live="polite"></div>
+    <p class="note">Only unexplained absences need follow-up. Messages stay on this page.</p>
+    <h3>Roll changes</h3>
+    <p id="hint">Try marking S-102 late, then save the roll.</p>
+    <ul class="entries" id="changes"></ul>
+  </section>
+</div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

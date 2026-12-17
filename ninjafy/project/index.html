@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A digital teammate for invoices · Nathaniel Gaitho</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+<script>if (self !== top) document.documentElement.classList.add('embedded')</script>
+</head>
+<body>
+<main>
+<header><h1>A digital teammate for invoices</h1></header>
+<div class="columns">
+  <form id="setup">
+    <h2>Teammate setup</h2>
+    <label>Outcome<select id="outcome">
+      <option value="compare">Check totals only</option>
+      <option value="post" selected>Post approved matches</option>
+    </select></label>
+    <fieldset>
+      <legend>MCP tools</legend>
+      <label>Supplier files<select id="files">
+        <option value="off">Disconnected</option>
+        <option value="read" selected>Read invoices</option>
+      </select></label>
+      <label>Ledger<select id="ledger">
+        <option value="off">Disconnected</option>
+        <option value="read">Read only</option>
+        <option value="write" selected>Read and post with approval</option>
+      </select></label>
+    </fieldset>
+    <button class="primary">Run three invoices</button>
+    <p class="note">Each run starts a fresh local queue. Posting always needs a person’s approval.</p>
+  </form>
+  <section>
+    <h2>Review tickets</h2>
+    <p id="summary" role="status"></p>
+    <ul class="entries" id="queue"></ul>
+  </section>
+</div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

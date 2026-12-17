@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which model gets the job? · Nathaniel Gaitho</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+<script>if (self !== top) document.documentElement.classList.add('embedded')</script>
+</head>
+<body>
+<main>
+<header><h1>Which model gets the job?</h1></header>
+<form id="route">
+  <div class="columns">
+    <section>
+      <h2>Routing rules</h2>
+      <label>Task<select id="task"><option value="returns">Triage order enquiries</option><option value="guides">Find a help article</option></select></label>
+      <div class="pair">
+        <label>Data<select id="data"><option value="public">Public text</option><option value="orders">Order details</option></select></label>
+        <label>Pass target<select id="minimum"><option value="3">3 of 5</option><option value="4" selected>4 of 5</option><option value="5">5 of 5</option></select></label>
+      </div>
+      <label>Requests per month<input id="requests" type="number" value="25000" min="1" max="1000000" required></label>
+      <div class="pair">
+        <label>Tokens in<input id="input" type="number" min="1" max="100000" value="800" required></label>
+        <label>Tokens out<input id="output" type="number" min="1" max="100000" value="120" required></label>
+      </div>
+      <p class="note">Token counts are per request. Only C3 can read order details.</p>
+    </section>
+    <section>
+      <h2>Model comparison</h2>
+      <table>
+        <thead><tr><th>Model</th><th>Passed</th><th>Monthly</th><th>Decision</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table>
+      <p id="decision" role="status"></p>
+      <button class="primary" id="record">Log decision</button>
+      <p class="note">Local test replies and illustrative rates in A$.</p>
+    </section>
+  </div>
+</form>
+<details id="evidence">
+  <summary>Inspect five test cases and token rates</summary>
+  <div id="cases"></div>
+  <p class="note" id="rates"></p>
+</details>
+<section id="audit">
+  <h2>Audit log</h2>
+  <p id="empty">Log a decision to keep its rules and costs here.</p>
+  <ol class="entries" id="log"></ol>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

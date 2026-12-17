@@ -1,0 +1,2 @@
+@font-face{font-family:"Geist";src:url("type.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#212121;--accent:#5950F1;--bright:#8082FF;--wash:#F2F2FF;--closing:#8082FF;--mast:#F2F2FF;--on:#212121;--contrast:#101010;--action:#5950F1;--label:white;--face:"Geist",Arial,sans-serif;--mark:192px;--size:39.6px;}

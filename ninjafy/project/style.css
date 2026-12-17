@@ -1,0 +1,9 @@
+fieldset { border:0; padding:0; margin:20px 0; min-width:0 }
+legend { border-top:1px solid var(--line); padding:16px 0 0; width:100%; font-weight:700; font-size:19px }
+label { display:block; margin-top:14px }
+.note { margin-top:12px }
+#summary { color:var(--accent); font-weight:600; margin-bottom:12px }
+#queue h3 { font-size:18px; line-height:1.4 }
+#queue .buttons { margin-top:10px }
+#queue strong { color:var(--accent); margin-top:6px }
+button.primary { --action:var(--accent); --label:white }

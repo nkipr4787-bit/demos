@@ -1,0 +1,16 @@
+.columns { grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) }
+.student { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:10px 24px; border-block-start:1px solid var(--line); padding:12px 0 }
+.student>label { font-weight:700 }
+.student .arrival { grid-column:2; font-size:15px }
+.student select { width:100% }
+#students { border-bottom:1px solid var(--line) }
+#status,.note { margin-top:14px }
+#messages p { background:var(--wash); padding:16px 20px; border-left:4px solid var(--bright) }
+#messages p+p { margin-top:10px }
+#messages strong { display:block; margin-bottom:4px }
+h3 { margin:26px 0 10px }
+#status { font-weight:600 }
+@media(max-width:760px) {
+  .columns { grid-template-columns:1fr }
+  .student { gap:10px 16px }
+}

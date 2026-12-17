@@ -1,0 +1,4 @@
+@font-face{font-family:"Poppins";src:url("type400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Poppins";src:url("type600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Poppins";src:url("type700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#0A1739;--accent:#6127E7;--bright:#F1A448;--wash:#F7F7F7;--closing:#F1A448;--mast:#F7F7F7;--on:#0A1739;--contrast:#101010;--action:#6127E7;--label:white;--face:"Poppins",Arial,sans-serif;--mark:164px;--size:49.7px;}
