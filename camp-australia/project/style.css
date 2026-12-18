@@ -1,0 +1,19 @@
+#booking { display:grid; gap:16px; margin-bottom:14px }
+.drop { display:flex; align-items:center; gap:10px; min-height:32px }
+#drop { width:20px; height:20px; min-height:0; margin:0 }
+#booking .buttons { margin:0 }
+.buttons { gap:10px }
+button { padding-inline:14px }
+#reply { background:var(--wash); border-left:4px solid var(--bright); padding:16px; font-weight:700 }
+dl { display:flex; justify-content:space-between; gap:8px; margin:20px 0 }
+dt { font-size:clamp(13px,2.7vw,16px) }
+dd { font-weight:700; font-size:32px; line-height:1.2; margin:4px 0 0 }
+.history { margin-top:36px; border-top:1px solid var(--line); padding-top:25px }
+.history h2 { margin-bottom:10px }
+.history li { display:grid; grid-template-columns:minmax(156px,23%) 1fr; gap:10px }
+#history li:first-child { border-top:0 }
+#family li { padding-block:12px }
+@media(max-width:550px) {
+  .history li { grid-template-columns:1fr; gap:4px }
+  button { padding-inline:12px }
+}

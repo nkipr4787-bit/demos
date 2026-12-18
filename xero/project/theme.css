@@ -1,0 +1,40 @@
+:root{--brand:var(--accent);--navy:var(--ink);--blue:var(--accent);--green:var(--accent);--tint:var(--wash);--line:color-mix(in srgb,var(--ink) 17%,white);--rule:var(--line)}
+body,button,input,select,textarea,body h1,body h2,body h3,body .title{font-family:var(--face)}
+body{color:var(--ink);accent-color:var(--accent);border-top:5px solid var(--bright)}
+body>header,body .section-head{background:var(--wash);color:var(--ink)}
+header nav button[aria-current]{color:var(--accent);border-color:var(--accent)}
+body button.primary,body .button.primary,body #send:enabled,body #status-form button,body #run-all{background:var(--action);color:var(--label);border-color:transparent}
+body .row[aria-pressed=true],body .item[aria-pressed=true],body .case-row[aria-selected=true],body #list button[aria-current=true]{background:var(--wash);box-shadow:inset 4px 0 var(--accent)}
+body #detail{border-top-color:var(--accent)}
+body h2,body h3,body .summary,body #metrics strong{color:var(--ink)}
+body :focus-visible{outline-color:var(--accent)}
+/* Local working pages inherit the company type, colours and heading scale. */
+body { font-size:16px; line-height:1.48; font-variant-numeric:tabular-nums }
+main { max-width:1160px; margin:auto; padding:clamp(24px,4vw,52px) }
+main>header { margin-bottom:38px }
+.embedded main>header { display:none }
+h2 { font-size:clamp(22px,2.3vw,28px); margin-bottom:18px; text-wrap:pretty }
+h3 { font-size:19px; margin-bottom:6px; line-height:1.25 }
+p { text-wrap:pretty }
+.columns { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:6% }
+section { min-width:0 }
+label,legend,summary,button { font-weight:600 }
+input,select,button { font:inherit; font-size:16px; color:inherit; background:white; border:1px solid color-mix(in srgb,var(--ink) 42%,white); padding:9px 12px; border-radius:7px; min-width:0; max-width:100%; min-height:44px }
+label>select,label>input { display:block; margin-top:6px; width:100%; font-weight:400 }
+button,summary,select { cursor:pointer }
+button { font-weight:600; padding-inline:17px }
+button:hover:enabled { filter:brightness(.95) }
+button:disabled { opacity:.55; cursor:default }
+summary { color:var(--accent); text-decoration:underline; text-underline-offset:3px; padding:10px 0 }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+.buttons { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:18px }
+.note { font-size:15px; color:color-mix(in srgb,var(--ink) 78%,white) }
+.entries { list-style:none; padding:0; margin:0 }
+.entries li { border-top:1px solid var(--line); padding:13px 0; margin:0 }
+.entries li:last-child { padding-bottom:0 }
+.entries strong { display:block }
+@media(max-width:760px) {
+  main { padding:26px 20px }
+  .columns { grid-template-columns:minmax(0,1fr); gap:30px }
+  main>header { margin-bottom:26px }
+}

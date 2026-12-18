@@ -1,0 +1,27 @@
+#limits { display:grid; gap:16px }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:14px }
+#limits button { justify-self:start }
+table { width:100%; border-collapse:collapse; text-align:left }
+th,td { border-bottom:1px solid var(--line); padding:8px 4px; vertical-align:top }
+th { font-weight:600 }
+th:not(:first-child),td { text-align:right; width:22% }
+#decision { margin:18px 0; padding:14px 18px; border-left:4px solid var(--accent); background:var(--wash) }
+#decision strong { display:block; font-size:19px }
+.review { margin:34px 0 15px; border-top:1px solid var(--line); padding-top:20px }
+.heading,.heading label { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.heading { justify-content:space-between }
+.heading h2 { margin:0 }
+#changes { margin:0; width:19px; height:19px; min-height:0 }
+.review p { margin:8px 0 12px }
+#bills th:not(:first-child),#bills td { width:14% }
+#bills .note { display:block; font-weight:400 }
+#bills .wrong { font-weight:700; text-decoration:underline dotted; text-underline-offset:4px }
+textarea { width:100%; padding:10px; font:16px/1.45 monospace; resize:vertical; border:1px solid var(--accent); border-radius:7px; color:inherit; margin:12px 0 }
+#error:not(:empty) { margin-bottom:14px; font-weight:600 }
+@media(max-width:530px) {
+  #bills { font-size:15px }
+  #bills th:not(:first-child),#bills td { width:17% }
+  #bills .note { font-size:14px }
+  td,th { padding-inline:2px }
+  .pair { gap:10px }
+}

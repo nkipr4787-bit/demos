@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two taps, how many bookings? · Nathaniel Gaitho</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+<script>if (self !== top) document.documentElement.classList.add('embedded')</script>
+</head>
+<body>
+<main>
+<header><h1>Two taps, how many bookings?</h1></header>
+<div class="columns">
+  <section>
+    <h2>Book a session</h2>
+    <form id="booking">
+      <label>Child
+        <select id="child">
+          <option value="01">Child 01</option>
+          <option value="02">Child 02</option>
+        </select>
+      </label>
+      <label>Session<select id="session"></select></label>
+      <label class="drop"><input id="drop" type="checkbox" checked> Drop the first reply</label>
+      <div class="buttons">
+        <button class="primary" id="twice" type="button">Tap twice</button>
+        <button id="once" type="button">Tap once</button>
+        <button type="reset">Reset</button>
+      </div>
+    </form>
+    <p class="note">These bookings stay in this tab. Each new attempt uses the selected child and session.</p>
+  </section>
+  <section>
+    <h2>What the family sees</h2>
+    <div role="status">
+      <p id="reply"></p>
+      <ul id="family" class="entries"></ul>
+    </div>
+    <dl>
+      <div><dt>Requests</dt><dd id="attempts">0</dd></div>
+      <div><dt>Bookings</dt><dd id="bookings">0</dd></div>
+      <div><dt>Confirmations</dt><dd id="confirmations">0</dd></div>
+    </dl>
+    <div class="buttons">
+      <button id="retry" disabled>Retry last request</button>
+      <button id="replay" disabled>Replay last event</button>
+    </div>
+  </section>
+</div>
+<section class="history">
+  <h2>Request history</h2>
+  <p class="note" id="empty">Tap twice to trace both requests through to the confirmation.</p>
+  <ol class="entries" id="history" aria-live="polite"></ol>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
