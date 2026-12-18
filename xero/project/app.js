@@ -76,11 +76,14 @@ function selectRun() {
 provider.addEventListener('change', selectRun);
 for (const id of ['time', 'budget']) el(id).addEventListener('input', update);
 el('limits').addEventListener('submit', event => event.preventDefault());
-el('limits').addEventListener('reset', () => {
+el('limits').addEventListener('reset', event => {
+  event.preventDefault();
+  provider.value = 'B';
+  for (const id of ['time', 'budget']) el(id).value = el(id).defaultValue;
   provider.querySelector('[value="custom"]').hidden = true;
   custom = undefined;
   el('changes').checked = true;
-  queueMicrotask(selectRun);
+  selectRun();
 });
 el('changes').addEventListener('change', review);
 el('edit').addEventListener('submit', event => {
