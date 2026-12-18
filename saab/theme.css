@@ -1,0 +1,25 @@
+@font-face{font-family:Inter;src:url("inter-400.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url("inter-600.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url("inter-700.ttf") format("truetype");font-weight:700;font-display:swap}
+:root {
+  --face:Inter,Arial,sans-serif;
+  --heading:Inter,Arial,sans-serif;
+  --ink:#34322E;
+  --accent:#004C97;
+  --bright:#FFB838;
+  --mid:#F8B749;
+  --muted:#5F625F;
+  --line:#D9D9D6;
+  --wash:#F3F3F2;
+  --on:white;
+  --mast:#34322E;
+  --action:var(--bright);
+  --label:var(--ink);
+  --closing:var(--bright);
+  --contrast:var(--ink);
+  --mark:190px;
+  --size:62px;
+}
+.mark{height:62px}
+#top .actions a:not(.book){color:white}
+@media(max-width:800px){.mark{height:46px}}

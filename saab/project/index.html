@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Approval check · Nathaniel Gaitho</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Approval check</h1>
+    <button id="reset" type="button">Reset request</button>
+  </header>
+  <div class="workspace">
+    <form id="form">
+      <fieldset>
+        <legend>Approval handling</legend>
+        <label class="check"><input type="radio" name="guard" value="on" checked>Check the version before approving</label>
+        <label class="check"><input type="radio" name="guard" value="off">Approve without checking</label>
+      </fieldset>
+      <fieldset>
+        <legend>Which approval arrives first</legend>
+        <label class="check"><input type="radio" name="order" value="A" checked>Reviewer A</label>
+        <label class="check"><input type="radio" name="order" value="B">Reviewer B</label>
+      </fieldset>
+      <div class="row">
+        <button id="both" type="submit">Send both approvals</button>
+      </div>
+      <div class="row single">
+        <button id="a" type="button" class="alt">Reviewer A approves</button>
+        <button id="b" type="button" class="alt">Reviewer B approves</button>
+      </div>
+      <p class="note">Both reviewers open request REQ-2041 while it is pending. Each approval carries the version they saw.</p>
+    </form>
+    <section class="tray" aria-label="State of the request">
+      <div class="feedback" role="status" aria-atomic="true">
+        <p class="asked" id="reqline">REQ-2041 · version 1</p>
+        <h2 id="state">Pending</h2>
+        <p id="message">No approvals yet.</p>
+      </div>
+      <div class="reviewers">
+        <div id="cardA"><strong>Reviewer A</strong><span>Has not approved</span></div>
+        <div id="cardB"><strong>Reviewer B</strong><span>Has not approved</span></div>
+      </div>
+    </section>
+  </div>
+  <section class="trace">
+    <h2>Approval log</h2>
+    <table>
+      <thead><tr><th scope="col">Reviewer</th><th scope="col">Version sent</th><th scope="col">Result</th><th scope="col">Detail</th></tr></thead>
+      <tbody id="log"></tbody>
+    </table>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Refund approval check · Nathaniel Gaitho</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Refund approval check</h1>
+    <button id="reset" type="button">Reset</button>
+  </header>
+  <div class="workspace">
+    <form id="form" novalidate>
+      <label>Refund amount
+        <input type="text" id="amount" inputmode="decimal" autocomplete="off" placeholder="200.01" aria-describedby="error">
+      </label>
+      <p id="error" class="error" role="alert"></p>
+      <div class="quick" aria-label="Amounts around each limit">
+        <button type="button" data-amount="199.99">$199.99</button>
+        <button type="button" data-amount="200.00">$200.00</button>
+        <button type="button" data-amount="200.01">$200.01</button>
+        <button type="button" data-amount="500.00">$500.00</button>
+        <button type="button" data-amount="500.01">$500.01</button>
+      </div>
+      <div class="row"><button id="check" type="submit">Check refund</button></div>
+      <dl class="rules">
+        <div><dt>Under $200.00</dt><dd>Refunded without approval</dd></div>
+        <div><dt>$200.00 to $500.00</dt><dd>Needs a person’s approval</dd></div>
+        <div><dt>Over $500.00</dt><dd>Needs approval and senior review</dd></div>
+      </dl>
+    </form>
+    <section class="tray" aria-label="Decision for this refund">
+      <div class="feedback" role="status" aria-atomic="true">
+        <p id="asked" class="asked">No refund checked yet</p>
+        <h2 id="state">Enter an amount</h2>
+        <p id="message">I’ll apply the rules above and show who needs to approve it.</p>
+      </div>
+      <ol id="steps" class="steps"></ol>
+    </section>
+  </div>
+  <section class="trace">
+    <div class="tracehead"><h2>Acceptance tests</h2><button id="run" type="button">Run tests</button></div>
+    <table>
+      <thead><tr><th scope="col">Amount</th><th scope="col">Expected</th><th scope="col">Result</th></tr></thead>
+      <tbody id="cases"></tbody>
+    </table>
+    <p id="summary" role="status"></p>
+  </section>
+  <section class="trace">
+    <h2>Check history</h2>
+    <ol id="history"></ol>
+  </section>
+</main>
+</body>
+</html>

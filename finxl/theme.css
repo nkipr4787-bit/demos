@@ -1,0 +1,25 @@
+@font-face{font-family:"Open Sans";src:url("opensans-400.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Open Sans";src:url("opensans-600.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Open Sans";src:url("opensans-700.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Roboto;src:url("roboto-700.ttf") format("truetype");font-weight:700;font-display:swap}
+:root {
+  --face:"Open Sans",Arial,sans-serif;
+  --heading:Roboto,"Open Sans",Arial,sans-serif;
+  --ink:#0C2340;
+  --accent:#006B40;
+  --bright:#00A161;
+  --mid:#00A161;
+  --muted:#55627A;
+  --line:#D8DEE6;
+  --wash:#EAF6F0;
+  --on:var(--ink);
+  --mast:var(--wash);
+  --action:var(--ink);
+  --label:white;
+  --closing:var(--bright);
+  --contrast:var(--ink);
+  --mark:180px;
+  --size:62px;
+}
+.mark{height:74px}
+@media(max-width:800px){.mark{height:54px}}
