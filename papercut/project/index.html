@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Print release queue · Nathaniel Gaitho</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Print release queue</h1>
+    <button id="reset" type="button">Reset queue</button>
+  </header>
+  <div class="workspace">
+    <form>
+      <div class="layout">
+        <label>Print job
+          <select id="job">
+            <option value="104">Job 104 · 7 pages</option>
+            <option value="105">Job 105 · 16 pages</option>
+            <option value="106">Job 106 · 1 page</option>
+          </select>
+        </label>
+        <label>Copies
+          <select id="copies">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </label>
+      </div>
+      <label>First attempt
+        <select id="fault">
+          <option value="reply">Confirmation lost</option>
+          <option value="request">Request lost before delivery</option>
+          <option value="expired">Job expires before release</option>
+          <option value="none">Normal delivery</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="duplex" checked>Print on both sides</label>
+      <div class="row"><button id="release" type="submit">Release job</button><span id="estimate"></span></div>
+    </form>
+    <section class="tray" aria-label="Printer output for this job">
+      <div class="totals">
+        <svg aria-hidden="true" viewBox="0 0 120 124" width="105" height="110" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M30 36V8H90V36" fill="#fff"/>
+          <path d="M29 82H7V45Q7 36 16 36H104Q113 36 113 45V82H91" fill="#C6E8C8"/>
+          <path d="M82 49H94" stroke="#19892B"/>
+          <path d="M22 65H98"/>
+          <g class="paper">
+            <path d="M30 65H90V117H30Z" fill="white"/>
+            <path d="M43 79H76M43 91H76M43 103H59" stroke="#19892B"/>
+          </g>
+        </svg>
+        <div>
+          <h2 id="sheets">0 sheets</h2>
+          <div id="copiesOut">No copies printed</div>
+          <div id="saved">0 sheets saved by duplex</div>
+        </div>
+      </div>
+      <div class="feedback" role="status" aria-atomic="true">
+        <h3 id="state">Ready to release</h3>
+        <p id="message"></p>
+      </div>
+    </section>
+  </div>
+  <section class="trace">
+    <h2>Release history</h2>
+    <ol id="history" reversed></ol>
+  </section>
+</main>
+</body>
+</html>

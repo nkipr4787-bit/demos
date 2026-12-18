@@ -1,0 +1,22 @@
+@font-face{font-family:Barlow;src:url("barlow-700.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Source Sans Pro";src:url("sourcesanspro-400.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Source Sans Pro";src:url("sourcesanspro-600.ttf") format("truetype");font-weight:600;font-display:swap}
+:root {
+  --face:"Source Sans Pro",Arial,sans-serif;
+  --heading:Barlow,Verdana,sans-serif;
+  --ink:#3B3B3D;
+  --accent:#006316;
+  --bright:#27AA27;
+  --mid:#19892B;
+  --muted:#5F666D;
+  --line:#D9D9DC;
+  --wash:#E8F4E9;
+  --on:var(--ink);
+  --mast:var(--wash);
+  --action:var(--accent);
+  --label:white;
+  --closing:var(--wash);
+  --contrast:var(--accent);
+  --mark:166px;
+  --size:62px;
+}
