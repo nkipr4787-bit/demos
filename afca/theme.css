@@ -1,0 +1,4 @@
+@font-face{font-family:"Arimo";src:url("type.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#002561;--accent:#002561;--bright:#00A5DC;--wash:#EBF8FC;--closing:#FFCF06;--mast:white;--on:#002561;--contrast:#002561;--action:#002561;--label:white;--face:"Arimo",Arial,sans-serif;--mark:154px;--size:43.1px;}
+@media(min-width:801px){.identity img.mark{height:82px;margin-block:-9px;margin-left:-11px}}
+@media(max-width:800px){.identity img.mark{width:min(35vw,140px);height:64px;margin-left:-8px}}

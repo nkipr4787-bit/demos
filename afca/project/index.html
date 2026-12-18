@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which dates are still missing? · Nathaniel Gaitho</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+<script>if (self !== top) document.documentElement.classList.add('embedded')</script>
+</head>
+<body>
+<main>
+<header><h1>Which dates are still missing?</h1></header>
+<div class="columns">
+  <section>
+    <h2>Statement request</h2>
+    <label>Scam complaint<select id="case"></select></label>
+    <div class="dates">
+      <label>From<input id="from" type="date" required></label>
+      <label>To<input id="to" type="date" required></label>
+    </div>
+    <h3>Statements on file</h3>
+    <ul class="entries" id="files"></ul>
+    <div class="buttons"><button id="reset">Reset file</button></div>
+  </section>
+  <section aria-live="polite">
+    <h2 id="coverage">Dates on file</h2>
+    <div id="track" aria-hidden="true"></div>
+    <ul class="entries" id="ranges"></ul>
+    <div id="request">
+      <h3 id="decision"></h3>
+      <p id="draft"></p>
+      <button id="save" class="primary" hidden>Download draft</button>
+    </div>
+  </section>
+</div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

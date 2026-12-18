@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiet feed or failed run? · Nathaniel Gaitho</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+<script>if (self !== top) document.documentElement.classList.add('embedded')</script>
+</head>
+<body>
+<main>
+<header><h1>Quiet feed or failed run?</h1></header>
+<section>
+  <h2>09:00 collection</h2>
+  <div class="controls">
+    <label>Run history<select id="history"></select></label>
+    <label>Reply on start or retry
+      <select id="reply">
+        <option value="records">Return records</option>
+        <option value="empty">Return no records</option>
+        <option value="timeout">Time out</option>
+      </select>
+    </label>
+    <button id="reset">Reset run</button>
+  </div>
+  <p class="note">Replay uses the last successful reply. Each alert ID counts once across all sources.</p>
+  <div id="summary" role="status"></div>
+  <table>
+    <thead>
+      <tr><th scope="col">Source</th><th scope="col">Last reply</th><th scope="col">Latest result</th>
+      <th scope="col">New alerts</th><th scope="col">Next step</th></tr>
+    </thead>
+    <tbody id="sources"></tbody>
+  </table>
+</section>
+<section class="log">
+  <div class="heading"><h2>Run log</h2><button id="save">Download log</button></div>
+  <ol id="log" class="entries"></ol>
+  <button id="more" hidden>Show all entries</button>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
