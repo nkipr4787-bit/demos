@@ -1,0 +1,41 @@
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("type.woff2") format("woff2");
+}
+:root {
+  --ink: #1c1b18;
+  --secondary: #4e4a44;
+  --cream: #f7f4ed;
+  --paper: #fffefc;
+  --line: #e0dacf;
+  --rust: #af4e30;
+  --peach: #f9a67e;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 400 17px/1.5 Inter, Arial, sans-serif;
+  letter-spacing: -.018em;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3,p,ul { margin: 0 }
+h1,h2,h3 { font-weight: 580; letter-spacing: -.05em; line-height: 1.09 }
+button,select { cursor: pointer; font: inherit; letter-spacing: inherit }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .23em }
+a:hover { text-decoration: underline }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px }
+[hidden] { display: none !important }
+.icon {
+  flex: none;
+  width: 1.14em;
+  height: 1.14em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
