@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card authorisations · Cash App · Nathaniel Gaitho</title>
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script>if (self !== top) document.documentElement.classList.add('embedded')</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <div class="workspace">
+    <section class="account" aria-label="Card balance">
+      <div class="card">
+        <div class="topline">
+          <img src="../logo.svg" width="125" height="35" alt="Cash App">
+          <strong id="state"></strong>
+        </div>
+        <div class="funds">Available to spend <strong id="available"></strong></div>
+        <div class="totals">
+          <span>On hold <strong id="held"></strong></span>
+          <span>Settled <strong id="settled"></strong></span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button id="change" class="text"></button>
+        <button id="issue" class="text">Issue new card</button>
+      </div>
+    </section>
+    <form id="authorise" novalidate>
+      <div class="topline">
+        <h1>Card authorisation</h1>
+        <button type="reset" class="text">Reset</button>
+      </div>
+      <div class="inputs">
+        <label>Amount (USD)
+          <input id="amount" inputmode="decimal" value="24.00" maxlength="9" required autocomplete="off">
+        </label>
+        <div class="key">
+          <label for="key">Idempotency key</label>
+          <div class="input-action">
+            <input id="key" value="tap-001" maxlength="24" required spellcheck="false" autocomplete="off" autocapitalize="off">
+            <button type="button" id="new" class="text">New key</button>
+          </div>
+        </div>
+      </div>
+      <div class="options">
+        <label><input type="checkbox" id="drop">Drop the first reply</label>
+        <label><input type="checkbox" id="distinct">New key for the second request</label>
+      </div>
+      <div class="send">
+        <button type="submit" value="1">Send once</button>
+        <button type="submit" value="2" class="primary">Send two together</button>
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div role="tablist" aria-label="Inspect activity">
+    <button id="requests" role="tab" aria-controls="activity">Requests</button>
+    <button id="ledger" role="tab" aria-controls="activity">Ledger</button>
+    <button id="events" role="tab" aria-controls="activity">Events</button>
+    <button id="runbook" role="tab" aria-controls="activity">Runbook</button>
+  </div>
+  <div id="activity" role="tabpanel" tabindex="0"></div>
+</main>
+</body>
+</html>

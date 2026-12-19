@@ -1,0 +1,94 @@
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);font-size:16px;line-height:1.4;letter-spacing:-.012em;font-variant-numeric:tabular-nums}
+main{margin:clamp(20px,5vw,70px) auto;background:white;max-width:1170px;padding:clamp(22px,4vw,52px);border-radius:16px}
+.embedded body{background:white}
+.embedded main{margin:0 auto}
+h1,p{margin:0}
+h1{font-size:clamp(25px,2.5vw,34px);letter-spacing:-.04em;line-height:1.15}
+button,input{font:inherit;color:inherit}
+button{background:white;border:1px solid #999;border-radius:8px;min-height:46px;padding:9px 16px;font-weight:700;cursor:pointer;letter-spacing:-.012em}
+button:hover:enabled{background:var(--wash)}
+button.primary:hover:enabled{background:#00c545}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.text{border:none;background:none;padding:0;color:var(--accent);text-underline-offset:.18em;min-height:42px;white-space:nowrap}
+.text:hover:enabled{background:transparent;text-decoration:underline}
+.workspace{display:grid;grid-template-columns:minmax(310px, .88fr) 1.24fr;gap:clamp(30px,5vw,76px);align-items:start}
+.account{max-width:480px}
+.card{background:var(--ink);color:white;padding:26px 28px 24px;border-radius:18px;display:grid;gap:24px;letter-spacing:-.01em;position:relative;isolation:isolate;overflow:hidden}
+.card::before{content:"";position:absolute;width:60%;aspect-ratio:1;right:-37%;top:24%;border:18px solid var(--bright);border-radius:50%;z-index:-1}
+.topline,.card-actions,.options,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#state{font-weight:600;text-align:right;margin-left:auto}
+.card img{width:32%;max-width:125px;height:auto}
+.funds strong{display:block;color:var(--bright);font-size:clamp(42px,4.25vw,60px);letter-spacing:-.05em;line-height:1.1}
+.totals{display:flex;gap:16%}
+.totals strong{display:block;font-size:21px;letter-spacing:-.03em}
+.card-actions{justify-content:start;gap:24px;margin-top:4px}
+form{min-width:0}
+.inputs,.send{display:grid;grid-template-columns:1fr 1.65fr;gap:16px}
+.inputs{margin:22px 0 12px;font-weight:600}
+.inputs label,.key{min-width:0}
+.inputs input{display:block;width:100%;border:1px solid #8c8c8c;border-radius:7px;padding:12px;margin-top:6px;font-weight:500;font-size:18px;line-height:24px}
+.input-action{position:relative}
+#new{position:absolute;right:0;top:4px;padding-inline:12px;font-size:15px}
+#key{padding-right:85px}
+.options{justify-content:start;flex-wrap:wrap;gap:0 24px;margin-bottom:14px}
+.options label{display:flex;align-items:center;gap:8px;min-height:38px;cursor:pointer}
+.options input{width:19px;height:19px;margin:0;cursor:pointer}
+.send button{min-height:50px;font-size:17px}
+#message{margin-top:16px;color:#424242;overflow-wrap:anywhere}
+#message.error{color:#972314}
+[role=tablist]{display:flex;gap:clamp(20px,3.5vw,56px);border-bottom:1px solid var(--line);margin-top:24px}
+[role=tab]{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 1px;font-size:19px;color:#525252}
+[role=tab][aria-selected=true]{border-color:var(--accent);color:var(--accent)}
+#activity{padding-top:16px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;text-align:left}
+th{font-weight:600;color:#535353}
+td,th{padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
+td:last-child,th:last-child{padding-right:0}
+tr:last-child td{border-bottom:0}
+td .text{min-height:36px}
+td .text+.text{margin-left:16px}
+.toolbar{justify-content:start;flex-wrap:wrap;margin-bottom:12px}
+.toolbar button{min-height:42px;font-size:15px}
+.toolbar+p{margin-block:12px}
+details{border-bottom:1px solid var(--line);padding-block:12px}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:4px 0}
+details p{max-width:74ch;margin:.5em 0}
+@media(max-width:900px){
+  .workspace{gap:26px}
+  .inputs,.send{gap:10px}
+  .card{padding:22px}
+  .options{font-size:15px;gap:0 14px}
+  .send button{padding:9px;font-size:16px}
+}
+@media(max-width:790px){
+  main{margin:0;padding:22px 18px;border-radius:0}
+  .workspace{grid-template-columns:minmax(0,1fr);gap:10px}
+  .account{max-width:none}
+  .card{gap:16px}
+  .card::before{max-width:260px;right:-130px;top:22%}
+  .card-actions{justify-content:space-between}
+  .inputs{margin:14px 0 8px;font-size:15px;grid-template-columns:1fr 1.85fr}
+  .inputs input{font-size:16px;padding:10px}
+  .options label{min-height:40px}
+  .send button{padding-inline:5px}
+  #message{font-size:15px}
+  [role=tablist]{gap:0;justify-content:space-between;margin-top:14px}
+  [role=tab]{font-size:16px}
+  table,tbody,td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tr{display:grid;gap:5px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+  tr:first-child{padding-top:0}
+  td{display:grid;grid-template-columns:36% 1fr;gap:5px;border:none;padding:0}
+  td::before{content:attr(data-field);color:#595959}
+  .toolbar button{padding-inline:10px}
+}
+@media(max-width:370px){
+  main{padding-inline:13px}
+  .card::before{right:-136px}
+  .inputs{grid-template-columns:1fr}
+  [role=tab]{font-size:15px}
+  .send button{font-size:15px}
+}

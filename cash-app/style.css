@@ -1,0 +1,79 @@
+@import url("theme.css");
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:white;font:400 18px/1.48 var(--face);letter-spacing:-.013em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul{margin:0}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.04em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(38px,4.2vw,62px)}
+h2{font-size:clamp(33px,3.4vw,48px)}
+h3{font-size:clamp(22px,2vw,27px)}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.wrap{width:min(calc(100% - 80px),1080px);margin-inline:auto}
+#top{background:var(--mast);color:var(--on);padding:30px 0 140px;text-align:center}
+.identity,.author,.actions{display:flex;align-items:center}
+.identity{justify-content:space-between;gap:18px}
+.author{gap:13px;font-size:20px;font-weight:600;letter-spacing:-.03em}
+.author img{border-radius:50%;width:54px;height:54px}
+.mark{display:block;width:var(--mark);height:64px;object-fit:contain;object-position:left center}
+.mark svg{width:100%;height:100%}
+.logo__mark{fill:var(--bright)}
+#top h1{margin:clamp(48px,5.3vw,80px) -25px 0;font-size:min(var(--size),4.7vw)}
+.actions{justify-content:center;gap:26px;margin-top:28px;font-weight:600;font-size:17px}
+.actions a{text-decoration:none;color:inherit;padding-block:13px;white-space:nowrap}
+.actions a:hover{text-decoration:underline}
+.actions .book{background:var(--action);color:var(--label);padding-inline:23px;border-radius:9px}
+.book:hover{filter:brightness(.94)}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--mast);border-radius:18px;margin-top:-86px;box-shadow:0 12px 42px color-mix(in srgb,var(--ink) 12%,transparent),0 0 0 1px color-mix(in srgb,var(--on) 13%,transparent)}
+.timeline{padding:clamp(64px,7vw,102px) 0}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:40px}
+.days h3{border-top:3px solid var(--bright);padding-top:20px}
+.days ul{padding-left:1.1em;margin-top:16px}
+li{padding-left:.1em;text-wrap:pretty}
+li+li{margin-top:12px}
+li::marker{color:var(--accent);font-size:.8em}
+.project{background:var(--wash);padding:clamp(50px,5vw,80px) 0;text-align:center}
+.project>p,.hero>p{margin:15px auto;max-width:58ch;text-wrap:balance}
+.project>h2,.project>p{padding-inline:20px}
+.project-links{display:flex;gap:22px;justify-content:center;font-size:16px;font-weight:600;flex-wrap:wrap}
+iframe{display:block;width:min(94%,1190px);margin:34px auto 0;background:white;border:0;border-radius:15px;box-shadow:0 8px 28px color-mix(in srgb,var(--ink) 6%,transparent)}
+.close{background:var(--ink);color:white;text-align:center;padding:clamp(60px,7vw,100px) 18px}
+.close .book{background:var(--closing,var(--bright));color:var(--contrast)}
+footer{text-align:center;font-size:15px;line-height:1.85;padding:26px 16px}
+footer a{color:inherit;white-space:nowrap}
+.accounts{max-width:1080px;margin:auto;padding:clamp(25px,4.6vw,62px)}
+.accounts header{margin-bottom:40px}
+.embedded .accounts header{display:none}
+.plan{display:grid;grid-template-columns:1.15fr 1fr;gap:9%;font-size:17px}
+.plan h3{margin-bottom:20px}
+.account{border-top:1px solid color-mix(in srgb,var(--ink) 15%,white);padding:16px 0}
+.account:last-child{padding-bottom:0}
+.account h4{font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
+.plan p{text-wrap:pretty}
+.plan section+section{border-top:4px solid var(--bright);padding-top:20px}
+.plan p+p{margin-top:18px;font-weight:600}
+@media(max-width:800px){
+  .wrap{width:calc(100% - 40px)}
+  #top{padding:20px 0 85px}
+  .author{font-size:16px;gap:9px}
+  .author img{width:39px;height:39px}
+  .mark{width:min(35vw,var(--mark));height:48px}
+  #top h1{margin:43px auto 0;font-size:clamp(34px,8.8vw,49px)}
+  .actions{font-size:15px;gap:14px;flex-wrap:wrap;row-gap:4px;margin-top:23px}
+  .actions .book{padding-inline:14px}
+  video{margin-top:-44px;border-radius:10px}
+  .days,.plan{grid-template-columns:1fr;gap:28px;font-size:17px}
+  .days{margin-top:30px}
+  .days h3{padding-top:14px;border-width:2px}
+  .days ul{margin-top:12px}
+  li+li{margin-top:7px}
+  iframe{width:100%;border-radius:0;margin-top:24px}
+  footer{font-size:14px}
+}
+@media(max-width:360px){.author{font-size:14px}.identity{gap:8px}.actions{font-size:14px}}
+
+:root{--size:58px;--mark:164px;--label:#000;--contrast:#000}
+#top .book:focus-visible,.close .book:focus-visible{outline-color:white}
+.project>p{font-size:20px}
+@media(max-width:400px){.actions{font-size:16px}}
+@media(max-width:360px){.actions{font-size:14px}.actions .book{padding-inline:12px}}
