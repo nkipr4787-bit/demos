@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../logo.png">
+<title>Workplace booking support · Nathaniel Gaitho</title>
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Booking support</h1>
+    <select id="space" aria-label="Room or desk"></select>
+    <div class="actions">
+      <button id="conflict">Create conflict</button>
+      <button id="delay">Delay update</button>
+      <button id="reset">Reset</button>
+    </div>
+  </header>
+  <section class="map" aria-label="Booking status">
+    <div id="slot"></div>
+    <div id="systems"></div>
+    <label id="timing" hidden>Panel delay
+      <input id="latency" type="range" min="20" max="2000" step="20" value="1240">
+      <output for="latency" id="reading"></output>
+    </label>
+  </section>
+  <section class="resolve">
+    <div class="summary" aria-live="polite" aria-atomic="true"><h2 id="headline"></h2><p id="reason"></p></div>
+    <div class="actions">
+      <button class="primary" id="repair"></button>
+      <button id="verify">Verify fix</button>
+    </div>
+  </section>
+  <div id="checks" role="status"></div>
+  <div class="lower">
+    <section class="log">
+      <div class="loghead">
+        <h2>Request log</h2>
+        <select id="service" aria-label="Filter request log">
+          <option value="">All services</option>
+          <option>Node.js</option>
+          <option>SQL Server</option>
+          <option>MongoDB</option>
+          <option>Panel</option>
+        </select>
+      </div>
+      <div id="events"></div>
+    </section>
+    <aside>
+      <h2>Client update</h2>
+      <p id="message"></p>
+      <button id="copy">Copy update</button>
+      <span id="copied" role="status"></span>
+    </aside>
+  </div>
+</main>
+<script src="repo/devices.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
