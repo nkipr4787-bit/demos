@@ -1,0 +1,23 @@
+@font-face{font-family:"Roboto Condensed";src:url("roboto-400.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Roboto Condensed";src:url("roboto-500.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Source Sans Pro";src:url("source-400.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Source Sans Pro";src:url("source-600.ttf") format("truetype");font-weight:600;font-display:swap}
+:root {
+  --face:"Source Sans Pro",Arial,sans-serif;
+  --heading:"Roboto Condensed",Arial,sans-serif;
+  --ink:#384554;
+  --muted:#4C5867;
+  --accent:#006BA1;
+  --mid:#0093DD;
+  --green:#68B930;
+  --wash:#F1F5F8;
+  --line:#D2DAE1;
+  --on:var(--ink);
+  --mast:var(--wash);
+  --action:var(--accent);
+  --label:white;
+  --closing:white;
+  --contrast:var(--accent);
+  --mark:181px;
+  --size:60px;
+}

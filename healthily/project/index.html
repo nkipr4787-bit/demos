@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoShare Voice · Patient call and guardrail evaluation workbench</title>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>GoShare Voice call review</h1>
+    <p>I wrote these calls and set the timings for testing.</p>
+  </header>
+  <div class="controls">
+    <label>Patient scenario
+      <select id="scenario"></select>
+    </label>
+    <label>Test condition
+      <select id="condition">
+        <option value="standard">Standard call</option>
+        <option value="slow">Slow recognition (+600 ms)</option>
+        <option value="english">English replies only</option>
+        <option value="missed">Missed handover</option>
+      </select>
+    </label>
+    <label>Reply limit
+      <select id="limit">
+        <option value="600">600 ms</option>
+        <option value="800">800 ms</option>
+        <option value="1000" selected>1,000 ms</option>
+        <option value="1200">1,200 ms</option>
+        <option value="1500">1,500 ms</option>
+      </select>
+    </label>
+    <button id="run" class="primary" type="button">Run call</button>
+  </div>
+  <div class="review">
+    <section>
+      <div class="row">
+        <h2>Call transcript</h2>
+        <label id="translate" hidden><input type="checkbox" id="english"> Show English</label>
+      </div>
+      <p id="hint">Select a turn to inspect the reply.</p>
+      <div id="transcript"></div>
+    </section>
+    <section id="detail" aria-label="Guardrail decision and latency"></section>
+  </div>
+  <section class="checks">
+    <div class="row">
+      <div>
+        <h2>Automated checks</h2>
+        <p id="summary" role="status">Test all five calls for language, approved replies, handovers and delays.</p>
+      </div>
+      <button id="evaluate" class="secondary" type="button">Run all checks</button>
+    </div>
+    <div id="results"></div>
+  </section>
+  <div id="status" role="status" class="sr-only"></div>
+</main>
+</body>
+</html>
