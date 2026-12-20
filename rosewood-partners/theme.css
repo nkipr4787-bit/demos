@@ -1,0 +1,7 @@
+@font-face{font-family:"Poppins";src:url("type400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Poppins";src:url("type600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Poppins";src:url("type700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#152C2E;--accent:#942084;--bright:#FF43F2;--wash:#EEFAF6;--closing:#FF43F2;--mast:#152C2E;--on:white;--contrast:#101010;--action:#FF43F2;--label:#101010;--face:"Poppins",Arial,sans-serif;--mark:175px;--size:55.4px;}
+@font-face{font-family:"Inter";src:url("type.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--face:"Inter",Arial,sans-serif;--heading:"Poppins",Arial,sans-serif;--mark:165px;--size:60px;--mint:#DEFCF0;--green:#113B30;--text:#181818}
+body h1,body h2,body h3{font-family:var(--heading);font-weight:600}

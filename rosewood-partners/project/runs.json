@@ -1,0 +1,293 @@
+[
+  {
+    "id": "R01",
+    "time": "06:00",
+    "brand": "Sister brand",
+    "feed": "Store POS",
+    "connector": "Fivetran",
+    "day": "2026-12-18",
+    "locations": [
+      {
+        "name": "Store 01",
+        "key": "S01",
+        "invoices": [
+          {
+            "invoice": "1011",
+            "cents": 152000,
+            "copies": 1,
+            "loadedCents": 152000,
+            "loadedKey": "S01"
+          },
+          {
+            "invoice": "1012",
+            "cents": 148000,
+            "copies": 1,
+            "loadedCents": 148000,
+            "loadedKey": "S01"
+          },
+          {
+            "invoice": "1013",
+            "cents": 114000,
+            "copies": 1,
+            "loadedCents": 114000,
+            "loadedKey": "S01"
+          }
+        ]
+      },
+      {
+        "name": "Store 02",
+        "key": "S02",
+        "invoices": [
+          {
+            "invoice": "2046",
+            "cents": 145000,
+            "copies": 1,
+            "loadedCents": 145000,
+            "loadedKey": "S02"
+          },
+          {
+            "invoice": "2047",
+            "cents": 86000,
+            "copies": 2,
+            "loadedCents": 172000,
+            "loadedKey": "S02"
+          },
+          {
+            "invoice": "2048",
+            "cents": 93000,
+            "copies": 1,
+            "loadedCents": 93000,
+            "loadedKey": "S02"
+          }
+        ]
+      },
+      {
+        "name": "Store 03",
+        "key": "S03",
+        "invoices": [
+          {
+            "invoice": "3081",
+            "cents": 126000,
+            "copies": 1,
+            "loadedCents": 126000,
+            "loadedKey": "S03"
+          },
+          {
+            "invoice": "3082",
+            "cents": 158000,
+            "copies": 1,
+            "loadedCents": 158000,
+            "loadedKey": "S03"
+          },
+          {
+            "invoice": "3083",
+            "cents": 140000,
+            "copies": 1,
+            "loadedCents": 140000,
+            "loadedKey": "S03"
+          }
+        ]
+      },
+      {
+        "name": "Store 04",
+        "key": "S04",
+        "invoices": [
+          {
+            "invoice": "4051",
+            "cents": 36850,
+            "copies": 0,
+            "loadedCents": 0,
+            "loadedKey": null
+          },
+          {
+            "invoice": "4052",
+            "cents": 49150,
+            "copies": 0,
+            "loadedCents": 0,
+            "loadedKey": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "time": "06:15",
+    "brand": "Sister brand",
+    "feed": "Venue POS",
+    "connector": "Talend",
+    "day": "2026-12-18",
+    "locations": [
+      {
+        "name": "Venue 01",
+        "key": "V01",
+        "invoices": [
+          {
+            "invoice": "1011",
+            "cents": 38600,
+            "copies": 1,
+            "loadedCents": 38600,
+            "loadedKey": "V01"
+          },
+          {
+            "invoice": "1012",
+            "cents": 23400,
+            "copies": 1,
+            "loadedCents": 23400,
+            "loadedKey": "V01"
+          }
+        ]
+      },
+      {
+        "name": "Venue 02",
+        "key": "V02",
+        "invoices": [
+          {
+            "invoice": "2011",
+            "cents": 51850,
+            "copies": 1,
+            "loadedCents": 51850,
+            "loadedKey": "V92"
+          },
+          {
+            "invoice": "2012",
+            "cents": 17200,
+            "copies": 1,
+            "loadedCents": 17200,
+            "loadedKey": "V92"
+          }
+        ]
+      },
+      {
+        "name": "Venue 03",
+        "key": "V03",
+        "invoices": [
+          {
+            "invoice": "3011",
+            "cents": 34650,
+            "copies": 1,
+            "loadedCents": 34650,
+            "loadedKey": "V03"
+          },
+          {
+            "invoice": "3012",
+            "cents": 22750,
+            "copies": 1,
+            "loadedCents": 22750,
+            "loadedKey": "V03"
+          }
+        ]
+      },
+      {
+        "name": "Venue 04",
+        "key": "V04",
+        "invoices": [
+          {
+            "invoice": "4011",
+            "cents": 63050,
+            "copies": 1,
+            "loadedCents": 63050,
+            "loadedKey": "V04"
+          },
+          {
+            "invoice": "4012",
+            "cents": 14500,
+            "copies": 1,
+            "loadedCents": 14500,
+            "loadedKey": "V04"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "time": "06:30",
+    "brand": "Group",
+    "feed": "Store POS",
+    "connector": "Fivetran",
+    "day": "2026-12-18",
+    "locations": [
+      {
+        "name": "Store 05",
+        "key": "S05",
+        "invoices": [
+          {
+            "invoice": "5011",
+            "cents": 132000,
+            "copies": 1,
+            "loadedCents": 132000,
+            "loadedKey": "S05"
+          },
+          {
+            "invoice": "5012",
+            "cents": 95500,
+            "copies": 1,
+            "loadedCents": 95500,
+            "loadedKey": "S05"
+          }
+        ]
+      },
+      {
+        "name": "Store 06",
+        "key": "S06",
+        "invoices": [
+          {
+            "invoice": "6011",
+            "cents": 165500,
+            "copies": 1,
+            "loadedCents": 165500,
+            "loadedKey": "S06"
+          },
+          {
+            "invoice": "6012",
+            "cents": 118000,
+            "copies": 1,
+            "loadedCents": 118000,
+            "loadedKey": "S06"
+          }
+        ]
+      },
+      {
+        "name": "Store 07",
+        "key": "S07",
+        "invoices": [
+          {
+            "invoice": "7011",
+            "cents": 28500,
+            "copies": 1,
+            "loadedCents": 28500,
+            "loadedKey": "S07"
+          },
+          {
+            "invoice": "7012",
+            "cents": 126500,
+            "copies": 1,
+            "loadedCents": 126500,
+            "loadedKey": "S07"
+          }
+        ]
+      },
+      {
+        "name": "Store 08",
+        "key": "S08",
+        "invoices": [
+          {
+            "invoice": "8011",
+            "cents": 112000,
+            "copies": 1,
+            "loadedCents": 112000,
+            "loadedKey": "S08"
+          },
+          {
+            "invoice": "8012",
+            "cents": 56600,
+            "copies": 1,
+            "loadedCents": 56600,
+            "loadedKey": "S08"
+          }
+        ]
+      }
+    ]
+  }
+]
