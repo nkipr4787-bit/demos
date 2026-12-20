@@ -1,0 +1,4 @@
+@font-face{font-family:"DM Sans";src:url("type.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#000000;--accent:#523FF6;--bright:#F8B133;--wash:#F6F5F7;--closing:#F8B133;--mast:#000000;--on:white;--contrast:#101010;--action:#F8B133;--label:#101010;--face:"DM Sans",Arial,sans-serif;--mark:175px;--size:55.4px;}
+@font-face{font-family:"Big Shoulders Display";src:url("display.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--display:"Big Shoulders Display","Arial Narrow",sans-serif;--heading:var(--face);--mark:150px;--text:#27272a;--muted:#54545c;--alert:#a20a54;--success:#006952}

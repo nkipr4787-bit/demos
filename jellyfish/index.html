@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="logo.png">
+<title>Nathaniel Gaitho · Jellyfish · Martech Engineer · Melbourne VIC</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body><main>
+<header class="hero" id="top"><div class="wrap">
+<div class="identity"><img class="mark" src="logo.png" alt="Jellyfish"><div class="author"><img src="nathaniel.jpg" width="54" height="54" alt="">Nathaniel Gaitho</div></div>
+<h1>I’d trace each sale from GTM to GA4</h1><div class="actions"><a class="book" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20%E2%80%93%20Martech%20Engineer">Book a 15-minute call</a><a href="tel:0406572461">0406 572 461</a></div>
+</div></header>
+<div class="wrap">
+<video controls muted playsinline preload="metadata" width="1920" height="1080" poster="poster.png" src="jellyfish.mp4" aria-label="Nathaniel Gaitho for Jellyfish, silent film"></video>
+<section class="timeline"><h2>My first 90 days</h2><div class="days"><div><h3>Days 1–30</h3><ul><li>I’d audit a client’s web and server-side GTM containers with the analytics team.</li><li>I’d trace a purchase into GA4 and check how consent changes delivery.</li><li>I’d write a BigQuery SQL check for missing or repeated transaction IDs.</li></ul></div>
+<div><h3>Days 31–60</h3><ul><li>I’d compare browser and Conversion API event IDs to diagnose double counting.</li><li>I’d fix the tag mapping and test a fresh order before release.</li><li>I’d explain the impact on reported sales to the client manager.</li></ul></div>
+<div><h3>Days 61–90</h3><ul><li>I’d automate the SQL check with Python and Cloud Scheduler.</li><li>I’d take ownership of Cloud Run alerts and investigate failed deliveries.</li><li>I’d test a BigQuery backfill and document the recovery steps in the runbook.</li></ul></div>
+</div></section>
+</div>
+<section class="project" id="project"><h2>Did we count that order twice?</h2><p>Compare the two event IDs on order 1048, then fix the mismatch and recheck the totals.</p>
+<div class="project-links"><a href="project/" target="_blank" rel="noopener">Open full screen</a></div>
+<iframe title="Did we count that order twice?" src="project/" height="780"></iframe><script>
+const frame = document.querySelector('iframe');
+function fitProject(){
+  const page = frame.contentDocument;
+  if (!page?.body) return;
+  const size = () => frame.height = Math.ceil(page.body.getBoundingClientRect().height)+2;
+  new ResizeObserver(size).observe(page.body);
+  size();
+}
+frame.addEventListener('load',fitProject);
+if(frame.contentDocument?.readyState === 'complete') fitProject();
+</script></section>
+</main><section class="close" id="contact"><h2>Let’s talk for 15 minutes.</h2><div class="actions"><a class="book" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20%E2%80%93%20Martech%20Engineer">Book a 15-minute call</a><a href="tel:0406572461">0406 572 461</a></div></section><footer>Nathaniel Gaitho · <a href="https://github.com/nkipr4787-bit">github.com/nkipr4787-bit</a> · <a href="tel:0406572461">0406 572 461</a></footer>
+</body></html>

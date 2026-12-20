@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server-side tagging health · Nathaniel Gaitho</title>
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Server-side tagging health</h1>
+    <div class="actions">
+      <button id="reset" disabled>Reset all</button>
+      <button id="export" class="primary" disabled>
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 2V13M5.5 8.5 10 13l4.5-4.5M3 13v4h14v-4"/></svg>
+        Export CSV
+      </button>
+    </div>
+  </header>
+  <p id="loading" role="status">Loading purchase events…</p>
+  <div id="monitor" hidden>
+    <section aria-label="Tracking checks">
+      <div class="pair period">
+        <label for="window">18 December 2026 · Melbourne</label>
+        <select id="window" aria-label="Time window">
+          <option value="">All hours</option>
+          <option value="09">09:00–09:59</option>
+          <option value="10">10:00–10:59</option>
+        </select>
+      </div>
+      <div id="metrics" aria-label="Orders passing each check"></div>
+      <p class="summary" role="status" id="summary"></p>
+    </section>
+    <div class="split">
+      <section id="orders">
+        <div class="pair">
+          <h2>Purchase events</h2>
+          <select id="filter" aria-label="Filter orders">
+            <option value="all">All orders</option>
+            <option value="open">Needs review</option>
+            <option value="gtm">GTM gaps</option>
+            <option value="ga4">GA4 issues</option>
+            <option value="api">API issues</option>
+            <option value="bq">BigQuery gaps</option>
+            <option value="consent">Ads withheld</option>
+            <option value="ok">Matched</option>
+          </select>
+        </div>
+        <table aria-label="Purchases by order">
+          <thead><tr><th>Order</th><th>Time</th><th class="wide">GTM web</th><th class="wide">Server</th><th>Finding</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+      <section id="trace" aria-labelledby="order" tabindex="-1">
+        <div class="pair"><h2 id="order"></h2><button class="link" id="back">Back to orders</button></div>
+        <p id="diagnosis"></p>
+        <dl id="path"></dl>
+        <div class="actions">
+          <button class="primary" id="fix"></button>
+          <button id="undo">Undo</button>
+        </div>
+        <form id="editor">
+          <label for="event">Conversion API event_id</label>
+          <div class="actions">
+            <input id="event" type="text" maxlength="24" required autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button>Recheck</button>
+          </div>
+          <p id="error" role="alert"></p>
+        </form>
+      </section>
+    </div>
+    <section class="log">
+      <div class="pair">
+        <h2>Pipeline incident log</h2>
+        <div class="actions">
+          <label><input id="unresolved" type="checkbox"> Open only</label>
+          <select id="service" aria-label="Filter incidents by service">
+            <option value="">All services</option>
+            <option>Cloud Run</option><option>BigQuery</option>
+          </select>
+        </div>
+      </div>
+      <table aria-label="Cloud Run and BigQuery incidents">
+        <thead><tr><th>Order</th><th>Service</th><th class="wide">Incident</th><th>Status</th></tr></thead>
+        <tbody id="incidents"></tbody>
+      </table>
+    </section>
+    <details id="guide">
+      <summary>How the checks work</summary>
+      <p>Each order starts with one GTM web purchase. The server should receive the same event ID. GA4 should get one request with the order’s transaction ID and value. The BigQuery audit table needs one row per order.</p>
+      <p>Where advertising consent is granted, the Pixel and Conversion API should share one event ID per purchase. Edit the API ID to check for a mismatch or reuse across orders.</p>
+      <p>Totals and CSV cover the chosen hours. The filters below the totals narrow each list. All checks use local records. Repairs change this tab only.</p>
+      <a href="repo/orders.csv" download>Orders</a>
+      <a href="repo/deliveries.csv" download>Deliveries</a>
+      <a href="repo/health.py" download>Python loader</a>
+      <a href="repo/reconcile.sql" download>SQL checks</a>
+    </details>
+  </div>
+</main>
+</body>
+</html>
