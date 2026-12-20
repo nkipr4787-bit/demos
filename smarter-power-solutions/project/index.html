@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid-connection study review · Nathaniel Gaitho</title>
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>Battery study 07</h1>
+    <p>These simulated runs use generator performance standards (GPS) set for this study.</p>
+  </div>
+  <button id="reset">Reset study</button>
+</header>
+<div id="runs" role="group" aria-label="Modelling run"></div>
+<div id="workspace" hidden>
+  <div class="split">
+    <section>
+      <div class="plot-title">
+        <select id="series" aria-label="Trace to inspect">
+          <option value="power">Active power</option>
+          <option value="voltage">Voltage</option>
+        </select>
+        <output id="reading" for="probe"></output>
+      </div>
+      <div id="plot">
+        <svg id="chart" role="img" aria-label="Post-fault trace"></svg>
+        <input type="range" min="0" max="500" step="20" value="320" id="probe" aria-label="Time after fault clearance, in milliseconds">
+      </div>
+      <div class="axis">Time after fault clearance (ms)<span id="guide"></span></div>
+    </section>
+    <section>
+      <h2>GPS checks</h2>
+      <table aria-label="Measured values against editable study limits">
+        <thead><tr><th scope="col">Metric</th><th scope="col">Run</th><th scope="col">Limit</th><th scope="col">Result</th></tr></thead>
+        <tbody id="checks"></tbody>
+      </table>
+      <p id="summary" role="status"></p>
+    </section>
+  </div>
+  <div class="split review">
+    <section>
+      <h2><label for="draft" id="draft-title">Draft report</label></h2>
+      <textarea id="draft" rows="3" spellcheck="false" aria-describedby="hint"></textarea>
+      <p id="hint">Edit the figures or check the draft as written.</p>
+      <div class="actions">
+        <button id="check" class="primary">Check report</button>
+        <button id="restore" class="text">Restore draft</button>
+      </div>
+    </section>
+    <section>
+      <h2>Findings</h2>
+      <div id="findings" aria-live="polite"></div>
+      <button id="correct" hidden>Use run figures</button>
+    </section>
+  </div>
+  <div class="bottom">
+    <details>
+      <summary>How the checks work</summary>
+      <p>Recovery starts when the fault clears and ends at the first reading at or above 90% of pre-fault power. Drag across the chart or use the arrow keys to step through readings every 20 ms. Voltage is in per unit (pu).</p>
+      <p>Adjust a limit to recheck every run. The report check compares the three figures locally using fixed wording. An engineer reviews any breach.</p>
+      <a href="repo/traces.csv" download>Download traces</a>
+      <a href="repo/study.py" download>Download Python source</a>
+    </details>
+    <div class="export">
+      <button id="export" class="primary">Export checklist (CSV)</button>
+      <p id="progress" role="status"></p>
+    </div>
+  </div>
+</div>
+<p id="loading" role="status">Loading runs…</p>
+</main>
+</body>
+</html>
