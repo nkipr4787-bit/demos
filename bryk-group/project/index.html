@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt &amp; Threshold Regression Harness · Nathaniel Gaitho</title>
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Prompt &amp; Threshold Regression Harness</h1>
+    <div class="actions">
+      <button id="reset">Reset all</button>
+      <button id="export">Export JSON</button>
+    </div>
+  </header>
+  <form id="policy" class="filters" novalidate>
+    <label>Approval limit (AUD)
+      <input id="limit" type="text" inputmode="decimal" maxlength="9" value="200.00" required>
+    </label>
+    <label>Senior review
+      <select id="operator">
+        <option value="over">Over the limit</option>
+        <option value="inclusive">At or above the limit</option>
+      </select>
+    </label>
+    <button class="primary">Run tests</button>
+    <p id="error" class="issue" role="alert"></p>
+  </form>
+  <div id="metrics" aria-label="Test results"></div>
+  <p id="summary" class="summary" role="status"></p>
+  <div class="split">
+    <section id="list" tabindex="-1" aria-labelledby="cases">
+      <div class="pair">
+        <h2 id="cases">Inbox requests</h2>
+        <select id="filter" aria-label="Filter results">
+          <option value="">All results</option><option value="fail">Any failure</option>
+          <option value="v2">V2 failures</option><option value="pass">Both passed</option>
+        </select>
+      </div>
+      <table aria-label="Expected decisions and test results">
+        <thead><tr><th>Request</th><th>Expected</th><th>V1</th><th>V2</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" hidden>No requests match this filter. <button class="link" id="clear">Show all</button></p>
+      <details id="custom">
+        <summary>Add a request</summary>
+        <form id="add" novalidate>
+          <label>Customer message<textarea id="message" rows="3" maxlength="400" placeholder="Please refund $249 for the rug."></textarea></label>
+          <label>Expected decision<select id="expect"></select></label>
+          <label id="amountLabel">Expected amount (AUD)<input id="amount" inputmode="decimal" maxlength="10"></label>
+          <button class="primary">Add and test</button>
+          <p class="issue" id="invalid" role="alert"></p>
+        </form>
+      </details>
+    </section>
+    <section id="trace" aria-labelledby="request" tabindex="-1">
+      <div class="pair"><h2 id="request"></h2><button id="back" class="link">Back to requests</button></div>
+      <p id="text"></p>
+      <p id="baseline"></p>
+      <div id="versions"></div>
+    </section>
+  </div>
+  <details id="guide">
+    <summary>Prompts and approval policy</summary>
+    <p>These two local parsers follow fixed prompt instructions. They run in this tab without sending messages to a model or Azure. Use dollar signs or AUD for amounts.</p>
+    <div id="prompts"></div>
+    <div id="clauses"></div>
+    <p>Run tests rebuilds the three boundary requests around the new limit. Your own expected answers stay fixed. A pass needs both the correct amount and the expected policy decision.</p>
+    <p>The export contains the current rules, instructions and results for every request. <a href="repo/check.py" download>Download the Python release check</a></p>
+  </details>
+</main>
+</body>
+</html>

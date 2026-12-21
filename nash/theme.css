@@ -1,0 +1,8 @@
+@font-face{font-family:"Host Grotesk";src:url("type.woff2") format("woff2");font-weight:300 700;font-display:swap}
+:root{
+  --face:"Host Grotesk",Arial,sans-serif;--mark:144px;--size:53px;
+  --ink:#01051e;--text:#1d2c41;--muted:#465974;--bright:#c9ff00;
+  --accent:#314868;--wash:#f3f5f8;--selected:#f0facf;
+  --mast:var(--ink);--on:white;--action:var(--bright);--label:var(--ink);--contrast:var(--ink);
+  --alert:#9f321e;--success:#236125;--line:#d4dce5;
+}

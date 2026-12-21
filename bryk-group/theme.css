@@ -1,0 +1,8 @@
+@font-face{font-family:Roboto;src:url("type.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --face:Roboto,Arial,sans-serif;--mark:183px;--size:53px;
+  --ink:#000;--text:#272727;--muted:#60554e;--bright:#fbad3b;
+  --accent:#9f330e;--wash:#fff6eb;--selected:#ffe6c6;
+  --mast:var(--ink);--on:white;--action:var(--bright);--label:var(--ink);--contrast:var(--ink);
+  --alert:#aa1a20;--success:#126041;--line:#e4d8cd;
+}

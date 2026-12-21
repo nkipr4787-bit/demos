@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrier &amp; Store Dispatch Event Tracer · Nathaniel Gaitho</title>
+<link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Carrier &amp; Store Dispatch Event Tracer</h1>
+    <div class="actions">
+      <button id="reset">Reset all</button>
+      <button id="next">Next scan</button>
+      <button class="primary" id="run">Run feed</button>
+    </div>
+  </header>
+  <div id="metrics" aria-label="All orders"></div>
+  <p class="summary" id="latest" role="status"></p>
+  <div class="split">
+    <section id="list" tabindex="-1" aria-labelledby="orders">
+      <h2 id="orders">Delivery orders</h2>
+      <div class="filters">
+        <select id="carrier" aria-label="Filter by carrier">
+          <option value="">All carriers</option>
+          <option value="01">Carrier 01</option><option value="02">Carrier 02</option><option value="03">Carrier 03</option>
+        </select>
+        <select id="status" aria-label="Filter by match or store status">
+          <option value="">All statuses</option>
+          <option value="mismatch">Mismatch</option><option value="matched">Matched</option>
+          <optgroup label="Store status">
+            <option>Awaiting pickup</option><option>Picked up</option><option>In transit</option><option>Delivered</option>
+          </optgroup>
+        </select>
+      </div>
+      <table aria-label="Orders by retailer and store">
+        <thead><tr><th>Order</th><th>Carrier scan</th><th>Store status</th><th>Check</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" hidden>No orders match these filters. <button class="link" id="clear">Clear filters</button></p>
+      <p class="note">Select an order to inspect the store’s response to each scan.</p>
+    </section>
+    <section id="trace" aria-labelledby="order" tabindex="-1">
+      <div class="pair"><h2 id="order"></h2><button id="back" class="link">Back to orders</button></div>
+      <p id="diagnosis"></p>
+      <div class="actions">
+        <button class="primary" id="replay">Replay webhook</button>
+        <button id="reconcile">Reconcile order</button>
+      </div>
+      <p id="result" role="status"></p>
+      <table aria-label="Carrier scans and store responses">
+        <thead><tr><th>Time</th><th>Event</th><th>HTTP</th></tr></thead>
+        <tbody id="events"></tbody>
+      </table>
+      <h3>Webhook payload</h3>
+      <pre id="payload"></pre>
+      <p id="attempts" class="note"></p>
+    </section>
+  </div>
+  <section class="history" hidden>
+    <h2>Activity log</h2>
+    <ol id="log"></ol>
+  </section>
+  <details>
+    <summary>How the tracer works</summary>
+    <p>Run the local feed for one new scan every four seconds, or use Next scan. Times follow the Melbourne shift on 22 December. Totals cover the whole shift.</p>
+    <p>Each store accepts events in sequence. HTTP 503 means the store was unavailable. HTTP 409 means an earlier scan is missing. Select a scan to see its JSON and response history.</p>
+    <p>Replay sends one event through the local handler. Reconcile applies all missed events in order. A repeated ID leaves the store unchanged. Reset all restarts the shift.</p>
+  </details>
+</main>
+</body>
+</html>
