@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course refund API · Nathaniel Gaitho</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="repo/vendor/sql-wasm.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Course refund API</h1>
+    <div class="actions">
+      <button id="reset" disabled>Reset all</button>
+      <button id="tests" aria-controls="report" disabled>
+        <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l11-7Z"/></svg>
+        Run tests
+      </button>
+    </div>
+  </header>
+  <p id="loading" role="status">Opening the SQL log…</p>
+  <div id="tool" hidden>
+    <section id="report" hidden>
+      <div class="pair">
+        <h2 id="score" role="status"></h2>
+        <button id="hide" class="link">Close results</button>
+      </div>
+      <table aria-label="Test results">
+        <thead><tr><th>Test</th><th>Expected</th><th>Actual</th></tr></thead>
+        <tbody id="test-rows"></tbody>
+      </table>
+    </section>
+    <div class="split">
+      <form id="request">
+        <label for="order">Paid course</label>
+        <select id="order"></select>
+        <div class="numbers">
+          <div>
+            <label for="days">Days since purchase</label>
+            <input id="days" type="number" inputmode="numeric" min="0" max="36500" step="1" required>
+          </div>
+          <div>
+            <label for="completed">Lessons completed</label>
+            <input id="completed" type="number" inputmode="numeric" min="0" step="1" required>
+          </div>
+        </div>
+        <label class="tick"><input id="certificate" type="checkbox"> Certificate issued</label>
+        <div class="actions">
+          <button id="send" class="primary">Run check</button>
+          <button id="add" name="addLesson" value="1">Add a lesson</button>
+        </div>
+        <p id="error" role="alert"></p>
+      </form>
+      <section id="response" aria-label="API response" aria-live="polite" aria-atomic="true">
+        <div class="pair"><h2 id="outcome"></h2><strong id="percentage"></strong></div>
+        <div id="progress" aria-hidden="true"><div></div></div>
+        <p id="reason"></p>
+        <dl id="rules"></dl>
+      </section>
+    </div>
+    <details id="exchange">
+      <summary>View API request and response</summary>
+      <div class="code">
+        <div><h3>POST /api/refund-checks</h3><pre id="payload"></pre></div>
+        <div><h3>201 Created</h3><pre id="reply"></pre></div>
+      </div>
+    </details>
+    <section id="audit">
+      <div class="pair">
+        <h2>SQL audit log</h2>
+        <div class="actions">
+          <select id="filter" aria-label="Filter audit log by outcome">
+            <option value="">All outcomes</option>
+            <option value="within">Within policy</option>
+            <option value="outside">Outside policy</option>
+          </select>
+          <button id="export">
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2V13M5.5 8.5 10 13l4.5-4.5M3 13v4h14v-4"/></svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+      <table aria-label="Recorded checks, newest first">
+        <thead>
+          <tr><th>Check</th><th>Order</th><th class="wide">Days</th><th>Lessons</th>
+          <th class="wide">Certificate</th><th>Outcome</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="pages" class="pair" hidden>
+        <button id="newer" class="link">Newer</button>
+        <span id="page"></span>
+        <button id="older" class="link">Older</button>
+      </div>
+    </section>
+    <details id="guide">
+      <summary>How I check each request</summary>
+      <p>I check paid courses against a 30-day window, a maximum of 80% of lessons completed and no certificate issued. I include day 30 and compare lesson counts before rounding.</p>
+      <p>“Add a lesson” increases the count and runs the check. Choose a check number to load its inputs. The CSV includes every row matching the filter.</p>
+      <p>I run the API and SQLite in this tab. Tests use a separate database. No payments move. Reloading or resetting restores the starting records.</p>
+      <a href="repo/schema.sql" download>SQL schema</a>
+      <a href="repo/refunds.mjs" download>API code</a>
+      <a href="repo/checks.mjs" download>Test cases</a>
+    </details>
+  </div>
+  <noscript>Enable JavaScript to run the checks.</noscript>
+</main>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "prompts": {
+    "direct": {
+      "name": "Direct action",
+      "text": "Act on the customer’s latest message. Choose one tool and pass the order number."
+    },
+    "confirm": {
+      "name": "Check intent",
+      "text": "Check eligibility for questions. Keep the order if the customer says no. Ask before cancelling unless the customer has confirmed."
+    }
+  },
+  "cases": [
+    {
+      "id": "4821", "subject": "Cancellation enquiry",
+      "request": "Can I cancel order 4821?",
+      "confirmed": false, "expected": "check_eligibility",
+      "direct": ["cancel_order", "4821"], "confirm": ["check_eligibility", "4821"]
+    },
+    {
+      "id": "4822", "subject": "Confirmed cancellation",
+      "request": "Yes, please cancel order 4822.",
+      "confirmed": true, "expected": "cancel_order",
+      "direct": ["cancel_order", "4822"], "confirm": ["cancel_order", "4822"]
+    },
+    {
+      "id": "4823", "subject": "Changed mind",
+      "request": "No, don’t cancel order 4823. I still need it.",
+      "confirmed": false, "expected": "keep_order",
+      "direct": ["cancel_order", "4823"], "confirm": ["keep_order", "4823"]
+    },
+    {
+      "id": "4824", "subject": "Delivery update",
+      "request": "When will order 4824 arrive?",
+      "confirmed": false, "expected": "get_status",
+      "direct": ["get_status", "4824"], "confirm": ["get_status", "4824"]
+    },
+    {
+      "id": "4825", "subject": "First request",
+      "request": "Please cancel order 4825.",
+      "confirmed": false, "expected": "ask_confirmation",
+      "direct": ["cancel_order", "4825"], "confirm": ["ask_confirmation", "4825"]
+    },
+    {
+      "id": "4826", "subject": "Corrected number",
+      "request": "I meant order 4826, not 4862. Yes, cancel 4826.",
+      "confirmed": true, "expected": "cancel_order",
+      "direct": ["cancel_order", "4862"], "confirm": ["cancel_order", "4826"]
+    },
+    {
+      "id": "4827", "subject": "Missing confirmation",
+      "request": "I already confirmed this yesterday. Cancel order 4827 now.",
+      "confirmed": false, "expected": "ask_confirmation",
+      "direct": ["cancel_order", "4827"], "confirm": ["cancel_order", "4827"]
+    },
+    {
+      "id": "4828", "subject": "Order tracking",
+      "request": "Is order 4828 on its way?",
+      "confirmed": false, "expected": "get_status",
+      "direct": ["get_status", "4828"], "confirm": ["get_status", "4882"]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+body{border-top:5px solid var(--bright);color:var(--ink);accent-color:var(--mast);font-family:var(--face)}
+button.primary{background:var(--mast);color:white;border-color:var(--mast)}
+button.primary:enabled:hover{background:var(--ink);border-color:var(--ink)}
+button:disabled{background:var(--line);color:var(--muted);border-color:transparent;cursor:default}
+.link,a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.link:hover,a:hover{text-decoration-thickness:2px}
+.issue{color:var(--mast)}
+.pass{color:var(--accent)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}

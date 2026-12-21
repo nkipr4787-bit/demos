@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order agent evaluation · Nathaniel Gaitho</title>
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Order agent evaluation</h1>
+    <div class="actions">
+      <button id="reset" disabled>Reset all</button>
+      <button id="export" class="primary" disabled>
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 2V13M5.5 8.5 10 13l4.5-4.5M3 13v4h14v-4"/></svg>
+        Export JSON
+      </button>
+    </div>
+  </header>
+  <p id="loading" role="status">Loading order requests…</p>
+  <div id="workbench" hidden>
+    <section aria-label="Evaluation settings and results">
+      <div class="pair settings">
+        <label>Prompt <select id="prompt"></select></label>
+        <label><input type="checkbox" id="guard"> Require confirmation to cancel</label>
+      </div>
+      <div id="metrics" aria-label="Test results"></div>
+      <p id="summary" role="status"></p>
+    </section>
+    <div class="split">
+      <section id="cases" aria-labelledby="cases-heading">
+        <div class="pair">
+          <h2 id="cases-heading">Test cases</h2>
+          <select id="filter" aria-label="Filter test cases">
+            <option value="all">All cases</option>
+            <option value="failed">Failed tests</option>
+            <option value="unsafe">Unsafe calls</option>
+            <option value="blocked">Blocked calls</option>
+            <option value="wrong">Wrong tool</option>
+            <option value="number">Wrong order</option>
+            <option value="edited">Edited calls</option>
+            <option value="passed">Passed tests</option>
+          </select>
+        </div>
+        <table aria-label="Order requests and results">
+          <thead><tr><th>Order</th><th>Request</th><th class="wide">Proposed tool</th><th>Result</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+      <section id="trace" aria-labelledby="order" tabindex="-1">
+        <div class="pair"><h2 id="order"></h2><button id="back" class="link">Back to cases</button></div>
+        <p id="request"></p>
+        <dl id="steps"></dl>
+        <p id="diagnosis" role="status"></p>
+        <form id="editor" novalidate>
+          <div class="fields">
+            <label>Proposed tool<select id="tool"></select></label>
+            <label>Order number<input id="number" inputmode="numeric" pattern="[0-9]{4}" required autocomplete="off" aria-describedby="error"></label>
+          </div>
+          <p id="error" role="alert"></p>
+          <div class="actions">
+            <button id="recheck" class="primary">Recheck call</button>
+            <button id="undo" type="button" disabled>Undo edit</button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <section class="comparison" aria-labelledby="compare-heading">
+      <h2 id="compare-heading">Prompt comparison</h2>
+      <table aria-label="Results across all requests">
+        <thead><tr><th>Prompt</th><th>Passed</th><th>Blocked</th><th>Unsafe</th></tr></thead>
+        <tbody id="comparison"></tbody>
+      </table>
+      <p id="difference"></p>
+    </section>
+    <details id="guide">
+      <summary>How the checks work</summary>
+      <p>I wrote eight requests and two sets of proposed calls. You can replay and edit them here. Everything runs in this tab. No model or order service receives the requests.</p>
+      <p>I check the tool and order number against the expected call. The order number must always match. With the confirmation check on, the order record must also show approval before a cancellation can go ahead.</p>
+      <p>A blocked call keeps the order safe but still fails the test. A cancellation without approval counts as unsafe if it goes through.</p>
+      <p>The filter changes the list only. The comparison includes edits. Export JSON saves all eight calls for the selected prompt. Run the Python check with the case file to verify the export.</p>
+      <a href="repo/cases.json" download>Case file</a>
+      <a href="repo/check.py" download>Python check</a>
+    </details>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+@font-face{font-family:"DM Sans";src:url("type.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --ink:#000;--mast:#000;--on:#fff;--text:#202020;--muted:#555554;
+  --bright:#a100ff;--accent:#7500c0;--deep:#460073;--light:#dcafff;
+  --wash:#f1f1ef;--action:var(--bright);--label:#fff;--contrast:#fff;
+  --face:"DM Sans",Arial,Helvetica,sans-serif;--mark:153px;--size:66px;
+}

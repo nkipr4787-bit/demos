@@ -1,0 +1,13 @@
+@font-face{font-family:Inter;src:url("type.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url("display.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --ink:#0d1640;
+  --text:#334155;
+  --muted:#475569;
+  --accent:#1d4ed8;
+  --bright:#2563eb;
+  --wash:#f4f6fe;
+  --action:linear-gradient(100deg,#2563eb,#7c3aed);
+  --face:Inter,Arial,sans-serif;
+  --display:"Inter Tight",Inter,Arial,sans-serif;
+}

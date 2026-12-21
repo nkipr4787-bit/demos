@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg">
+  <title>Nathaniel Gaitho · SynapVex · Software Developer · Melbourne VIC</title>
+  <link rel="preload" as="image" href="poster.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="identity">
+        <img class="mark" src="logo.png" width="1440" height="364" alt="SynapVex">
+        <div class="author"><img src="nathaniel.jpg" width="54" height="54" alt="">Nathaniel Gaitho</div>
+      </div>
+      <h1>I’d build a refund check for <span>SynapVex Learn</span></h1>
+      <div class="actions">
+        <a class="book" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20%E2%80%93%20Software%20Developer">Book a 15-minute call</a>
+        <a href="tel:0406572461">0406 572 461</a>
+      </div>
+    </div>
+  </header>
+  <div class="wrap">
+    <video controls muted playsinline preload="metadata" width="1920" height="1080" poster="poster.png" src="synapvex.mp4" aria-label="Nathaniel Gaitho for SynapVex, silent film"></video>
+    <section class="timeline">
+      <h2>My first 90 days</h2>
+      <div class="days">
+        <div>
+          <h3>Days 1–30</h3>
+          <ul>
+            <li>I’d confirm Learn’s refund rules with the people who handle requests.</li>
+            <li>I’d trace a purchase through the API to its database record.</li>
+            <li>I’d write acceptance tests for day 30 and exactly 80% completion.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Days 31–60</h3>
+          <ul>
+            <li>I’d build a form that shows course progress and certificate status.</li>
+            <li>I’d connect it to an API that logs each decision in the database.</li>
+            <li>I’d automate tests for late requests and missing purchase records.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Days 61–90</h3>
+          <ul>
+            <li>I’d release the check with the team and verify the first decisions.</li>
+            <li>I’d investigate failed requests and add a regression test for each fix.</li>
+            <li>I’d document how to trace a decision and roll back a release.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section class="project" id="project">
+    <h2>Would one more lesson change the result?</h2>
+    <p>Add a lesson to order 1042, then compare both decisions in the SQL log.</p>
+    <div class="project-links"><a href="project/" target="_blank" rel="noopener">Open full screen</a></div>
+    <iframe title="Course refund checks" src="project/" height="780"></iframe>
+    <script>
+      const frame = document.querySelector('iframe');
+      let observer;
+      function fitProject() {
+        const body = frame.contentDocument?.body;
+        if (!body) return;
+        observer?.disconnect();
+        const fit = () => frame.height = Math.ceil(body.getBoundingClientRect().height) + 2;
+        observer = new ResizeObserver(fit);
+        observer.observe(body);
+        fit();
+      }
+      frame.addEventListener('load', fitProject);
+      if (frame.contentDocument?.readyState === 'complete') fitProject();
+    </script>
+  </section>
+</main>
+<section class="close" id="contact">
+  <h2>Let’s talk for 15 minutes.</h2>
+  <div class="actions">
+    <a class="book" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20%E2%80%93%20Software%20Developer">Book a 15-minute call</a>
+    <a href="tel:0406572461">0406 572 461</a>
+  </div>
+</section>
+<footer>Nathaniel Gaitho · <a href="https://github.com/nkipr4787-bit">github.com/nkipr4787-bit</a> · <a href="tel:0406572461">0406 572 461</a></footer>
+</body>
+</html>

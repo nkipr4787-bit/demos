@@ -1,0 +1,11 @@
+:root{
+  --line:#dce3f1;
+  --success:#03664f;
+  --fail:#a61b51;
+  --sky:#7dd3fc;
+}
+body{color:var(--ink);font-family:var(--face);accent-color:var(--bright);border-top:5px solid var(--bright)}
+h1,h2,h3{font-family:var(--display)}
+button.primary{background:var(--action);color:white;border:0}
+a,.link{color:var(--accent);text-underline-offset:3px;text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}

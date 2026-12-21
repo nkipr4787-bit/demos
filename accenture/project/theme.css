@@ -1,0 +1,11 @@
+:root{
+  --line:#d5d5d2;--panel:#f7f6f8;--selected:#f2e5ff;
+  --alert:#9a1747;--success:#006448;
+}
+body{color:var(--ink);font-family:var(--face);accent-color:var(--accent);border-top:5px solid var(--bright)}
+button.primary{color:var(--label);background:var(--action);border-color:var(--action)}
+button.primary:hover{color:white;background:var(--accent);border-color:var(--accent)}
+a,.link{color:var(--accent);text-underline-offset:3px;text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.issue{color:var(--alert)}
+.pass{color:var(--success)}
