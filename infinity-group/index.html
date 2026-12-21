@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nathaniel Gaitho · Infinity Group Australia · Full Stack Developer (Technology Projects) · Cremorne VIC</title>
+  <meta name="description" content="My first 90 days as a Full Stack Developer in Infinity Group Australia’s Technology Projects team in Cremorne, Melbourne. Try the broker document sync with Zoho CRM.">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="identity">
+        <img class="mark" src="logo.svg" width="221" height="50" alt="Infinity Group Australia">
+        <div class="author"><img src="nathaniel.jpg" width="54" height="54" alt="">Nathaniel Gaitho</div>
+      </div>
+      <h1>I’d sync Infinity’s apps with Zoho CRM</h1>
+      <div class="actions">
+        <a class="book" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20%E2%80%93%20Full%20Stack%20Developer%20%28Technology%20Projects%29">Book a 15-minute call</a>
+        <a href="tel:0406572461">0406 572 461</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <video controls muted playsinline preload="metadata" width="1920" height="1080" poster="poster.png" src="infinity-group.mp4" aria-label="Nathaniel Gaitho for Infinity Group Australia, silent film about syncing document updates with Zoho CRM"></video>
+    <section class="timeline">
+      <h2>My first 90 days</h2>
+      <div class="days">
+        <div>
+          <h3>Days 1–30</h3>
+          <ul>
+            <li>I’d sit with a broker and follow a bank statement through the internal app.</li>
+            <li>I’d check which document details staff retype in Zoho CRM.</li>
+            <li>I’d show the CTO a SvelteKit screen comparing both records.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Days 31–60</h3>
+          <ul>
+            <li>I’d connect the app to Zoho’s REST API through Node.js.</li>
+            <li>I’d queue offline updates in the progressive web app and sync on reconnect.</li>
+            <li>I’d pause reminders as soon as the broker marks a statement received.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Days 61–90</h3>
+          <ul>
+            <li>I’d test retries against duplicate submissions and newer edits in Zoho.</li>
+            <li>I’d give brokers a screen to resolve conflicting updates.</li>
+            <li>I’d track failed updates in MongoDB and fix recurring sync errors.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="project" id="project">
+    <h2>Did the bank statement arrive?</h2>
+    <p>Retry the sync for file 2048 and see what happens to the client reminder.</p>
+    <div class="project-links"><a href="project/" target="_blank" rel="noopener">Open full screen</a></div>
+    <iframe title="Broker document sync with Zoho CRM" src="project/" height="850"></iframe>
+    <script>
+      const frame = document.querySelector('iframe');
+      const resize = new ResizeObserver(([entry]) => {
+        frame.height = Math.ceil(entry.target.getBoundingClientRect().height) + 2;
+      });
+      function fitProject() {
+        resize.disconnect();
+        if (frame.contentDocument?.body) resize.observe(frame.contentDocument.body);
+      }
+      frame.addEventListener('load', fitProject);
+      fitProject();
+    </script>
+    <div class="work">
+      I built <a href="https://github.com/nkipr4787-bit/ops-inbox-agent">Ops Inbox Agent</a> to flag emails for review and <strong>MortgageMate</strong> to catch missing broker documents.
+      In <strong>Revenue Recover</strong>, I connected Gmail and Stripe to automate invoicing.
+    </div>
+  </section>
+</main>
+<section class="close" id="contact">
+  <h2>Let’s talk for 15 minutes.</h2>
+  <div class="actions">
+    <a class="book" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20%E2%80%93%20Full%20Stack%20Developer%20%28Technology%20Projects%29">Book a 15-minute call</a>
+    <a href="tel:0406572461">0406 572 461</a>
+  </div>
+</section>
+<footer>Nathaniel Gaitho · <a href="https://github.com/nkipr4787-bit">github.com/nkipr4787-bit</a> · <a href="tel:0406572461">0406 572 461</a></footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+body{border-top:5px solid var(--blue);background:white;color:var(--text);font-family:var(--face);accent-color:var(--accent)}
+h1,h2{font-family:var(--display);color:var(--ink);line-height:1.08;font-weight:700;letter-spacing:-.035em}
+button.primary{background:var(--action);color:var(--label);border-color:transparent}
+button.primary:hover:enabled{background:var(--ink);color:white}
+button.link,a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#metrics{background:var(--ink);color:white}
+#metrics strong{color:var(--bright);font-family:var(--display)}
+#detail{background:var(--wash);border-top:4px solid var(--blue)}
+.issue{color:var(--alert);font-weight:600}
+.pass{color:var(--success);font-weight:500}

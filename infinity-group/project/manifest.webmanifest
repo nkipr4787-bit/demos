@@ -1,0 +1,10 @@
+{
+  "name": "Broker document sync",
+  "short_name": "Document sync",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#17171a",
+  "icons": [{ "src": "../icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

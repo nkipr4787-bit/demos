@@ -1,0 +1,12 @@
+@font-face{font-family:"League Spartan";src:url("display.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Poppins;src:url("poppins-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url("poppins-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url("poppins-600.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{
+  --ink:#000;--mast:#000;--on:#fff;--text:#24242a;--muted:#525662;
+  --bright:#60a5fa;--blue:#0b99d5;--wash:#f2f7fc;--accent:#005f98;
+  --alert:#9d3043;--success:#00644d;--line:#d3dce5;
+  --action:var(--bright);--label:var(--ink);--contrast:var(--ink);
+  --face:Poppins,Arial,sans-serif;--display:"League Spartan",Arial,sans-serif;
+  --mark:178px;--size:68px;
+}
