@@ -1,0 +1,12 @@
+@font-face{font-family:"Aspekta";src:url("type-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Aspekta";src:url("type-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Aspekta";src:url("type-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Aspekta";src:url("type-700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  --face:"Aspekta",Arial,sans-serif;--mark:158px;--size:55px;
+  --ink:#141312;--text:#3c3a3a;--muted:#4d574b;--bright:#5a7554;
+  --accent:#425c3d;--wash:#f4f6f3;--selected:#e5eae1;
+  --mast:#e5eae1;--on:var(--ink);--heading:#344b30;--action:#425c3d;--label:white;
+  --contrast:var(--ink);--closing:#a5b69f;--metric:#a5b69f;
+  --alert:#943e26;--success:#344b30;--line:#d7dfd2;
+}

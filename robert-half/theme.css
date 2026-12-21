@@ -1,0 +1,11 @@
+@font-face{font-family:"Noto Sans";src:url("type-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Sans";src:url("type-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Noto Sans";src:url("type-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Noto Sans";src:url("type-700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  --face:"Noto Sans",Arial,sans-serif;--mark:193px;--size:49px;
+  --ink:#0b2433;--text:#233948;--muted:#384955;--bright:#cc0033;
+  --accent:#a60029;--wash:#f1f5f8;--selected:#c5e9eb;
+  --mast:var(--ink);--on:white;--heading:#c5e9eb;--action:var(--bright);--label:white;--contrast:white;
+  --alert:#990b1e;--success:#033941;--line:#dde3e8;--metric:#c5e9eb;
+}

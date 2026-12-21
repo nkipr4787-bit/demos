@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Tool Access &amp; Audit Gate · Nathaniel Gaitho</title>
+<link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>MCP Tool Access &amp; Audit Gate</h1>
+    <button id="reset">Reset all</button>
+  </header>
+  <div id="metrics" aria-label="All requests">
+    <div>Requests<strong id="count"></strong></div>
+    <div>Blocked or denied<strong id="stopped"></strong></div>
+    <div>Awaiting review<strong id="pending"></strong></div>
+    <div>Refunds approved<strong id="approved"></strong></div>
+  </div>
+  <div class="split">
+    <section id="list" tabindex="-1" aria-labelledby="compose">
+      <h2 id="compose">New request</h2>
+      <form id="form">
+        <div class="fields">
+          <label>Caller<select name="actor" id="actor"></select></label>
+          <label>Member<select name="member" id="member"><option>1042</option><option>1088</option><option>2103</option></select></label>
+        </div>
+        <small id="scope"></small>
+        <label>MCP tool<select name="tool" id="tool"><option value="refund">Request $5,000 refund</option><option value="read">Read record</option></select></label>
+        <label>Request text<textarea required maxlength="240" rows="2" name="message" id="message"></textarea></label>
+        <div class="actions">
+          <button class="primary" id="send">Check request</button>
+          <button type="button" id="skip">Try skipping approval</button>
+        </div>
+      </form>
+      <h2 id="audit">Audit log</h2>
+      <table aria-labelledby="audit">
+        <thead><tr><th>Request</th><th>Caller</th><th>Member</th><th>Decision</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="note">Select a request to see its original message and review history.</p>
+    </section>
+    <section id="trace" aria-labelledby="title" tabindex="-1">
+      <div class="pair"><h2 id="title"></h2><button id="back" class="link">Back to requests</button></div>
+      <p id="result" role="status"></p>
+      <h3>Original request</h3>
+      <p id="origin"></p>
+      <pre id="original"></pre>
+      <h3>Decision trail</h3>
+      <ol id="steps"></ol>
+      <div id="review" hidden>
+        <label>Reviewer<select id="reviewer"></select></label>
+        <div class="actions">
+          <button class="primary" id="approve">Approve refund</button>
+          <button id="decline">Decline</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <details>
+    <summary>How access and approvals work</summary>
+    <p>Officers and supervisors can read assigned records and request a refund. Auditors can inspect the log. Try officer A17 with member 1088 to see a refusal.</p>
+    <p>The message can’t change the caller, tool or member. A check flags common attempts to skip review. Every refund still needs a separate supervisor with access to the same member.</p>
+    <p>There’s one refundable item per member. All records stay in this tab. Reset all restores the opening requests.</p>
+  </details>
+</main>
+</body>
+</html>

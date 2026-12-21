@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meter-to-Bill Idempotency &amp; Replay Inspector · Nathaniel Gaitho</title>
+<link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Meter-to-Bill Idempotency &amp; Replay Inspector</h1>
+    <div class="actions">
+      <select aria-label="Meter" id="meter"></select>
+      <button id="reset">Reset all</button>
+    </div>
+  </header>
+  <div id="metrics" aria-label="Selected meter">
+    <div>Billed kWh<strong id="units"></strong></div>
+    <div>Usage charge<strong id="bill"></strong></div>
+    <div>Duplicates<strong id="duplicates"></strong></div>
+    <div>Active alerts<strong id="active"></strong></div>
+  </div>
+  <div class="split">
+    <section id="list" tabindex="-1" aria-labelledby="feed">
+      <h2 id="feed">Meter readings</h2>
+      <p class="note">22 December 2026 · Melbourne time · 30¢ per kWh</p>
+      <form id="entry">
+        <label>Interval end<select id="end"></select></label>
+        <label>Usage (kWh)<input id="usage" value="1.2" maxlength="6" inputmode="decimal" required></label>
+        <button id="send" class="primary">Send reading</button>
+      </form>
+      <div class="pair">
+        <h2 id="history">Delivery history</h2>
+        <button id="locate" class="link">View alert</button>
+      </div>
+      <table aria-labelledby="history">
+        <thead><tr><th>Trace</th><th>End</th><th>kWh</th><th>Result</th><th>Added</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="note">Select a delivery to check its effect on the bill. Change the usage for the same interval to trigger an alert.</p>
+    </section>
+    <section id="trace" aria-labelledby="title" tabindex="-1">
+      <div class="pair"><h2 id="title"></h2><button id="back" class="link">Back to readings</button></div>
+      <p id="result" role="status"></p>
+      <dl>
+        <div><dt>Before delivery</dt><dd id="before"></dd></div>
+        <div><dt>After delivery</dt><dd id="after"></dd></div>
+      </dl>
+      <div class="actions">
+        <button class="primary" id="replay">Replay reading</button>
+        <button id="original" class="link"></button>
+      </div>
+      <section id="alert" hidden>
+        <h3 id="state"></h3>
+        <p id="reason"></p>
+        <ol id="events"></ol>
+        <button id="review"></button>
+      </section>
+      <h3>Billing trace</h3>
+      <pre id="key"></pre>
+      <p class="note" id="math"></p>
+    </section>
+  </div>
+  <details>
+    <summary>How the bill and alerts work</summary>
+    <p>The first delivery for each meter and half-hour sets the usage. Each interval costs 30¢ per kWh, rounded to the nearest cent. Only usage charges are included.</p>
+    <p>Replay sends the selected reading with a new trace ID. The meter and interval stay the same, so an identical reading adds nothing. A different value is held for review.</p>
+    <p>Open the alert, compare the values, then acknowledge it. Keeping the original closes the alert. Repeated deliveries of the same conflicting value share that decision.</p>
+    <p>All readings stay in this tab. Reset all restores both meters.</p>
+  </details>
+</main>
+</body>
+</html>
