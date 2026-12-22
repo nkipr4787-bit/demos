@@ -1,0 +1,14 @@
+@font-face{font-family:Manrope;src:url("manrope.ttf") format("truetype");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Source Sans Pro";src:url("sourcesanspro-400.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Source Sans Pro";src:url("sourcesanspro-600.ttf") format("truetype");font-weight:600;font-display:swap}
+:root{
+  --face:"Source Sans Pro",Arial,sans-serif;--body:"Source Sans Pro",Arial,sans-serif;
+  --display:Manrope,Arial,sans-serif;
+  --mark:210px;--size:56px;
+  --ink:#103f60;--text:#1d2b36;--muted:#4a5a66;
+  --bright:#2595bc;--accent:#176f8f;--wash:#f1f8fb;
+  --mast:#103f60;--on:white;--heading:white;
+  --action:#2595bc;--label:#06243a;--contrast:#06243a;--closing:#6eb8d2;
+  --success:#17613d;--alert:#a3261d;--line:#cfdde5;
+}
+

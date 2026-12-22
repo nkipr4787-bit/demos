@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release readiness · Nathaniel Gaitho</title>
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header><h1>Release readiness</h1><button id="run" class="primary">Check release</button></header>
+  <div class="verdict" id="verdict" role="status"><strong id="state">Not checked yet</strong><span id="reason">Set the change details, then check the release.</span></div>
+  <div class="split">
+    <section aria-labelledby="change">
+      <h2 id="change">Change details</h2>
+      <div class="field"><label for="testsPassed">Tests passed<small>Out of <span id="totalLabel">48</span></small></label><input type="number" id="testsPassed" min="0" max="48" value="48"></div>
+      <div class="field"><label for="scan">Security scan</label><select id="scan"><option value="clean">Clean</option><option value="open findings">Open findings</option><option value="not run">Not run</option></select></div>
+      <div class="field"><label for="approvals">Review approvals<small>From another engineer</small></label><input type="number" id="approvals" min="0" max="5" value="1"></div>
+      <div class="field"><label for="authorApproved">Author approval</label><div class="check"><input type="checkbox" id="authorApproved"><label for="authorApproved">Author approved their own change</label></div></div>
+      <div class="field"><label for="buildCommit">Build commit<small>Reviewed commit a4f19c2</small></label><select id="buildCommit"><option>a4f19c2</option><option>b7d02e8</option></select></div>
+      <div class="field"><label for="changeRecord">Change record</label><input type="text" id="changeRecord" value="CHG-0142"></div>
+      <div class="presets">
+        <button data-preset="ready">All checks pass</button>
+        <button data-preset="tests">Failing test</button>
+        <button data-preset="commit">Build from another commit</button>
+        <button data-preset="self">Only author approved</button>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="results">
+      <h2 id="results">Check results</h2>
+      <div class="scroll"><table aria-label="Release check results">
+        <thead><tr><th scope="col">Check</th><th scope="col">Detail</th><th scope="col">Result</th></tr></thead>
+        <tbody id="checks"><tr><td colspan="3">Check the release to see each result.</td></tr></tbody>
+      </table></div>
+      <ol class="log" id="log" aria-label="Release decisions"></ol>
+    </section>
+  </div>
+  <details>
+    <summary>How the checks decide</summary>
+    <p>A change can be released only when every check passes. All tests must pass, the security scan must be clean, another engineer must have approved the review, the build must come from the reviewed commit and a change record must be entered. An approval from the author alone does not count.</p>
+    <p>The change, commits and records are made up for this page. The logic and its tests are in <code>repo/release.mjs</code>.</p>
+  </details>
+</main>
+</body>
+</html>

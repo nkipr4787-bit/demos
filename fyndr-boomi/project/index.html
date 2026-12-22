@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order sync · Nathaniel Gaitho</title>
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header><h1>Order sync</h1><div><button id="run" class="primary">Run sync</button> <button id="dup">Send SO-3001 again</button> <button id="reset">Reset</button></div></header>
+  <div class="verdict" id="verdict" role="status"><strong id="state">Not run yet</strong><span id="reason">Run the sync to map each order and check it.</span></div>
+  <div class="split">
+    <section aria-labelledby="src">
+      <h2 id="src">Store orders</h2>
+      <div class="scroll"><table aria-label="Store orders">
+        <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Date</th><th scope="col">Lines</th><th scope="col">Total</th></tr></thead>
+        <tbody id="orders"></tbody>
+      </table></div>
+      <div class="field"><label for="edit">Change a total<small>Pick an order, set a new total, then run the sync</small></label>
+        <div style="display:flex;gap:8px"><select id="edit"></select><input type="number" id="newTotal" step="0.05" aria-label="New total"></div></div>
+      <div class="presets"><button id="applyTotal">Apply total</button></div>
+    </section>
+    <section class="panel" aria-labelledby="results">
+      <h2 id="results">Accounting invoices</h2>
+      <div class="scroll"><table aria-label="Mapped invoices and sync results">
+        <thead><tr><th scope="col">Invoice</th><th scope="col">Account</th><th scope="col">Date</th><th scope="col">Lines total</th><th scope="col">Result</th></tr></thead>
+        <tbody id="checks"><tr><td colspan="5">Run the sync to see each invoice.</td></tr></tbody>
+      </table></div>
+    </section>
+  </div>
+  <details>
+    <summary>How the mapping and checks work</summary>
+    <p>Each store order becomes an invoice. The order number SO-3001 maps to INV-3001, the store customer maps to an accounting account code, and the currency is set to upper case. Before a record is ready, the sync checks that the customer has an account code, the date is YYYY-MM-DD, every line has a quantity, the lines add up to the order total, and the order has not already been synced. A record that fails stays held with the reason next to it.</p>
+    <p>The orders, customers and account codes are made up for this page. The logic and its tests are in <code>repo/sync.mjs</code>.</p>
+  </details>
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+@font-face{font-family:Montserrat;src:url("montserrat.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Source Sans Pro";src:url("sourcesanspro-400.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Source Sans Pro";src:url("sourcesanspro-600.ttf") format("truetype");font-weight:600;font-display:swap}
+:root{
+  --face:"Source Sans Pro",Arial,sans-serif;--body:"Source Sans Pro",Arial,sans-serif;
+  --display:Montserrat,Arial,sans-serif;
+  --mark:170px;--size:56px;
+  --ink:#3b3c3c;--text:#3b3c3c;--muted:#5b5c5c;
+  --bright:#f15e4f;--accent:#bf3a2d;--wash:#fdf3f2;
+  --mast:white;--on:#3b3c3c;--heading:#3b3c3c;
+  --action:#f15e4f;--label:#2a1412;--contrast:#2a1412;--closing:#f79a90;
+  --success:#17613d;--alert:#a3261d;--line:#e3d6d4;
+}
+

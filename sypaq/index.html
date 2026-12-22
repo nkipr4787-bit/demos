@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="logo.png">
+<title>Nathaniel Gaitho · SYPAQ Systems · Graduate Software Engineer · Melbourne</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body><main>
+<header class="hero" id="top"><div class="wrap">
+<div class="identity"><img class="mark" src="logo.png" alt="SYPAQ Systems"><div class="author"><img src="nathaniel.jpg" width="54" height="54" alt="">Nathaniel Gaitho</div></div>
+<h1>I’d hold the launch until every check passes</h1><div class="actions"><a class="book" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20%E2%80%93%20Graduate%20Software%20Engineer">Book a 15-minute call</a><a href="tel:0406572461">0406 572 461</a></div>
+</div></header>
+<div class="wrap">
+<video controls muted playsinline preload="metadata" width="1920" height="1080" poster="poster.png" src="sypaq.mp4" aria-label="Nathaniel Gaitho for SYPAQ Systems, silent film"></video>
+<section class="timeline"><h2>My first 90 days</h2><div class="days"><div><h3>Days 1–30</h3><ul><li>I’d set up the build and learn how the team tracks tasks.</li><li>I’d read the control software and trace one sensor input end to end.</li><li>I’d write tests for the checks that decide whether a launch can go ahead.</li></ul></div>
+<div><h3>Days 31–60</h3><ul><li>I’d fix small bugs in the embedded software with a senior engineer reviewing.</li><li>I’d add logging so a failed check shows which reading caused it.</li><li>I’d learn how GPS and radio links are tested on the bench.</li></ul></div>
+<div><h3>Days 61–90</h3><ul><li>I’d own a small feature from design through test.</li><li>I’d add regression tests so a fixed fault stays fixed.</li><li>I’d document the test steps so someone else can repeat them.</li></ul></div>
+</div></section>
+</div>
+<section class="project" id="project"><h2>Is this aircraft ready to launch?</h2><p>Change a reading or drop a link, then run the pre-flight checks.</p>
+<div class="project-links"><a href="project/" target="_blank" rel="noopener">Open full screen</a></div>
+<iframe title="Is this aircraft ready to launch?" src="project/" height="780"></iframe><script>
+const frame = document.querySelector('iframe');
+function fitProject(){
+  const page = frame.contentDocument;
+  if (!page?.body) return;
+  const size = () => frame.height = Math.ceil(page.body.getBoundingClientRect().height)+2;
+  new ResizeObserver(size).observe(page.body);
+  size();
+}
+frame.addEventListener('load',fitProject);
+if(frame.contentDocument?.readyState === 'complete') fitProject();
+</script></section>
+</main><section class="close" id="contact"><h2>Let’s talk for 15 minutes.</h2><div class="actions"><a class="book" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20%E2%80%93%20Graduate%20Software%20Engineer">Book a 15-minute call</a><a href="tel:0406572461">0406 572 461</a></div></section><footer>Nathaniel Gaitho · <a href="https://github.com/nkipr4787-bit">github.com/nkipr4787-bit</a> · <a href="tel:0406572461">0406 572 461</a></footer>
+</body></html>

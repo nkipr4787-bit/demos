@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-flight checks · Nathaniel Gaitho</title>
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header><h1>Pre-flight checks</h1><button id="run" class="primary">Run checks</button></header>
+  <div class="verdict" id="verdict" role="status"><strong id="state">Not checked yet</strong><span id="reason">Set the readings, then run the checks.</span></div>
+  <div class="split">
+    <section aria-labelledby="readings">
+      <h2 id="readings">Aircraft readings</h2>
+      <div class="field"><label for="fix">GPS fix</label><select id="fix"><option>3D</option><option>2D</option><option>None</option></select></div>
+      <div class="field"><label for="satellites">Satellites<small>At least 8</small></label><input type="number" id="satellites" min="0" max="30" value="12"></div>
+      <div class="field"><label for="battery">Battery<small>At least 30%</small></label><input type="number" id="battery" min="0" max="100" value="86"></div>
+      <div class="field"><label for="wind">Wind<small>Up to 25 km/h</small></label><input type="number" id="wind" min="0" max="120" value="11"></div>
+      <div class="field"><label for="linkAge">Control link<small>Seconds since last message, up to 3</small></label><input type="number" id="linkAge" min="0" max="60" value="1"></div>
+      <div class="field"><label for="planLoaded">Flight plan</label><div class="check"><input type="checkbox" id="planLoaded" checked><label for="planLoaded">Loaded</label></div></div>
+      <div class="presets">
+        <button data-preset="ready">All clear</button>
+        <button data-preset="battery">Low battery</button>
+        <button data-preset="link">Link dropped</button>
+        <button data-preset="gps">Weak GPS</button>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="results">
+      <h2 id="results">Check results</h2>
+      <div class="scroll"><table aria-label="Pre-flight check results">
+        <thead><tr><th scope="col">Check</th><th scope="col">Reading</th><th scope="col">Result</th></tr></thead>
+        <tbody id="checks"><tr><td colspan="3">Run the checks to see each result.</td></tr></tbody>
+      </table></div>
+      <ol class="log" id="log" aria-label="Launch decisions"></ol>
+    </section>
+  </div>
+  <details>
+    <summary>How the checks decide</summary>
+    <p>The launch goes ahead only when every check passes. A check passes on its limit, so 30% battery is enough and 29% is not. When a check fails, the result names the reading and the limit it missed. Changing any reading clears the last result until the checks run again.</p>
+    <p>The aircraft, readings and limits are made up for this page. The logic and its tests are in <code>repo/preflight.mjs</code>.</p>
+  </details>
+</main>
+</body>
+</html>
