@@ -1,0 +1,12 @@
+@font-face{font-family:"Fira Sans";src:url("fira-sans-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url("fira-sans-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Noto Sans";src:url("noto-sans.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --face:"Noto Sans",system-ui,sans-serif;--display:"Fira Sans",system-ui,sans-serif;
+  --mark:147px;--size:60px;
+  --ink:#342f68;--text:#414049;--muted:#54535e;--bright:#7c71f7;
+  --accent:#5850af;--wash:#f2f1fe;--line:#d6d3fd;
+  --mast:#faf9ff;--on:var(--ink);--heading:var(--ink);
+  --action:#ffc644;--label:var(--ink);--closing:var(--action);--contrast:var(--ink);
+  --alert:#be0d00;--success:#14491d;
+}

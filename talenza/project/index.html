@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enterprise integration monitor · Nathaniel Gaitho</title>
+<link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Enterprise integration monitor</h1>
+    <button id="reset">Reset all</button>
+  </header>
+  <div id="metrics" aria-label="Session totals">
+    <div>Applications<strong id="applications">0</strong></div>
+    <div>API calls<strong id="calls">0</strong></div>
+    <div>Retries<strong id="retries">0</strong></div>
+    <div>Active build<strong id="version">1</strong></div>
+  </div>
+  <div class="split">
+    <section aria-labelledby="formTitle">
+      <h2 id="formTitle">Application form</h2>
+      <form id="entry" novalidate autocomplete="off">
+        <label>File number
+          <input id="file" inputmode="numeric" maxlength="8" value="1042" required aria-describedby="hint">
+        </label>
+        <label>Document
+          <select id="document">
+            <option value="address">Proof of address</option>
+            <option value="identity">Proof of identity</option>
+          </select>
+        </label>
+        <label class="wide">Data platform
+          <select id="mode">
+            <option value="slow">Time out on submission</option>
+            <option value="ready">Respond immediately</option>
+          </select>
+        </label>
+        <button class="primary wide" id="submit">Submit application</button>
+      </form>
+      <p class="note" id="hint">File 1042 has proof of address only. Try 2086 to check restricted access.</p>
+    </section>
+    <section id="trace" tabindex="-1" aria-labelledby="traceTitle">
+      <div class="pair"><h2 id="traceTitle">Request trace</h2><button class="link" id="back">Back to form</button></div>
+      <ol id="steps">
+        <li id="api">API validation<strong>Waiting</strong></li>
+        <li id="service">Application service<strong>Waiting</strong></li>
+        <li id="platform">Data platform<strong>Waiting</strong></li>
+        <li id="screen">Staff screen<strong>Waiting</strong></li>
+      </ol>
+      <p id="result" role="status">Submit the form to trace the document lookup.</p>
+      <button class="primary" id="retry" hidden>Retry lookup</button>
+      <details id="log" hidden>
+        <summary>API response and audit log</summary>
+        <pre id="payload"></pre>
+        <ol id="audit"></ol>
+      </details>
+    </section>
+  </div>
+  <section id="pipeline" aria-labelledby="pipelineTitle">
+    <div class="pair">
+      <h2 id="pipelineTitle">CI/CD pipeline</h2>
+      <div class="actions">
+        <label>Proposed change
+          <select id="change">
+            <option value="safe">Offer a retry on timeout</option>
+            <option value="empty">Report timeouts as missing files</option>
+            <option value="verbose">Log file numbers</option>
+          </select>
+        </label>
+        <button class="primary" id="run">Run pipeline</button>
+      </div>
+    </div>
+    <ol id="stages">
+      <li id="build"><h3>Build</h3><p>Prepare the change.</p><strong>Waiting</strong></li>
+      <li id="tests"><h3>Integration tests</h3><p>Check retries and empty results.</p><strong>Waiting</strong><ul></ul></li>
+      <li id="security"><h3>Security checks</h3><p>Check inputs, access and logs.</p><strong>Waiting</strong><ul></ul></li>
+      <li id="deploy"><h3>Deploy</h3><p>Update this tab if all checks pass.</p><strong>Waiting</strong></li>
+    </ol>
+    <p id="release" role="status"></p>
+  </section>
+  <details id="guide">
+    <summary>How the lookup and release checks work</summary>
+    <p>File 1042 has proof of address. File 5173 has proof of identity. Other four-digit file numbers, including 2086, are outside the current user’s access.</p>
+    <p>A submission saves one application per file and document type. A timeout leaves the document status unknown. Retry reads the saved application without submitting the form again.</p>
+    <p>The pipeline runs both test suites on separate records. Choose a change that hides timeouts or logs file numbers to see a release blocked. Only a passing build handles the next request.</p>
+    <p>All records and releases stay in this tab. Reset all clears the applications and audit log and restores build 1.</p>
+  </details>
+  <p id="error" role="alert" hidden></p>
+</main>
+</body>
+</html>

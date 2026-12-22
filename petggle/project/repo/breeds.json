@@ -1,0 +1,106 @@
+{
+  "data": [
+    {
+      "documentId": "pet000000000000000000001",
+      "slug": "australian-kelpie",
+      "name": "Australian Kelpie",
+      "species": "Dog",
+      "size": "Medium",
+      "energy": "High",
+      "photo": { "url": "photos/kelpie.jpg", "alternativeText": "Brown Kelpie standing alert on grass", "width": 500, "height": 360 },
+      "guide": "Give a Kelpie a job on a walk. Hide a toy along the way and ask the dog to find it. A quick brush helps lift loose hair from the short double coat.",
+      "quiz": {
+        "title": "A day with a Kelpie",
+        "questions": [
+          { "prompt": "What gives a Kelpie a puzzle on a walk?", "answerA": "Following the same short route", "answerB": "Finding a hidden toy", "correct": "B", "reason": "Searching puts the dog’s nose to work as well as its legs." },
+          { "prompt": "What helps with loose hair on a Kelpie’s coat?", "answerA": "A regular brush", "answerB": "Wiping just the top layer", "correct": "A", "reason": "Brushing lifts loose hair from both layers of the coat." }
+        ]
+      }
+    },
+    {
+      "documentId": "pet000000000000000000002",
+      "slug": "australian-shepherd",
+      "name": "Australian Shepherd",
+      "species": "Dog",
+      "size": "Medium",
+      "energy": "High",
+      "photo": { "url": "photos/shepherd.jpg", "alternativeText": "Blue merle Australian Shepherd in the sun", "width": 500, "height": 381 },
+      "guide": "Work a short training game into the daily walk. Try a new cue, then let the dog practise it. Brush the thick coat more often when it sheds in spring and autumn.",
+      "quiz": {
+        "title": "Australian Shepherd routines",
+        "questions": [
+          { "prompt": "How can a walk double as training?", "answerA": "Practise a new cue", "answerB": "Stay out a little longer", "correct": "A", "reason": "Learning a cue gives a working dog a task while you walk." },
+          { "prompt": "When might an Australian Shepherd need more brushing?", "answerA": "Just after a haircut", "answerB": "During seasonal shedding", "correct": "B", "reason": "The undercoat releases more hair in spring and autumn." }
+        ]
+      }
+    },
+    {
+      "documentId": "pet000000000000000000003",
+      "slug": "bichon-frise",
+      "name": "Bichon Frise",
+      "species": "Dog",
+      "size": "Extra small",
+      "energy": "Low",
+      "photo": { "url": "photos/bichon.jpg", "alternativeText": "White Bichon Frise with a curly coat", "width": 500, "height": 361 },
+      "guide": "Set time aside to brush through the curls. A Bichon can shed very little around the house and still get tangles. Keep games short and make time to play together.",
+      "quiz": {
+        "title": "Caring for a Bichon",
+        "questions": [
+          { "prompt": "Why brush a Bichon that sheds very little?", "answerA": "To keep the curls straight", "answerB": "To catch tangles early", "correct": "B", "reason": "The curls can catch loose hairs before they reach the floor." },
+          { "prompt": "What suits a playful Bichon at home?", "answerA": "A short game together", "answerB": "A single long run each weekend", "correct": "A", "reason": "Short games give this small companion dog attention and activity." }
+        ]
+      }
+    },
+    {
+      "documentId": "pet000000000000000000004",
+      "slug": "bengal",
+      "name": "Bengal",
+      "species": "Cat",
+      "size": "Large",
+      "energy": "High",
+      "photo": { "url": "photos/bengal.jpg", "alternativeText": "Spotted Bengal reaching up with both paws", "width": 500, "height": 642 },
+      "guide": "Make room for climbing and chasing indoors. A sturdy cat tree gives a Bengal a perch. A puzzle feeder makes a small portion of dinner into a game.",
+      "quiz": {
+        "title": "Keeping a Bengal busy",
+        "questions": [
+          { "prompt": "What gives a Bengal space to climb indoors?", "answerA": "A sturdy cat tree", "answerB": "A tunnel at floor level", "correct": "A", "reason": "A tall perch adds room to explore above floor level." },
+          { "prompt": "How could a Bengal solve a puzzle at dinner?", "answerA": "Eat from a wider bowl", "answerB": "Find food in a puzzle feeder", "correct": "B", "reason": "The feeder gives the cat a task to work out." }
+        ]
+      }
+    },
+    {
+      "documentId": "pet000000000000000000005",
+      "slug": "british-shorthair",
+      "name": "British Shorthair",
+      "species": "Cat",
+      "size": "Medium to large",
+      "energy": "Moderate",
+      "photo": { "url": "photos/shorthair.jpg", "alternativeText": "Grey British Shorthair with amber eyes", "width": 500, "height": 490 },
+      "guide": "Try moving a small toy along the floor for a short chase. Leave room for a quiet break. Brush the dense coat regularly to pick up loose fur.",
+      "quiz": {
+        "title": "British Shorthair care",
+        "questions": [
+          { "prompt": "What helps lift fur from the dense coat?", "answerA": "Wiping the surface with a cloth", "answerB": "A regular brush", "correct": "B", "reason": "A short coat can still trap loose fur." },
+          { "prompt": "How can you invite a British Shorthair to play?", "answerA": "Move a toy along the floor", "answerB": "Leave the toy on a shelf", "correct": "A", "reason": "A moving toy gives the cat something to stalk and chase." }
+        ]
+      }
+    },
+    {
+      "documentId": "pet000000000000000000006",
+      "slug": "burmese",
+      "name": "Burmese",
+      "species": "Cat",
+      "size": "Medium",
+      "energy": "High",
+      "photo": { "url": "photos/burmese.jpg", "alternativeText": "Brown Burmese cat sitting upright", "width": 500, "height": 462 },
+      "guide": "Make play a shared routine. Roll a soft ball and see if your Burmese brings it back. A gentle brush is usually enough to tidy the short, silky coat.",
+      "quiz": {
+        "title": "Playtime with a Burmese",
+        "questions": [
+          { "prompt": "Which game invites a Burmese to bring a toy back?", "answerA": "Fetch with a soft ball", "answerB": "Following a feather wand", "correct": "A", "reason": "Some Burmese cats enjoy chasing and returning a ball." },
+          { "prompt": "What suits a Burmese cat’s short coat?", "answerA": "A long detangling session", "answerB": "A gentle brush", "correct": "B", "reason": "The silky coat needs little work to stay tidy." }
+        ]
+      }
+    }
+  ]
+}

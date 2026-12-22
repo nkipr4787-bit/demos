@@ -1,0 +1,8 @@
+{
+  "collectionName": "components_care_quizzes",
+  "info": { "displayName": "Care quiz" },
+  "attributes": {
+    "title": { "type": "string", "required": true, "maxLength": 80 },
+    "questions": { "type": "component", "component": "care.question", "repeatable": true, "required": true, "min": 1, "max": 10 }
+  }
+}

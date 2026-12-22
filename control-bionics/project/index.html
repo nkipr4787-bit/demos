@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sEMG signal monitor · Nathaniel Gaitho</title>
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>sEMG signal monitor</h1>
+    <div class="actions">
+      <button id="connection">Disconnect</button>
+      <button id="pause">Pause</button>
+      <button class="link" id="reset">Reset</button>
+    </div>
+  </header>
+  <div id="metrics">
+    <div>Simulated BLE 01<strong id="state"></strong></div>
+    <div>Signal quality<strong id="quality"></strong></div>
+    <div>Amplitude (RMS)<strong id="amplitude"></strong></div>
+    <div>Selections<strong id="count"></strong></div>
+  </div>
+  <div class="split">
+    <section aria-labelledby="signal">
+      <div class="pair">
+        <h2 id="signal">Last 8 seconds</h2>
+        <div class="actions">
+          <button id="burst" class="primary">Send burst</button>
+          <button id="noise">Add noise</button>
+        </div>
+      </div>
+      <canvas id="trace" role="img" aria-label="Signal amplitude in microvolts over eight seconds. The event log lists recent selections."></canvas>
+      <div class="slider">
+        <label for="threshold">Threshold</label>
+        <input type="range" min="15" max="80" step="5" value="40" id="threshold">
+        <output for="threshold" id="limit"></output>
+      </div>
+      <p id="feedback" role="status"></p>
+      <h2 id="history">Recent events</h2>
+      <ol id="events" aria-labelledby="history"></ol>
+    </section>
+    <section id="verification" aria-labelledby="checklist">
+      <h2 id="checklist">Verification checklist</h2>
+      <p>After a dropout, ignore old packets and wait for the signal to return to rest.</p>
+      <table aria-label="Selections added before and after the software change">
+        <thead><tr><th scope="col">Expected behaviour</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+        <tbody id="checks"></tbody>
+      </table>
+      <p id="summary" role="status"></p>
+      <button id="run" class="primary">Run checks</button>
+    </section>
+  </div>
+  <details>
+    <summary>How the signal and checks work</summary>
+    <p>The sensor generates signed readings in this tab. Each Bluetooth Low Energy (BLE) packet covers 40 milliseconds. The blue line shows the root mean square (RMS) amplitude in microvolts. Orange dots mark selections.</p>
+    <p>The first rise to the threshold counts once. The signal must fall to 65% of the threshold or lower before it can count again. Adding noise clips the signal and blocks selections. Changing the threshold also requires a return to rest.</p>
+    <p>Disconnect stops the stream. Reconnect starts a new session and replays a packet from the last one. The monitor ignores that packet. Send burst adds a fresh signal, even when paused.</p>
+    <p>Run checks sends the same inputs to both versions at your threshold. Each result shows how many selections the input added. These checks use a separate stream and leave the live count unchanged.</p>
+  </details>
+</main>
+</body>
+</html>

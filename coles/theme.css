@@ -1,0 +1,14 @@
+@font-face{font-family:"Source Sans Pro";src:url("sourcesanspro-400.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Source Sans Pro";src:url("sourcesanspro-600.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url("poppins-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url("poppins-600.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{
+  --face:"Source Sans Pro",Arial,sans-serif;
+  --display:"ITC Avant Garde Gothic Pro","itc-avant-garde-gothic-pro",Poppins,Arial,sans-serif;
+  --mark:139px;--size:56px;
+  --ink:#1c1c1c;--text:#000;--muted:#4c4c4c;
+  --bright:#e01a22;--accent:#c3121b;--wash:#f7f7f7;
+  --mast:#f0f0f0;--on:var(--ink);--heading:var(--bright);
+  --action:var(--bright);--label:white;--contrast:white;
+  --success:#116348;--alert:#ad121a;--line:#ccc;
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean architecture API explorer · Nathaniel Gaitho</title>
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Clean architecture API explorer</h1>
+    <button id="reset" type="button">Reset all</button>
+  </header>
+  <div id="metrics" aria-live="polite" aria-atomic="true">
+    <div>HTTP status<strong id="status"></strong></div>
+    <div>Customer A limit<strong id="aLimit"></strong></div>
+    <div>Customer B limit<strong id="bLimit"></strong></div>
+    <div>Result<strong id="result"></strong></div>
+  </div>
+  <div class="split">
+    <form id="request" aria-labelledby="requestTitle">
+      <h2 id="requestTitle">Request</h2>
+      <select id="operation" aria-label="Request">
+        <option value="check">POST · Check a refund</option>
+        <option value="read">GET · Read approval limit</option>
+        <option value="change">PUT · Change approval limit</option>
+      </select>
+      <div class="fields">
+        <label>Customer<select id="customer"><option>A</option><option>B</option></select></label>
+        <label>Signed in as
+          <select id="role">
+            <option>Administrator</option>
+            <option>Reviewer</option>
+            <option value="outside">Outside admin</option>
+            <option value="guest">Signed out</option>
+          </select>
+        </label>
+      </div>
+      <div class="fields">
+        <label id="amountField"><span id="amountLabel">Refund (AUD)</span>
+          <input id="amount" value="200.01" inputmode="decimal" maxlength="16" autocomplete="off">
+        </label>
+        <button id="send" class="primary">Run request</button>
+      </div>
+      <p class="note" id="tip">Raise A’s limit to $250, then check a $200.01 refund for each customer.</p>
+    </form>
+
+    <section id="trace" tabindex="-1" aria-labelledby="traceTitle">
+      <div class="pair"><h2 id="traceTitle">Request trace</h2><button id="back" class="link">Back to request</button></div>
+      <p id="response" role="status"></p>
+      <pre id="route"></pre>
+      <div class="layer">
+        <h3>API</h3><p id="validation"></p>
+      </div>
+      <div class="layer">
+        <h3>Service</h3><p id="authorisation"></p><p id="rule"></p>
+      </div>
+      <div class="layer">
+        <h3>Data</h3><p id="access"></p>
+      </div>
+      <div id="query">
+        <pre id="sql"></pre>
+        <h3>SQL Server query plan notes</h3>
+        <p id="plan"></p>
+        <details id="entity">
+          <summary>Entity Framework query</summary>
+          <pre id="ef"></pre>
+        </details>
+      </div>
+      <details id="json">
+        <summary>Response body</summary>
+        <pre id="body"></pre>
+      </details>
+    </section>
+
+    <section id="review" aria-labelledby="reviewTitle">
+      <div class="pair">
+        <h2 id="reviewTitle">Review generated C#</h2>
+        <select id="draft" aria-label="Proposed C# change">
+          <option value="0">Draft 1</option>
+          <option value="1">Draft 2</option>
+          <option value="2">Revision</option>
+        </select>
+      </div>
+      <p class="note">Tests run separately and raise only A’s limit from $200 to $250.</p>
+      <pre id="code"></pre>
+      <div class="actions">
+        <button id="run" class="primary">Run tests</button>
+        <span id="score" role="status"></span>
+      </div>
+      <details id="tests" hidden>
+        <summary>Test results</summary>
+        <table aria-label="Refund regression tests">
+          <thead><tr><th>Check</th><th>Expected</th><th>Actual</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </details>
+      <fieldset id="checklist">
+        <legend>Review checklist</legend>
+        <label><input type="checkbox">Only refunds above the limit need senior review.</label>
+        <label><input type="checkbox">The service uses each customer’s own limit.</label>
+        <label><input type="checkbox">Invalid or unauthorised requests stop before SQL.</label>
+      </fieldset>
+      <p id="verdict" role="status"></p>
+    </section>
+  </div>
+  <details id="method">
+    <summary>How the explorer works</summary>
+    <p>The API validates amounts in Australian dollars. The service checks permissions and decides who reviews a refund. The data layer reads or changes one customer’s limit. Both review paths require a person.</p>
+    <p>Run a request as an administrator or reviewer for the selected customer. Only an administrator can change a limit. Choose Outside admin to try the same request as the other customer’s administrator.</p>
+    <p>All requests run locally in this tab. The queries show how I’d use Entity Framework and SQL Server. The plan notes describe what I’d check on a database.</p>
+    <p>Choose a C# draft and run its equivalent rules in this browser. Tests start with separate $200 limits, then raise A’s limit to $250. Tick the checks you can confirm. Switching drafts clears the review. Reset all restores both limits and the first request.</p>
+  </details>
+</main>
+</body>
+</html>

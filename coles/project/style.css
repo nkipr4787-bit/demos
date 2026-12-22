@@ -1,0 +1,87 @@
+*{box-sizing:border-box}
+body{margin:0;font:400 17px/1.4 var(--face);color:var(--ink);font-variant-numeric:tabular-nums;border-top:5px solid var(--bright)}
+main{max-width:1190px;margin:auto;padding:clamp(24px,3.15vw,42px)}
+h1,h2,h3,p,dl,dd,ul{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.035em;line-height:1.2}
+h1{font-size:clamp(28px,3vw,36px)}
+h2{font-size:23px}
+h3{font-size:18px}
+header,.actions,.record,li{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.record,li{justify-content:space-between}
+header{margin-bottom:24px}
+button,select,input{min-width:0;color:inherit;font:inherit;background:white;border:1px solid #767676;border-radius:6px;min-height:44px;padding:8px 12px}
+button,select,summary{cursor:pointer}
+button,summary{font-weight:600}
+button{font-size:16px}
+button:enabled:hover{background:var(--mast)}
+.primary{color:var(--label);background:var(--action);border-color:var(--action)}
+.primary:enabled:hover{background:var(--ink);border-color:var(--ink)}
+button:disabled{background:#e1e1e1;border-color:#e1e1e1;color:#555;cursor:default}
+a,.link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.link{border:0;background:transparent;padding-inline:4px}
+a:hover,.link:enabled:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:22px 0;background:var(--bright);color:white;border-radius:9px}
+#metrics>div{padding-inline:clamp(15px,2vw,32px);font-weight:600}
+#metrics>div+div{border-left:1px solid #ffffff73}
+#metrics strong{display:block;font:600 clamp(32px,3.4vw,40px)/1.15 var(--display);letter-spacing:-.04em;margin-top:5px}
+.note,.hint,details p,.record p{color:var(--muted);font-size:16px}
+.note{margin-top:12px}
+.split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,3vw,42px);margin:30px 0 26px;align-items:start}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 16px;margin-top:20px;align-items:end}
+.wide{grid-column:1/-1}
+label{display:grid;gap:6px;font-weight:600;min-width:0}
+select,input{width:100%;font-weight:400}
+.hint{align-self:center;line-height:1.3}
+#review{padding:22px clamp(18px,2vw,26px) 24px;background:var(--wash);border-top:4px solid var(--bright);border-radius:0 0 8px 8px;font-size:16px}
+dl{margin-block:15px}
+dl>div{display:grid;grid-template-columns:9em 1fr;gap:12px;align-items:center;margin-top:8px}
+dd{display:grid;grid-template-columns:1fr 3ch;gap:12px;align-items:center;font-weight:600;text-align:right}
+.track{background:#e2e2e2;height:10px}
+.track span{display:block;height:100%;background:var(--ink)}
+dl>div:last-child .track span{background:var(--bright)}
+dl>div:last-child{font-weight:600}
+#review h3{margin:18px 0 9px;border-top:1px solid var(--line);padding-top:18px}
+#review .actions{margin-top:16px}
+#review p,.record h3{overflow-wrap:anywhere}
+.issue{color:var(--alert);font-weight:600}
+.pass{color:var(--success);font-weight:600}
+ul{list-style:none;padding:0}
+li{gap:2px 8px;line-height:1.4}
+li+li{margin-top:5px}
+#published{margin-bottom:24px}
+.record{margin-top:18px;padding:16px 20px;background:var(--wash);gap:12px 24px}
+.record>div{min-width:0}
+.record p{margin-top:5px}
+details{border-top:1px solid var(--line)}
+summary{padding:17px 0}
+details p{max-width:77ch;margin-bottom:10px}
+@media(max-width:960px){
+  main{max-width:760px}
+  .split{grid-template-columns:minmax(0,1fr)}
+  #metrics>div{font-size:15px;padding-inline:12px;display:flex;flex-direction:column;justify-content:space-between}
+}
+@media(max-width:680px){
+  main{padding:24px 18px}
+  header{gap:6px;margin-bottom:18px}
+  .actions{gap:9px}
+  button{padding-inline:10px}
+  h2{font-size:20px}
+  h3{font-size:17px}
+  #metrics{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px;padding:18px 0}
+  #metrics>div:nth-child(3){border:0}
+  #metrics strong{font-size:clamp(24px,7.9vw,32px);margin-top:3px}
+  .fields{gap:14px 10px;margin-top:16px}
+  label{font-size:16px}
+  .hint,.note,details p{font-size:15px}
+  .split{margin-block:24px}
+  #review{margin-inline:-6px;padding:17px 15px 20px}
+  #review button{font-size:15px}
+  .record{padding:13px 15px}
+}
+@media(max-width:365px){
+  .fields{grid-template-columns:1fr}
+  .hint{margin-top:-8px}
+  dl>div{grid-template-columns:8.5em 1fr;gap:6px}
+  #review .actions button{flex-basis:100%}
+}

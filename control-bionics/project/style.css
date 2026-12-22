@@ -1,0 +1,83 @@
+*{box-sizing:border-box}
+body{margin:0;background:white;color:var(--ink);font:400 16px/1.48 var(--body);letter-spacing:-.015em;font-variant-numeric:tabular-nums;border-top:5px solid var(--bright)}
+main{max-width:1190px;margin:auto;padding:clamp(24px,3.15vw,42px)}
+h1,h2,ol,p{margin:0}
+h1,h2,summary,button{font-family:var(--face);font-weight:650}
+h1,h2{line-height:1.16;letter-spacing:-.035em}
+h1{font-size:clamp(28px,3vw,36px)}
+h2{font-size:23px}
+header,.actions,.pair{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.pair{justify-content:space-between}
+header{margin-bottom:24px}
+button{font-size:16px;letter-spacing:-.02em;line-height:1.25;background:white;color:inherit;border:1px solid #74858b;border-radius:6px;min-height:44px;padding:8px 15px}
+button:enabled,summary,input{cursor:pointer}
+button:enabled:hover{background:var(--wash)}
+button:disabled{opacity:.55}
+.primary{background:var(--action);color:var(--label);border-color:var(--action)}
+button.primary:enabled:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.link{color:var(--accent);background:transparent;text-decoration:underline;text-underline-offset:3px;border:none;padding-inline:4px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#metrics{display:grid;grid-template-columns:1.12fr repeat(3,1fr);padding:22px 0;background:var(--ink);border-radius:9px;color:white}
+#metrics>div{padding:0 clamp(15px,2vw,32px);font-weight:500}
+#metrics>div+div{border-left:1px solid #ffffff45}
+#metrics strong{display:block;font:650 clamp(24px,2.9vw,36px)/1.15 var(--face);letter-spacing:-.035em;color:var(--bright);margin-top:5px}
+#metrics .warning{color:var(--orange)}
+#metrics #state.warning{font-size:clamp(20px,2.55vw,32px)}
+.split{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:clamp(24px,3vw,42px);margin:30px 0;align-items:start}
+#trace{display:block;width:100%;height:207px;margin-top:12px}
+.slider{display:grid;grid-template-columns:auto minmax(0,1fr) 57px;align-items:center;gap:14px;font-size:15px;font-weight:600;margin-top:5px}
+input{width:100%;height:38px;accent-color:var(--alert);margin:0}
+output{text-align:right;color:var(--alert)}
+#feedback,#summary{font-size:15px;margin-top:5px;color:var(--muted)}
+#history{margin:21px 0 8px}
+#events{list-style:none;min-height:156px;padding:0;font-size:15px}
+#events li{display:grid;grid-template-columns:80px 1fr;border-bottom:1px solid var(--line);padding:8px 0}
+#events time{color:var(--muted)}
+#verification{padding:24px clamp(18px,2vw,26px) 26px;background:var(--wash);border-top:4px solid var(--bright);border-radius:0 0 8px 8px}
+#verification p{margin-top:13px}
+table{border-collapse:collapse;width:100%;margin-top:19px;font-size:15px;text-align:left}
+tr{border-bottom:1px solid var(--line)}
+td,th{padding:14px 0;font-weight:450}
+thead th{font-weight:600;color:var(--muted);font-size:14px}
+td,th:not(:first-child){text-align:right;white-space:nowrap;padding-left:10px;width:18%}
+td{font-weight:650}
+.pass{color:var(--success)}
+.fail{color:var(--alert)}
+#summary{min-height:3em}
+#run{margin-top:12px}
+details{border-top:1px solid var(--line);font-size:15px}
+summary{padding:17px 0 0;font-size:17px}
+details p{max-width:77ch;margin-top:13px;color:var(--muted)}
+@media(max-width:940px){
+  main{max-width:760px}
+  .split{grid-template-columns:minmax(0,1fr)}
+  #metrics>div{font-size:14px;padding-inline:12px}
+  #summary{min-height:0}
+}
+@media(max-width:680px){
+  main{padding:24px 18px}
+  #metrics{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:19px;padding:18px 0}
+  #metrics>div:nth-child(3){border:0}
+  #metrics strong{font-size:clamp(21px,6.4vw,29px);margin-top:3px}
+  #metrics #state.warning{font-size:clamp(18px,5.9vw,28px)}
+  #metrics>div{font-size:clamp(13px,3.6vw,15px)}
+  .actions,.pair{gap:8px}
+  header{margin-bottom:19px}
+  button{font-size:15px;padding-inline:10px}
+  h2{font-size:20px}
+  .split{margin-block:24px}
+  #verification{margin-inline:-6px;padding:19px 15px 20px}
+  #verification p{font-size:15px}
+  #events,table,thead th{font-size:14px}
+  td,th:not(:first-child){padding-left:8px}
+  td,th{padding-block:12px}
+  #events li{grid-template-columns:68px 1fr}
+  #trace{height:180px}
+  #feedback{font-size:14px;min-height:3em}
+  #history{margin-top:11px}
+}
+@media(max-width:374px){
+  #metrics>div{padding-inline:9px}
+  .pair .actions{width:100%}
+  #metrics strong{font-size:6.05vw}
+}

@@ -1,0 +1,12 @@
+@font-face{font-family:"League Spartan";src:url("type-400.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"League Spartan";src:url("type-500.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"League Spartan";src:url("type-600.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"League Spartan";src:url("type-700.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{
+  --face:"League Spartan",Arial,sans-serif;--mark:150px;--size:60px;
+  --ink:#0e1938;--text:#243655;--muted:#465974;--bright:#27aae1;
+  --accent:#075e89;--wash:#eff6fa;--selected:#d9f1fc;
+  --mast:var(--ink);--on:white;--heading:white;--action:var(--bright);--label:var(--ink);
+  --contrast:var(--ink);--metric:var(--bright);--line:#cddce6;
+  --alert:#9b391c;--success:#126147;
+}

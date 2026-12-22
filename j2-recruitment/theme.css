@@ -1,0 +1,9 @@
+@font-face{font-family:Nunito;src:url("type.woff2") format("woff2");font-weight:200 1000;font-display:swap}
+:root{
+  --face:"Omnes Pro",omnes-pro,Nunito,Arial,sans-serif;--mark:82px;--size:55px;
+  --ink:#1d1d1b;--text:#333331;--muted:#555552;--bright:#e55302;
+  --accent:#ac3b00;--wash:#f2f2f2;--selected:#fff0e7;
+  --mast:white;--on:var(--ink);--heading:var(--ink);
+  --action:var(--accent);--label:white;--contrast:var(--ink);
+  --closing:#ff9e64;--metric:#ff9e64;--alert:#942416;--success:#17613d;--line:#d4d4d2;
+}

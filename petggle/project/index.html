@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare breeds by size and energy, then build and try a pet care quiz.">
+<title>Breed directory | Petggle</title>
+<link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1 tabindex="-1">Breed directory</h1>
+    <nav aria-label="Breed tools"></nav>
+  </header>
+  <section id="directory" hidden>
+    <form id="filters" role="search">
+      <label>Breed name<input name="q" type="search" placeholder="Search breeds" maxlength="60" autocomplete="off"></label>
+      <label>Pet<select name="species"><option value="">Dogs and cats</option></select></label>
+      <label>Size<select name="size"><option value="">All sizes</option></select></label>
+      <label>Energy<select name="energy"><option value="">All levels</option></select></label>
+    </form>
+    <div class="row">
+      <p id="count" role="status"></p>
+      <button class="link" id="clear">Clear filters</button>
+    </div>
+    <div id="cards"></div>
+  </section>
+  <section id="profile" class="columns" hidden>
+    <article id="guide"></article>
+    <div class="panel" id="play"></div>
+  </section>
+  <section id="builder" class="columns" hidden>
+    <form id="edit" novalidate>
+      <div class="row fields">
+        <label>Breed<select class="breeds"></select></label>
+        <label>Energy<select name="energy"></select></label>
+      </div>
+      <label>Quiz title<input name="title" maxlength="80" required></label>
+      <div class="row manage">
+        <select id="current" aria-label="Choose a question"></select>
+        <button type="button" id="add">Add question</button>
+        <button type="button" id="remove" class="link">Remove</button>
+      </div>
+      <label>Question<textarea name="prompt" rows="2" maxlength="150" required></textarea></label>
+      <label>Answer A<input name="answerA" maxlength="100" required></label>
+      <label>Answer B<input name="answerB" maxlength="100" required></label>
+      <label>Correct answer<select name="correct"><option value="A">Answer A</option><option value="B">Answer B</option></select></label>
+      <label>Explanation<textarea name="reason" rows="2" maxlength="240" required></textarea></label>
+      <div class="actions">
+        <button class="primary">Save changes</button>
+        <button type="button" id="restore">Restore original</button>
+      </div>
+      <p id="saveStatus" role="status"></p>
+    </form>
+    <div id="preview" class="panel"></div>
+  </section>
+  <section id="checks" hidden>
+    <div class="columns">
+      <div>
+        <label>Breed<select class="breeds"></select></label>
+        <h2>Search preview</h2>
+        <div id="searchPreview"></div>
+        <h2>Performance checklist</h2>
+        <p class="note">I check this page against local limits in your browser.</p>
+        <ul id="audit"></ul>
+        <div class="actions"><button id="run" class="primary">Run checks again</button><span id="total" role="status"></span></div>
+      </div>
+      <div class="panel">
+        <h2>Structured data</h2>
+        <p class="note">These answers also appear in the breed’s care guide.</p>
+        <pre id="json" tabindex="0" aria-label="FAQ structured data"></pre>
+        <div class="actions">
+          <button id="copy">Copy JSON-LD</button>
+          <a id="download" class="button" download>Download Strapi JSON</a>
+        </div>
+        <p id="copyStatus" role="status"></p>
+      </div>
+    </div>
+  </section>
+  <p id="error" role="alert"></p>
+  <details class="credits">
+    <summary>Photo credits</summary>
+    <ul>
+      <li><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Hilu_the_Australian_Kelpie_dog.jpg">Australian Kelpie</a> by Pertti Kärppä · Public domain</li>
+      <li><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Australian_Shepherd_Blue_Merle.jpg">Australian Shepherd</a> by Martin Voss · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+      <li><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Bichon_Fris%C3%A9_-_studdogbichon.jpg">Bichon Frise</a> by Heike Andres · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0/de/">CC BY-SA 3.0 DE</a></li>
+      <li><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Paintedcats_Red_Star_standing.jpg">Bengal</a> by Lightburst · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Mystica_from_British_Empire_Cattery.jpg">British Shorthair</a> by BritishEmpire · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+      <li><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:British_burmese_-_Andel_Alois_at_Cat_show.JPG">Burmese</a> by Heikkisiltala · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></li>
+    </ul>
+  </details>
+  <noscript>Turn on JavaScript to filter breeds and build a quiz.</noscript>
+</main>
+</body>
+</html>

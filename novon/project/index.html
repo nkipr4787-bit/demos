@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment event flow · Nathaniel Gaitho</title>
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Payment event flow</h1>
+    <button id="reset">Reset all</button>
+  </header>
+  <div id="metrics" aria-label="Payment totals">
+    <div>In queue<strong id="queued">0</strong></div>
+    <div>Ledger entries<strong id="entries">0</strong></div>
+    <div>Duplicates blocked<strong id="duplicates">0</strong></div>
+    <div>Total charged<strong id="total">$0.00</strong></div>
+  </div>
+
+  <div class="split">
+    <section id="request" aria-labelledby="request-title">
+      <div class="pair">
+        <h2 id="request-title">Payment request</h2>
+        <button class="link" id="next">New ID</button>
+      </div>
+      <form id="entry" novalidate>
+        <div class="fields">
+          <label>Payment ID<input id="payment" value="PAY-1042" maxlength="12" autocomplete="off" spellcheck="false" required></label>
+          <label>Amount (AUD)<input id="amount" value="48.00" inputmode="decimal" autocomplete="off" required></label>
+        </div>
+        <label>Delivery
+          <select id="mode">
+            <option value="after">Timeout after ledger write</option>
+            <option value="before">Timeout before ledger write</option>
+            <option value="normal">Normal delivery</option>
+          </select>
+        </label>
+        <button class="primary" id="send">Submit payment</button>
+      </form>
+      <p id="error" role="alert" hidden></p>
+      <h2 id="history">Payments</h2>
+      <div class="scroll">
+        <table aria-labelledby="history">
+          <thead><tr><th scope="col">Payment ID</th><th scope="col">Event</th><th scope="col">Ledger</th><th scope="col">Charged</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="hint" class="note">Submit a payment to follow its event through the queue.</p>
+    </section>
+
+    <section id="trace" tabindex="-1" aria-labelledby="trace-title">
+      <div class="pair">
+        <h2 id="trace-title">Payment trace</h2>
+        <button class="link" id="back">Back to form</button>
+      </div>
+      <ol>
+        <li><h3>API validation</h3><p id="api">Check the payment ID and amount.</p></li>
+        <li><h3>Event queue</h3><p id="queue">Queue one event per payment ID.</p></li>
+        <li><h3>Ledger write</h3><p id="ledger">Record the charge once, even if the event arrives twice.</p></li>
+      </ol>
+      <p id="result" role="status">All payments stay in this tab.</p>
+      <div id="controls" hidden>
+        <button class="primary" id="retry">Retry payment</button>
+        <button id="replay">Replay event</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="checklist" aria-labelledby="checks-title">
+    <div class="pair">
+      <h2 id="checks-title">Production reliability checklist</h2>
+      <button id="run">Run checks</button>
+    </div>
+    <div class="split">
+      <div>
+        <h3 id="check-status" role="status">Automated tests</h3>
+        <ul id="checks"></ul>
+      </div>
+      <div>
+        <h3>Before release</h3>
+        <label><input type="checkbox">Check that Dynatrace alerts the team when the queue stalls.</label>
+        <label><input type="checkbox">Rehearse a Kubernetes rollback with payments still queued.</label>
+        <label><input type="checkbox">Match accepted payment IDs to ledger entries after recovery.</label>
+      </div>
+    </div>
+  </section>
+
+  <details>
+    <summary>How retries and duplicate checks work</summary>
+    <p>Each payment ID identifies one request. Submit the same ID with a different amount to see the API reject it. Use New ID for a separate charge.</p>
+    <p>Retry payment resends the original ID and amount. If the worker timed out before writing, it can now finish the queued event. If the app missed the response after the write, the API returns the recorded charge.</p>
+    <p>Replay event sends the same event directly to the worker. The worker checks the ledger for an existing entry before writing. The duplicate count includes blocked requests and repeated events that would charge twice.</p>
+    <p>Run checks uses separate ledgers in this browser. The release checks are manual. Reset all clears payments and both checklists. No money moves.</p>
+  </details>
+</main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="logo.svg">
+<title>Nathaniel Gaitho · Talenza · Application Developer (Full Stack Developer, Federal Government contract) · Melbourne VIC (Remote in Australia)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body><main>
+<header class="hero" id="top"><div class="wrap">
+<div class="identity"><img class="mark" src="logo.svg" alt="Talenza"><div class="author"><img src="nathaniel.jpg" width="54" height="54" alt="">Nathaniel Gaitho</div></div>
+<h1>I’d make failed API lookups safe to retry</h1><div class="actions"><a class="book" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20%E2%80%93%20Application%20Developer%20%28Full%20Stack%20Developer%2C%20Federal%20Government%20contract%29">Book a 15-minute call</a><a href="tel:0406572461">0406 572 461</a></div>
+</div></header>
+<div class="wrap">
+<video controls muted playsinline preload="metadata" width="1920" height="1080" poster="poster.png" src="talenza.mp4" aria-label="Nathaniel Gaitho for Talenza, silent film"></video>
+<section class="timeline"><h2>My first 90 days</h2><div class="days"><div><h3>Days 1–30</h3><ul><li>I’d trace one form submission from the screen to the enterprise data platform.</li><li>I’d ask staff what they see when a document lookup times out.</li><li>I’d write an API test that distinguishes a timeout from an empty result.</li></ul></div>
+<div><h3>Days 31–60</h3><ul><li>I’d have the back-end service return HTTP 504 when a lookup times out.</li><li>I’d add a retry button to the React form and preserve entered details.</li><li>I’d test the form on mobile and review the change with another developer.</li></ul></div>
+<div><h3>Days 61–90</h3><ul><li>I’d run access checks and retry tests in the CI/CD pipeline.</li><li>I’d block releases if a retry creates a duplicate application.</li><li>I’d lead the release and trace failures without logging personal details.</li></ul></div>
+</div></section>
+</div>
+<section class="project" id="project"><h2>Missing document or slow service?</h2><p>Submit an application, follow the timeout and retry the lookup.</p>
+<div class="project-links"><a href="project/" target="_blank" rel="noopener">Open full screen</a></div>
+<iframe title="Missing document or slow service?" src="project/" height="780"></iframe><script>
+const frame = document.querySelector('iframe');
+function fitProject(){
+  const page = frame.contentDocument;
+  if (!page?.body) return;
+  const size = () => frame.height = Math.ceil(page.body.getBoundingClientRect().height)+2;
+  new ResizeObserver(size).observe(page.body);
+  size();
+}
+frame.addEventListener('load',fitProject);
+if(frame.contentDocument?.readyState === 'complete') fitProject();
+</script></section>
+</main><section class="close" id="contact"><h2>Let’s talk for 15 minutes.</h2><div class="actions"><a class="book" href="mailto:n.kipr4789@outlook.com?subject=15-minute%20call%20%E2%80%93%20Application%20Developer%20%28Full%20Stack%20Developer%2C%20Federal%20Government%20contract%29">Book a 15-minute call</a><a href="tel:0406572461">0406 572 461</a></div></section><footer>Nathaniel Gaitho · <a href="https://github.com/nkipr4787-bit">github.com/nkipr4787-bit</a> · <a href="tel:0406572461">0406 572 461</a></footer>
+</body></html>

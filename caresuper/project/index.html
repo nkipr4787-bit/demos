@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Member page builder · Nathaniel Gaitho</title>
+<link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Member page builder</h1>
+    <div class="actions">
+      <label for="template">Template</label>
+      <select id="template">
+        <option value="monthly">Monthly summary</option>
+        <option value="annual">Year in review</option>
+        <option value="support">Payment support</option>
+      </select>
+      <button id="reset">Reset all</button>
+    </div>
+  </header>
+  <div id="metrics">
+    <div>Components<strong id="count"></strong></div>
+    <div>A/B variant<strong id="variant"></strong></div>
+    <div>Accessibility<strong id="accessibility"></strong></div>
+    <div>Performance<strong id="performance"></strong></div>
+  </div>
+  <div class="split">
+    <section id="editor" aria-labelledby="components">
+      <div class="pair"><h2 id="components">Page components</h2><button class="link jump" id="forward">See preview</button></div>
+      <ol id="items"></ol>
+      <div class="actions" id="insert">
+        <select id="available" aria-label="Component to add"></select>
+        <button id="add">Add component</button>
+      </div>
+      <fieldset id="experiment">
+        <legend>A/B test</legend>
+        <label><input type="radio" name="variant" value="A" checked><b>A</b> View history</label>
+        <label><input type="radio" name="variant" value="B"><b>B</b> View contribution history</label>
+      </fieldset>
+      <p class="note" id="hint" hidden>Add the history button to compare labels.</p>
+    </section>
+    <section id="preview" aria-labelledby="previewTitle" tabindex="-1">
+      <div class="pair">
+        <h2 id="previewTitle">Member preview</h2>
+        <button class="link jump" id="back">Back to editor</button>
+        <select id="data" aria-label="November contribution data">
+          <option value="zero">No payments · $0</option>
+          <option value="paid">Two payments · $360</option>
+          <option value="error">Load error</option>
+        </select>
+      </div>
+      <article id="page" class="member" aria-label="Assembled page"></article>
+      <p id="empty" hidden>Add a component to see it here.</p>
+    </section>
+  </div>
+  <section id="checks" aria-labelledby="checkTitle">
+    <div class="pair">
+      <h2 id="checkTitle">Page checks</h2>
+      <button class="primary" id="run">Run checks</button>
+    </div>
+    <p id="prompt" class="note" hidden>Run checks again to test the updated page.</p>
+    <div id="results">
+      <section><h3>Accessibility</h3><ul id="accessibilityRows"></ul></section>
+      <section><h3>Performance</h3><ul id="performanceRows"></ul></section>
+    </div>
+    <p class="note" id="advice" hidden></p>
+  </section>
+  <details>
+    <summary>How the builder works</summary>
+    <p>A template sets the starting order. Add, remove or move a component to change the preview. Switch A and B to try different wording on the same history button.</p>
+    <p>Choose Load error to interrupt the November summary. Try again restores the last payment selection. Earlier months are available separately. All records stay in this tab.</p>
+    <p>The accessibility checks look for a heading first, text contrast of at least 4.5 to 1 and named buttons at least 44 pixels wide and tall. Keyboard and screen reader testing still need a person.</p>
+    <p>The performance checks count HTML bytes and elements in the preview. They also time five local layouts and report the middle result. The limits apply to this small component set and exclude downloads.</p>
+  </details>
+  <div class="sr" role="status" aria-atomic="true" id="status"></div>
+</main>
+</body>
+</html>

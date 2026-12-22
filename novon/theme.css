@@ -1,0 +1,11 @@
+@font-face{font-family:"Poppins";src:url("type-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Poppins";src:url("type-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Poppins";src:url("type-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Poppins";src:url("type-700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  --face:"Poppins",system-ui,"Segoe UI",sans-serif;--mark:162px;--size:49px;
+  --ink:#1d242c;--text:#454b53;--muted:#5f656d;--bright:#3fc1bf;
+  --accent:#1a6e6d;--wash:#f5f6f7;--selected:#ecf9f9;--line:#d7dade;
+  --mast:#0e1116;--on:#fff;--heading:#fff;--action:var(--bright);--label:var(--mast);
+  --contrast:var(--mast);--closing:var(--bright);--metric:#7fd6d4;--alert:#a84f0a;
+}

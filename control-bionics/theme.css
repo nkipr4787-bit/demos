@@ -1,0 +1,12 @@
+@font-face{font-family:"Space Grotesk";src:url("type.woff2") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Inter;src:url("inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --face:"Space Grotesk",Arial,sans-serif;
+  --body:Inter,Helvetica,Arial,sans-serif;
+  --mark:175px;--size:55px;
+  --ink:#212121;--text:#333;--muted:#505b60;
+  --bright:#6ecff6;--orange:#f7941d;--accent:#006486;
+  --wash:#eff9fd;--line:#cddde3;--success:#146447;--alert:#934700;
+  --mast:var(--ink);--on:white;--heading:white;
+  --action:var(--bright);--label:#000;--contrast:#000;
+}
