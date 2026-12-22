@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devin Pilot &amp; Regression-Test Delegation Workbench · Nathaniel Gaitho</title>
+<link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Devin pilot workbench</h1>
+    <div class="actions">
+      <select aria-label="Bug ticket" id="ticket"></select>
+      <button id="reset">Reset all</button>
+    </div>
+  </header>
+  <div id="metrics" aria-label="Engineering time estimates" aria-live="polite" aria-atomic="true">
+    <div>Tasks for Devin<strong id="count"></strong></div>
+    <div>Without Devin<strong id="manual"></strong></div>
+    <div>With Devin<strong id="pilot"></strong></div>
+    <div><span id="netLabel">Potential saving</span><strong id="saved"></strong></div>
+  </div>
+  <div class="split">
+    <section id="scope" aria-labelledby="title">
+      <h2 id="title"></h2>
+      <p id="report"></p>
+      <table aria-label="Task owners and usual engineering minutes">
+        <thead><tr><th>Task</th><th>Owner</th><th>Usual min</th></tr></thead>
+        <tbody id="tasks"></tbody>
+      </table>
+      <details id="instructions">
+        <summary>Delegation brief</summary>
+        <pre id="briefText"></pre>
+        <div class="actions"><button id="copy">Copy brief</button><span id="copied" role="status"></span></div>
+      </details>
+      <h2>Engineering time</h2>
+      <p class="note">Replace the estimates with your team’s minutes.</p>
+      <div class="times">
+        <label>Usual review<input type="number" id="usualReview" min="0" max="999" required inputmode="numeric"></label>
+        <label>Briefing Devin<input type="number" id="brief" min="0" max="999" required inputmode="numeric"></label>
+        <label>Pilot review<input type="number" id="review" min="0" max="999" required inputmode="numeric"></label>
+        <label>Rework<input type="number" id="rework" min="0" max="999" required inputmode="numeric"></label>
+      </div>
+      <p id="math"></p>
+    </section>
+    <section id="verification" aria-labelledby="traceTitle">
+      <h2 id="traceTitle">Regression tests</h2>
+      <label for="change">Proposed fix</label>
+      <select id="change"></select>
+      <details id="diff">
+        <summary>Inspect code and test inputs</summary>
+        <h3>Before</h3><pre id="oldCode"></pre>
+        <h3>After</h3><pre id="newCode"></pre>
+        <h3>Test inputs</h3><pre id="inputs"></pre>
+      </details>
+      <button id="run" class="primary">Run regression tests</button>
+      <p class="note">Runs locally in this browser. Nothing is sent to Devin.</p>
+      <table aria-label="Test results before and after the proposed fix">
+        <thead><tr><th id="unit">Check</th><th>Before fix</th><th>After fix</th></tr></thead>
+        <tbody id="checks"></tbody>
+      </table>
+      <p id="result" role="status"></p>
+      <h3>Human review</h3>
+      <p id="reviewNote"></p>
+      <div id="decision" class="actions" hidden>
+        <button id="approve">Accept fix</button>
+        <button id="reject">Request changes</button>
+      </div>
+      <p id="verdict" role="status"></p>
+    </section>
+  </div>
+  <details id="method">
+    <summary>How the pilot works</summary>
+    <p>Choose a ticket and assign each task. The brief lists what Devin can change. The engineer always reviews the code and decides whether to merge.</p>
+    <p>Run the same checks on both versions. The first must fail on the original code. Every check must pass on the proposed fix before you can accept it. Try the other fix to see what it breaks. A failed check or a request for changes puts savings on hold.</p>
+    <p>Without Devin, add all task minutes and the usual review. With Devin, add only tasks the engineer keeps, briefing time, pilot review and rework. The difference is the estimated saving. Exclude unattended run time. If the engineer keeps everything, both totals use the usual review.</p>
+    <p>Each ticket keeps its own changes in this tab. Reset all restores the starting values. Review decisions stay here and never merge code.</p>
+  </details>
+</main>
+</body>
+</html>

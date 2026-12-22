@@ -1,0 +1,14 @@
+@font-face{font-family:"DM Sans";src:url("type.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url("source-serif-4-400.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("GeistMono.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --face:"Skandia","DM Sans",Arial,sans-serif;
+  --body:"STK Bureau Serif","Source Serif 4",Georgia,serif;
+  --mono:"Geist Mono",ui-monospace,monospace;
+  --mark:171px;--size:62px;
+  --ink:#000;--text:#191919;--muted:#525252;
+  --accent:#2200ff;--bright:var(--accent);--wash:#f2f5fa;
+  --mast:#f7f6f5;--on:var(--ink);--heading:var(--ink);--action:#191919;--label:white;
+  --contrast:var(--ink);--closing:var(--mast);
+  --alert:#9f0712;--success:#116348;--line:#d3d8e1;
+}
